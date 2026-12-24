@@ -388,7 +388,7 @@ predictChunk_fn = async function(text, speed) {
   });
   const speakerId = 0;
   const noiseScale = __privateGet(this, _modelConfig).inference.noise_scale;
-  const lengthScale = __privateGet(this, _modelConfig).inference.length_scale / Math.max(0.4, Math.min(2.0, speed));
+  const lengthScale = __privateGet(this, _modelConfig).inference.length_scale / Math.max(0.5, Math.min(2.0, speed));
   const noiseW = __privateGet(this, _modelConfig).inference.noise_w;
   const session = __privateGet(this, _ortSession);
   const feeds = {
