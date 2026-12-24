@@ -184,6 +184,7 @@ async function readBlob(url) {
 async function fetchBlob(url, callback) {
   var _a;
   const res = await fetch(url);
+  if (!res.ok) throw new Error(`Model download failed: HTTP ${res.status} ${url}`);
   const reader = (_a = res.body) == null ? void 0 : _a.getReader();
   const contentLength = +(res.headers.get("Content-Length") ?? 0);
   let receivedLength = 0;
@@ -302,6 +303,10 @@ const _TtsSession = class _TtsSession {
       await modelBlob.arrayBuffer(),
       { executionProviders: ["wasm"] }
     ));
+  }
+  async dispose() {
+    await this.waitReady;
+    await __privateGet(this, _ortSession).release();
   }
   async predict(text, speed = 1) {
     var _a, _b, _c, _d, _e;
