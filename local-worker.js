@@ -49,7 +49,7 @@ self.onmessage=async({data})=>{
    postMessage({type:'loaded',id,voice});return;
   }
   if(typeof text!=='string'||!text.trim()||text.length>2500)throw Error('1発話の長さを短くしてください。');
-  if(!Number.isFinite(speed)||speed<0.4||speed>2)throw Error('速度が範囲外です。');
+  if(!Number.isFinite(speed)||speed<0.5||speed>2)throw Error('速度が範囲外です。');
   let wav;
   if(engine==='kokoro'){
    const model=await getKokoro();
