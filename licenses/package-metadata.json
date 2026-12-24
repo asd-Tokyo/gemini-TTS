@@ -1,0 +1,51 @@
+[
+  {
+    "name": "@diffusionstudio/piper-wasm",
+    "version": "1.0.0",
+    "declaredLicense": "MIT",
+    "source": "https://github.com/diffusion-studio/piper-wasm/tree/69522c832bd52d7c16389e9a8aee568065027689",
+    "npmTarball": "https://registry.npmjs.org/@diffusionstudio/piper-wasm/-/piper-wasm-1.0.0.tgz"
+  },
+  {
+    "name": "@huggingface/transformers",
+    "version": "3.5.1",
+    "declaredLicense": "Apache-2.0",
+    "source": "https://github.com/huggingface/transformers.js/tree/746c8c25bf27c5e0684a20f76889b4bb8d23e295",
+    "npmTarball": "https://registry.npmjs.org/@huggingface/transformers/-/transformers-3.5.1.tgz"
+  },
+  {
+    "name": "@mintplex-labs/piper-tts-web",
+    "version": "1.0.5",
+    "declaredLicense": "MIT",
+    "source": "https://github.com/Mintplex-Labs/piper-tts-web/tree/dda33d6d8404960f57f5f1957d5c32e6dd16cd09",
+    "npmTarball": "https://registry.npmjs.org/@mintplex-labs/piper-tts-web/-/piper-tts-web-1.0.5.tgz"
+  },
+  {
+    "name": "kokoro-js",
+    "version": "1.2.1",
+    "declaredLicense": "Apache-2.0",
+    "source": "https://github.com/hexgrad/kokoro/tree/664c76a704021239ba59c84dcbaa4d3dece01fe9",
+    "npmTarball": "https://registry.npmjs.org/kokoro-js/-/kokoro-js-1.2.1.tgz"
+  },
+  {
+    "name": "lamejs",
+    "version": "1.2.1",
+    "declaredLicense": "LGPL-3.0",
+    "source": "https://github.com/zhuker/lamejs/tree/260ecf8a2cf15b97e65442986c5c9149b0be7764",
+    "npmTarball": "https://registry.npmjs.org/lamejs/-/lamejs-1.2.1.tgz"
+  },
+  {
+    "name": "onnxruntime-web",
+    "version": "1.18.0",
+    "declaredLicense": "MIT",
+    "source": "https://github.com/Microsoft/onnxruntime/tree/v1.18.0",
+    "npmTarball": "https://registry.npmjs.org/onnxruntime-web/-/onnxruntime-web-1.18.0.tgz"
+  },
+  {
+    "name": "phonemizer",
+    "version": "1.2.1",
+    "declaredLicense": "Apache-2.0",
+    "source": "https://github.com/xenova/phonemizer.js/tree/6835144b7ee9043129222549c1ed2f6a27216278",
+    "npmTarball": "https://registry.npmjs.org/phonemizer/-/phonemizer-1.2.1.tgz"
+  }
+]
