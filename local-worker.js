@@ -16,6 +16,13 @@ async function getKokoro(){
 }
 async function getPiper(voice){
  if(!piper)piper=await import('./vendor/piper/piper-tts-web.js');
+ if(sessions.has(voice)){
+  const session=sessions.get(voice);sessions.delete(voice);sessions.set(voice,session);return session;
+ }
+ if(sessions.size>=3){
+  const oldest=sessions.keys().next().value,session=sessions.get(oldest);
+  await session.dispose();sessions.delete(oldest);postMessage({type:'evicted',engine:'piper',voice:oldest});
+ }
  if(!sessions.has(voice)){
   notify('Piperの音声モデルを読み込んでいます：'+voice);
   const session=await piper.TtsSession.create({voiceId:voice,progress:formatProgress,wasmPaths:{
@@ -28,12 +35,21 @@ async function getPiper(voice){
  return sessions.get(voice);
 }
 self.onmessage=async({data})=>{
- if(data.type!=='generate'||active)return;
+ if(!['generate','load'].includes(data.type)||active)return;
  active=true;
  try{
   const {engine,voice,text,speed,id}=data;
+  if(data.type==='load'){
+   if(engine==='kokoro'){
+    const model=await getKokoro();if(!Object.hasOwn(model.voices,voice))throw Error('未対応の音声モデル：'+voice);
+    const url='https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX/resolve/main/voices/'+voice+'.bin';
+    let cache;try{cache=await caches.open('kokoro-voices');}catch{}
+    if(!cache||!await cache.match(url)){notify('音声モデルを取得中：'+voice);const res=await fetch(url);if(!res.ok)throw Error('音声モデル取得失敗：HTTP '+res.status);const buffer=await res.arrayBuffer();if(buffer.byteLength!==522240)throw Error('音声モデルのサイズが不正です。');if(cache)await cache.put(url,new Response(buffer));}
+   }else if(engine==='piper')await getPiper(voice);else throw Error('未対応のエンジン');
+   postMessage({type:'loaded',id,voice});return;
+  }
   if(typeof text!=='string'||!text.trim()||text.length>2500)throw Error('1発話の長さを短くしてください。');
-  if(!Number.isFinite(speed)||speed<0.375||speed>1.5)throw Error('速度が範囲外です。');
+  if(!Number.isFinite(speed)||speed<0.4||speed>2)throw Error('速度が範囲外です。');
   let wav;
   if(engine==='kokoro'){
    const model=await getKokoro();
