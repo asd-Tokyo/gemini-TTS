@@ -1,16 +1,6 @@
 Listening Studio v2.2
 =====================
 
-【起動方法】
-このZIPを展開し、index.html、local-worker.js、vendor/ フォルダ、
-licenses/ フォルダ、.nojekyll 等を同じディレクトリ構造のまま
-GitHub Pagesに配置してください。PagesのHTTPS URLからindex.htmlを開きます。
-ローカルで確認する場合は展開先でHTTPサーバーを起動し、localhostから開きます。
-例：python3 -m http.server 8000 （Pythonがある場合）
-file:// での直接起動は端末内TTSのモジュール・ワーカーに対応しないため、
-Kokoro/PiperではHTTPSまたはlocalhostを使用してください。
-
-公開ページへの配置・更新はこの納品に含まれません。
 
 【エンジン】
 ・Kokoro-82M：標準。kokoro-js 1.2.1、量子化ONNX、WASM実行。
