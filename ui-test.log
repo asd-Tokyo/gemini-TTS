@@ -1,0 +1,87 @@
+PASS standard non-period gap 0.4
+PASS Piper default
+PASS A unchanged
+PASS B Danny low
+PASS N Joe medium
+PASS full label
+PASS selected label
+PASS question split using Joe
+PASS actual rendered PCM has exactly 0.5 seconds of zero samples after Question.
+PASS dialogue interval change invalidates prior result
+PASS dialogue interval change reuses speech cache
+PASS dialogue 1.0-second rebuilt gap
+PASS selected question split with Joe
+PASS selected 0.5-second gap
+PASS SET 1 8 question cues
+PASS SET 1 no errors
+PASS SET 2 8 question cues
+PASS SET 2 no errors
+PASS generation directly below engine
+PASS Reading buttons immediately after SET 2
+PASS voice help initially closed
+PASS voice help opens
+PASS license link retained
+PASS readAll light green
+PASS readSelected light green
+PASS run light blue
+PASS runSelected light blue
+PASS download light blue
+PASS mp3Download light blue
+PASS period slider visible in dialogue
+PASS Reading 1 automatically uses narration
+PASS Reading 1 file name
+PASS Reading 1 N voice only
+PASS Reading 1 every word preserved
+PASS Reading 1 parser error free
+PASS Reading 2 automatically uses narration
+PASS Reading 2 file name
+PASS Reading 2 N voice only
+PASS Reading 2 every word preserved
+PASS Reading 2 parser error free
+PASS slider visible in narration
+PASS dialogue interval hidden in narration
+PASS sentence gap defaults to 0.5
+PASS live gap label default
+PASS slider keyboard min
+PASS slider keyboard increment
+PASS slider keyboard max
+PASS live slider label
+PASS two gaps in three sentence paragraph
+PASS titles not split, exact sentence generation
+PASS 1.2s inserted between sentences, no trailing silence
+PASS old read-only audio invalidated when gap changes
+PASS gap adjustment reuses prior speech cache
+PASS 2.0s changed WAV length, speech reused
+PASS zero adds no PCM
+PASS selected narration preserves selected sentences only
+PASS selected narration uses 0.7 second gap
+PASS desktop initial textarea height
+PASS drag shrinks below 100px 48
+PASS drag expands
+PASS slider visible when switching back
+PASS no selection disabled
+PASS all-range ignores textarea selection and uses A/B/N
+PASS all-range title
+PASS full read reuses whole generated audio
+PASS whole reading title
+PASS whole reading preserves saved result and filename
+PASS whole reading exactly same WAV length
+PASS selected read starts inside A sentence and uses B later
+PASS read-only preserves saved whole result and filename
+PASS preview separate controls
+PASS selected save reuses already previewed audio
+PASS selection filename differentiated
+PASS download selected WAV filename
+PASS selected file WAV
+PASS only 2 spoken chunks and 0.4-sec gap
+PASS all-range cache preserved after selected save and preview
+PASS whole filename restored
+PASS narrator preview includes every name
+PASS Piper selected inherited and explicit roles
+PASS partial control rejected before worker
+PASS mobile width no horizontal overflow
+PASS whole read without saved result includes literal names
+PASS whole read alone creates no saved result
+PASS mobile no overflow after moving generation card
+PASS no browser page errors
+TOTAL 86 UI assertions passed (stubbed worker, no model synthesis)

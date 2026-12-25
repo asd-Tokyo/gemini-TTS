@@ -1,0 +1,4 @@
+defaults { A: 'en_US-amy-low', B: 'en_US-danny-low', N: 'en_US-joe-medium' }
+status 全範囲の生成が完了しました。再生して内容を確認し、WAVを保存してください。
+{"calls":[{"text":"Hello.","voice":"en_US-amy-low","engine":"piper"},{"text":"Good morning.","voice":"en_US-danny-low","engine":"piper"},{"text":"Question.","voice":"en_US-joe-medium","engine":"piper"},{"text":"Where is the library?","voice":"en_US-joe-medium","engine":"piper"}],"bytes":157240,"nonzero":50203,"gap":"PCで挿入した無音：1.50 秒"}
+PASS real Piper Amy, Danny, Joe and 3×0.5s silence.

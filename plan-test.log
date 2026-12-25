@@ -1,0 +1,82 @@
+PASS kokoro SET 1 source unchanged
+PASS kokoro SET 1 exact spoken text
+PASS kokoro SET 1 eight unique question cues
+PASS kokoro SET 1 eleven repeated/spoken question cues
+PASS kokoro SET 1 cue gaps exactly .5s
+PASS kokoro SET 1 exam schedule preserved
+PASS kokoro SET 2 source unchanged
+PASS kokoro SET 2 exact spoken text
+PASS kokoro SET 2 eight unique question cues
+PASS kokoro SET 2 eleven repeated/spoken question cues
+PASS kokoro SET 2 cue gaps exactly .5s
+PASS kokoro SET 2 exam schedule preserved
+PASS kokoro exact dialogue split Intl
+PASS kokoro period .5 and question .4 Intl
+PASS kokoro exact dialogue split fallback
+PASS kokoro period .5 and question .4 fallback
+PASS kokoro repeat exact and manual override
+PASS kokoro repeat reuses jobs
+PASS kokoro 0 disables period gap
+PASS kokoro slider affects dialogue turn period
+PASS kokoro Reading 1 exact source
+PASS kokoro Reading 1 seven sentences, six .5 gaps
+PASS kokoro Reading 2 exact source
+PASS kokoro Reading 2 seven sentences, six .5 gaps
+PASS kokoro narration questions, exclamations, explicit zero
+PASS kokoro no pause between long chunks of same sentence
+PASS kokoro long chunks preserve text
+PASS piper SET 1 source unchanged
+PASS piper SET 1 exact spoken text
+PASS piper SET 1 eight unique question cues
+PASS piper SET 1 eleven repeated/spoken question cues
+PASS piper SET 1 cue gaps exactly .5s
+PASS piper SET 1 exam schedule preserved
+PASS piper SET 2 source unchanged
+PASS piper SET 2 exact spoken text
+PASS piper SET 2 eight unique question cues
+PASS piper SET 2 eleven repeated/spoken question cues
+PASS piper SET 2 cue gaps exactly .5s
+PASS piper SET 2 exam schedule preserved
+PASS piper exact dialogue split Intl
+PASS piper period .5 and question .4 Intl
+PASS piper exact dialogue split fallback
+PASS piper period .5 and question .4 fallback
+PASS piper repeat exact and manual override
+PASS piper repeat reuses jobs
+PASS piper 0 disables period gap
+PASS piper slider affects dialogue turn period
+PASS piper Reading 1 exact source
+PASS piper Reading 1 seven sentences, six .5 gaps
+PASS piper Reading 2 exact source
+PASS piper Reading 2 seven sentences, six .5 gaps
+PASS piper narration questions, exclamations, explicit zero
+PASS piper no pause between long chunks of same sentence
+PASS piper long chunks preserve text
+PASS gemini SET 1 source unchanged
+PASS gemini SET 1 exact spoken text
+PASS gemini SET 1 eight unique question cues
+PASS gemini SET 1 eleven repeated/spoken question cues
+PASS gemini SET 1 cue gaps exactly .5s
+PASS gemini SET 1 exam schedule preserved
+PASS gemini SET 2 source unchanged
+PASS gemini SET 2 exact spoken text
+PASS gemini SET 2 eight unique question cues
+PASS gemini SET 2 eleven repeated/spoken question cues
+PASS gemini SET 2 cue gaps exactly .5s
+PASS gemini SET 2 exam schedule preserved
+PASS gemini exact dialogue split Intl
+PASS gemini period .5 and question .4 Intl
+PASS gemini exact dialogue split fallback
+PASS gemini period .5 and question .4 fallback
+PASS gemini repeat exact and manual override
+PASS gemini repeat reuses jobs
+PASS gemini 0 disables period gap
+PASS gemini slider affects dialogue turn period
+PASS gemini Reading 1 exact source
+PASS gemini Reading 1 seven sentences, six .5 gaps
+PASS gemini Reading 2 exact source
+PASS gemini Reading 2 seven sentences, six .5 gaps
+PASS gemini narration questions, exclamations, explicit zero
+PASS gemini no pause between long chunks of same sentence
+PASS gemini long chunks preserve text
+TOTAL 81 plan assertions passed

@@ -1,0 +1,62 @@
+PASS Piper still default
+PASS four-part date version
+PASS engine details initially folded
+PASS Piper help opens
+PASS original detailed explanation retained
+PASS full reading label
+PASS selected reading label
+PASS removed 教員用
+PASS removed 発音の正確さや自然さを評価する数値ではありません。
+PASS removed モデル由来の自然な間は別です。
+PASS removed 全モデルを測定したわけではありません。
+PASS removed 独立した教員用ツール
+PASS online privacy and save note visible
+PASS details fold on switch
+PASS full save disabled
+PASS selection save disabled
+PASS no model preload
+PASS voice list refresh button
+PASS no WAV format setting
+PASS no auto calibration
+PASS per-role rate
+PASS initial async voice list empty
+PASS three online defaults
+PASS two Local/Online groups
+PASS only five English voices plus placeholder
+PASS same candidates B
+PASS same candidates N
+PASS full dialogue exact roles, rates, text
+PASS explicit post-speech wait 1
+PASS explicit post-speech wait 2
+PASS explicit post-speech wait 3
+PASS explicit post-speech wait 4
+PASS measured WPM shown
+PASS no fabricated WAV
+PASS save remains disabled after playback
+PASS partial selection inherits A
+PASS B preview uses exact voice
+PASS narration retains speaker labels
+PASS repeat, pause and split commands never spoken
+PASS explicit 0.2s wait overrides .5s
+PASS stop during pause prevents next speech
+PASS unlock on synthesis error
+PASS no fallback on service error
+PASS stop aborts actual utterance
+PASS missing online voice not silently replaced
+PASS manual local choice retained
+PASS missing voice actionable message
+PASS previous online voice restored when available
+PASS Piper save restored
+PASS Danny default preserved
+PASS Joe default preserved
+PASS Web Speech selection persists on engine switch
+PASS no model worker used in Web Speech
+PASS local-only environment requires manual choice
+PASS local-only group
+PASS manual refresh obtains asynchronously added voices without event
+PASS web speech mobile no horizontal overflow
+PASS no runtime JS errors
+Real headless native environment: {"api":true,"voices":[]}
+PASS native empty voice list handled
+PASS native no-voice message
+TOTAL 60 Web Speech UI assertions passed

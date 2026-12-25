@@ -1,78 +1,47 @@
-Listening Studio v2.3.6.2 (2026.12.26)
-======================================
+Listening Studio v2.3.6.1 (2026.12.26)
+=======================================
 
-【今回の差し替え方法：重要】
-従来のv2.3系が動作するフォルダに、ZIPを解凍した中身をすべて上書き・追加してください。
-index.htmlに加えてjp-worker.jsとvendor/piperplus/フォルダが新たに必要です。
-以前のlocal-worker.js、vendor/kokoro/、vendor/piper/、既存のlicenses/ファイルは削除しないでください。
-このZIPは更新用で、旧版の完全パッケージではありません。
-今回の追加ファイルは1ファイル25MiB未満に分割しました。GitHubのWebアップロードで扱えるサイズです。
-フォルダ構造を保持し、GitHub Pagesへの反映は必要な利用条件の確認後に行ってください。
-公開向けのライセンス整理候補v2.4とは別の改訂です。
+【差し替え方法】
+既存のv2.3系（v2.3.6を含む）を使用している場合は、同梱のindex.htmlだけを
+差し替えてください。local-worker.js、vendor/、モデル、licenses/等はそのままです。
+このZIPは修正用です。完全版の音声モデルは同梱していません。
+GitHub Pagesへの反映はご自身で行ってください。本納品では公開ページを変更していません。
 
-【日英混在原稿】
-Piper / Kokoroを選択すると、英語は選択エンジン、日本語はPiper Plusで端末内合成します。
-音声を共通サンプリング周波数に揃え、指定された待機時間を無音として結合し、WAV/MP3に保存できます。
-Web Speech APIを選択した場合も言語別にA/B/Nの音声を設定し、直接読み上げます。
+【追加した機能】
+・Web Speech API（Speech Synthesis）を第3の読み上げ方式として追加。
+・端末の英語音声をLocal / Onlineに分類し、名前・言語・分類をA/B/Nの
+  ドロップダウンに表示。非英語音声は除外。
+・Onlineがある場合、各話者には音声名に基づいて異なるOnline音声を優先選択。
+  女性・男性・ナレーター向けの音声名を優先しますが、音声の性別自体は標準APIの
+  属性ではありません。利用可能なOnlineが少ない場合は同じ音声を使うことがあります。
+・Onlineがなければ、手動でLocal音声を選択。音声一覧が非同期で変われば更新。
+  「音声一覧を更新」でも再取得できます。使用中の音声がなくなった場合は再選択。
+・全音声▷読み上げ、選択範囲▷読み上げ、A/B/N試聴、話者別速度倍率、
+  途中中止、@repeat / @end、@pause、@splitに対応。
+・会話モードは選択話者、ナレーションモードは話者名も含めNで読み上げ。
+・Web Speechの読み上げは完了イベントの後に待機時間（標準0.5秒）を設定します。
+  WPMは読み上げイベントの時間で計算し、指定待機時間は除きます。
+・Web Speechの音声保存ボタンを無効化。WAV・MP3保存にはPiper/Kokoro等を使用。
+  既存の独立したWAV→MP3変換機能は維持。
+・Online音声は外部の音声サービスに英文を送信します。Local音声は
+  端末が提供しているローカル音声サービスを使用します。
+・Web Speech API自体の追加ライブラリやモデルの同梱はありません。
+  各音声サービスはそれぞれの利用条件に従ってください。
 
-例：
-N: 次の会話を聞いてください。
-A: What did you do yesterday?
-B: I went to the library.
-N: Question. 答えを選んでください。
+【表示変更】
+・エンジン説明を常時表示し、従来の通信・音声合成に関する詳細説明は折りたたみ。
+・全音声▷読み上げ／選択範囲▷読み上げ。
+・指定の「教員用」等の文言を削除。
+・タイトルとヘッダーに v2.3.6.1 (2026.12.26)。
 
-英単語と日本語訳：
-N: apple りんご
-N: library 図書館
+【維持した機能】
+Piper標準、A Amy(low)、B Danny(low)、N Joe(medium)、Kokoro、Gemini、
+SET 1/2、Reading 1/2、原稿選択、240px入力欄、ピリオド後0.5秒、
+明示的な@pause・模試形式の間隔優先、WAV・MP3生成と既存の配色。
+Piper/KokoroはHTTPSまたはlocalhostから起動してください。
+Web Speechのオンライン音声を使う場合はインターネット接続が必要です。
+従来のv2.4公開用ライセンス整理候補とは別の改訂です。
 
-通常は漢字、ひらがな、カタカナを日本語、ラテン文字を英語として判定します。
-数字、英字略語、語の読み方を指定したいときはタグで囲みます。
-N: [ja]2027[/ja] [en]2027[/en]
-N: [ja]AIを活用する[/ja]
-タグは読み上げません。同じ行で複数の言語を切り替えられます。
-日本語の句点「。」にもピリオド後の無音設定が適用されます。
-同じ文の途中で言語が切り替わる場合は、追加の無音を挿入しません。
-既存の@pause、@repeat、@end、@split、全範囲・選択範囲、会話・ナレーションを維持。
-英語の自動WPM校正を選択したとき、日本語は標準倍率1.00で合成します。
-WPMは英語区間のみの実測です。
-
-【モデル一覧：現在のブラウザ実装に対応するもの】
-Piper 英語：35モデル（実行環境のパス一覧と配布元マニフェストが一致）
-Kokoro 英語：28音声（実行環境の音声一覧と配布元の.binファイルが一致）
-Piper Plus 日本語：CSS10、つくよみちゃんの2モデル
-Web Speech API：端末が提供する日本語・英語音声をLocal/Onlineで分類し取得
-Piperの複数話者モデルは旧ランタイムのspeaker ID 0を使用します。
-
-互換性：
-Kokoro-82Mの上流には日本語音声5種類（jf_alpha、jf_gongitsune、jf_nezumi、
-jf_tebukuro、jm_kumo）がありますが、同梱kokoro-jsの音素化は英語向けであり、
-日本語テキストから正常な音声を得る処理は搭載されていません。
-通常のPiper上流にはja_JP-kokoro-medium、ja_JP-hi_fi_captain-mediumがありますが、
-Piper 1.7以降の日本語音素化が必要で、現行のブラウザ版とは互換性がありません。
-このため、未対応モデルを選択欄に出すのではなくPiper Plusの日本語モデルを使用します。
-
-Piper Plus 0.9.1、G2P 0.5.0、ONNX Runtime Web 1.31.1。
-日本語モデルはそれぞれ39,652,717バイト。初回のみ取得してIndexedDBにキャッシュします。
-モデルURLは固定リビジョン、ONNXモデルはSHA-256で検証。
-日本語辞書WASMは4分割し、読み込み時に復元・照合します。
-初回にはインターネット接続が必要です。同一オリジンのキャッシュが残っていれば
-外部接続なしの再合成も可能です。ブラウザによるキャッシュ削除後は再取得が必要です。
-日本語モデルの選択肢・試聴・読み込みボタンを追加しました。
-つくよみちゃん音声の利用時には「Piper Plus:つくよみちゃん」の表記が必要です。
-モデルカードの利用条件も確認してください。
-
-詳しい通信説明を折りたたみにまとめました。
-Piper・Kokoro・Piper Plusは原稿を外部に送信しません。
-Web Speech APIのOnline音声、Geminiは外部サービスを使用します。
-Web Speech APIを選択中は音声保存不可です。
-
-【参考・出典】
-https://github.com/hexgrad/kokoro/issues/209
-https://huggingface.co/rhasspy/piper-voices/tree/main/ja
-https://github.com/ayutaz/piper-plus
-https://huggingface.co/ayousanz/piper-plus-css10-ja-6lang/tree/bd0d812d4db9182ecdb907ef074becf9e230c17f
-https://huggingface.co/ayousanz/piper-plus-tsukuyomi-chan/tree/d15064792c4e4f2ffd66c10ecc2fd5a99ff0e16a
-https://docs.github.com/ja/repositories/working-with-files/managing-files/adding-a-file-to-a-repository
-
-既存v2.3系のPiper/Kokoroのファイルは変更していません。
-GitHub上の公開ページは変更していません。
+参考仕様：
+https://webaudio.github.io/web-speech-api/
+https://developer.mozilla.org/en-US/docs/Web/API/SpeechSynthesisVoice/localService
