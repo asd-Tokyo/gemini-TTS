@@ -1,0 +1,63 @@
+{
+  "count": {
+    "piper_WASM": 35,
+    "kokoro_WASM": 14,
+    "kokoro_CPU": 14
+  },
+  "comparison": [
+    {
+      "voice": "af_heart",
+      "wpm_difference": 0.6916773174949356,
+      "rms_difference": 0.02390429465149424,
+      "peak_difference": 0.13458362694731285
+    },
+    {
+      "voice": "af_alloy",
+      "wpm_difference": 0.3772347055929117,
+      "rms_difference": 0.013579025239323528,
+      "peak_difference": 0.804029170751413
+    },
+    {
+      "voice": "af_aoede",
+      "wpm_difference": 0.22786189587702665,
+      "rms_difference": 0.005773583527467707,
+      "peak_difference": 0.06672860484274595
+    },
+    {
+      "voice": "af_jessica",
+      "wpm_difference": 0.9638596292109014,
+      "rms_difference": 0.021074216212674912,
+      "peak_difference": 0.6378434782878699
+    },
+    {
+      "voice": "af_bella",
+      "wpm_difference": 1.158761794914568,
+      "rms_difference": 0.039289638218722445,
+      "peak_difference": 0.018611454783431736
+    },
+    {
+      "voice": "am_santa",
+      "wpm_difference": 0.8711433756805604,
+      "rms_difference": 0.005818244885361423,
+      "peak_difference": 0.3265858199417959
+    },
+    {
+      "voice": "bf_emma",
+      "wpm_difference": 0.42191351537272226,
+      "rms_difference": 0.012692405556173014,
+      "peak_difference": 0.8421156429979819
+    },
+    {
+      "voice": "bf_isabella",
+      "wpm_difference": 0.6059068601145725,
+      "rms_difference": 0.006752119424959346,
+      "peak_difference": 0.0
+    },
+    {
+      "voice": "bm_george",
+      "wpm_difference": 0.8371889863137767,
+      "rms_difference": 0.006716816253593549,
+      "peak_difference": 0.6572130146272519
+    }
+  ]
+}

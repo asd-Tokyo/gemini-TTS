@@ -1,33 +1,48 @@
-Listening Studio v2.3.6.1 (2026.12.26) 検証結果
-=================================================
+Listening Studio v2.3.6.4 検証結果（2026.12.26）
 
-1. 原稿解析・既存機能：81項目 PASS
-   SET1/2の読み上げ内容、Question.と0.5秒の間、従来の模試間隔、
-   複数文、制御コマンド、長文分割、略語、小数点、読み上げ順の保持。
+1. 全音声モデル実測
+Reading 1 本文69語・6文、標準速度1.00倍、24kHz PCM。
+Piper全35・Kokoro全28、計63音声の実合成成功。
+WASM（ブラウザ）49音声：Piper35、Kokoro14。
+CPU（同じKokoro量子化モデル・音素列・音声ベクトル）14音声。
+9音声のWASM/CPU照合：差の最大値 WPM 1.16、RMS 0.04 dB、ピーク0.85 dB。
+測定環境は個々の行に記載。CSV・JSONおよびHTML表を照合し、全63件一致。
+WPM=69×60×24000/サンプル数の独立計算も一致。
 
-2. Chromiumブラウザ・模擬モデルワーカー：86項目 PASS
-   既存のPiper/Kokoro設定、WAV生成、PCMの無音サンプル数、
-   全範囲・選択範囲、保存名、再生、キャッシュ、画面配置・モバイル幅。
+標準速度の測定範囲：
+Piper 169.64〜300.67 WPM、RMS −36.26〜−17.37 dBFS。
+Kokoro 130.09〜202.94 WPM、RMS −27.31〜−18.51 dBFS。
+初期設定の3声：
+A hfc_female 224.41 WPM、−25.82 dBFS。
+B hfc_male 254.89 WPM、−27.84 dBFS。
+N norman 225.98 WPM、−24.81 dBFS。
 
-3. Chromiumブラウザ・Web Speech API模擬サービス：58項目 PASS
-   音声一覧の非同期取得、Online/Local分類、英語音声限定、3話者初期設定、
-   音声手動変更、保持、速度、試聴、全範囲・選択範囲、ナレーション話者名、
-   @repeat/@pause/@split、0.5秒等の待機、WPM、中止、サービスエラー、
-   音声消失時の自動切替禁止、保存不可、Piperへの戻り、モバイル幅、指定表示。
+2. 回帰・新機能テスト
+計314項目合格。
+原稿解析81、ブラウザUI86、Web Speech60、日英混在35、話者別音量27、
+速度・音量自動調整25。新しい既定音声、全63モデルの一覧、Reading1本文、
+日英音量、RMS目標への調整、ピーク上限、無音維持、キャッシュ、
+試聴、ナレーション、手動/自動切替、Web Speech互換、モバイル幅を確認。
+UI模擬ワーカーの試験と実モデル測定を区別して記載。
 
-4. 実ブラウザの標準Web Speech API：2項目 PASS
-   この検証用Linux ChromiumでspeechSynthesisは存在するが、音声一覧は空。
-   音声未選択表示と操作時のエラーメッセージを確認。
-   Web Speechの実際のOnline/Localの発声は、Mac/Windows/Chromebookで未検証。
+3. 実モデルの自動調整テスト
+hfc_maleを使い、Reading1本文をナレーションモードで生成。
+目標130 WPM、目標−22 dBFS。速度倍率0.50、実測153.90 WPM、
+RMS −22.000001 dBFS、ピーク−2.37 dBFS。速度倍率は指定範囲の下限。
+目標音量のみ−28 dBFSへ変更：
+音声データの長さは同一、合成呼出数10件のまま、RMS −27.999997 dBFS。
+実音声WAV→MP3変換成功。
 
-5. Piper実音声生成：PASS（旧版と同じworker/vendor）
-   Amy(low) "Hello."
-   Danny(low) "Good morning."
-   Joe(medium) "Question. Where is the library?"
-   4区間生成、WAV 157,240バイト、非ゼロPCMサンプル50,203、
-   指定挿入無音1.50秒（3×0.5秒）。
-   今回Kokoro実モデルとGemini APIを再実行していません。
-   実際の音質の聴取評価も未実施。
-
-合計：227項目のテストとPiper実音声生成を確認。
-公開ページの変更なし。
+Mac/WindowsのWeb Speech実機音声・Gemini APIの今回の実合成：未検証。
+=== plan ===
+TOTAL 81 plan assertions passed
+=== ui ===
+TOTAL 86 UI assertions passed (stubbed worker, no model synthesis)
+=== web ===
+TOTAL 60 Web Speech UI assertions passed
+=== bilingual ===
+TOTAL 35 bilingual assertions
+=== volume ===
+TOTAL 27 volume assertions
+=== auto ===
+TOTAL 25 automatic level assertions

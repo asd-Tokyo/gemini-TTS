@@ -1,47 +1,48 @@
-Listening Studio v2.3.6.1 (2026.12.26)
-=======================================
+Listening Studio v2.3.6.4 (2026.12.26)
+合成速度・音量の自動調整 / 全音声モデル実測版
 
-【差し替え方法】
-既存のv2.3系（v2.3.6を含む）を使用している場合は、同梱のindex.htmlだけを
-差し替えてください。local-worker.js、vendor/、モデル、licenses/等はそのままです。
-このZIPは修正用です。完全版の音声モデルは同梱していません。
-GitHub Pagesへの反映はご自身で行ってください。本納品では公開ページを変更していません。
+■更新
+v2.3.6.2以降のフォルダに、付属の index.html を上書き。
+local-worker.js、jp-worker.js、vendor/、licenses/ は従来のまま使用。
+v2.3.6.1以前の場合は、先にv2.3.6.2の日英混在対応ファイル一式を配置。
 
-【追加した機能】
-・Web Speech API（Speech Synthesis）を第3の読み上げ方式として追加。
-・端末の英語音声をLocal / Onlineに分類し、名前・言語・分類をA/B/Nの
-  ドロップダウンに表示。非英語音声は除外。
-・Onlineがある場合、各話者には音声名に基づいて異なるOnline音声を優先選択。
-  女性・男性・ナレーター向けの音声名を優先しますが、音声の性別自体は標準APIの
-  属性ではありません。利用可能なOnlineが少ない場合は同じ音声を使うことがあります。
-・Onlineがなければ、手動でLocal音声を選択。音声一覧が非同期で変われば更新。
-  「音声一覧を更新」でも再取得できます。使用中の音声がなくなった場合は再選択。
-・全音声▷読み上げ、選択範囲▷読み上げ、A/B/N試聴、話者別速度倍率、
-  途中中止、@repeat / @end、@pause、@splitに対応。
-・会話モードは選択話者、ナレーションモードは話者名も含めNで読み上げ。
-・Web Speechの読み上げは完了イベントの後に待機時間（標準0.5秒）を設定します。
-  WPMは読み上げイベントの時間で計算し、指定待機時間は除きます。
-・Web Speechの音声保存ボタンを無効化。WAV・MP3保存にはPiper/Kokoro等を使用。
-  既存の独立したWAV→MP3変換機能は維持。
-・Online音声は外部の音声サービスに英文を送信します。Local音声は
-  端末が提供しているローカル音声サービスを使用します。
-・Web Speech API自体の追加ライブラリやモデルの同梱はありません。
-  各音声サービスはそれぞれの利用条件に従ってください。
+■Piper初期値
+A：en_US-hfc_female-medium
+B：en_US-hfc_male-medium
+N：en_US-norman-medium
 
-【表示変更】
-・エンジン説明を常時表示し、従来の通信・音声合成に関する詳細説明は折りたたみ。
-・全音声▷読み上げ／選択範囲▷読み上げ。
-・指定の「教員用」等の文言を削除。
-・タイトルとヘッダーに v2.3.6.1 (2026.12.26)。
+■合成速度・音量の指定方法
+1. 話者別の速度・音量倍率（標準）
+   速度0.50〜2.00倍、英語・日本語それぞれの話者音量0〜200%。
+2. 目標WPM/音量から自動調整
+   目標WPM 60〜240、目標実効音量 −36〜−10 dBFS（標準−22）。
+   Reading 1の実測値で初期速度倍率を推定し、Reading 1の2文で
+   測定・補正する。0.50〜2.00倍の範囲で目標に近い倍率を採用。
+   日本語は速度1.00倍。発話間の設定無音は従来どおり。
+   速度倍率に対する音量は合成後に測定する。話者・言語ごとに
+   全発話区間のPCMの実効値を集計して一定倍率を適用。
+   −1 dBFSのピーク上限を適用し、指定音量・実測WPM・RMS・倍率を
+   生成結果で確認できる。目標音量のみの変更はPCMをキャッシュから再利用。
+   試聴・全範囲/選択範囲の保存・読み上げ・WAV→MP3に対応。
 
-【維持した機能】
-Piper標準、A Amy(low)、B Danny(low)、N Joe(medium)、Kokoro、Gemini、
-SET 1/2、Reading 1/2、原稿選択、240px入力欄、ピリオド後0.5秒、
-明示的な@pause・模試形式の間隔優先、WAV・MP3生成と既存の配色。
-Piper/KokoroはHTTPSまたはlocalhostから起動してください。
-Web Speechのオンライン音声を使う場合はインターネット接続が必要です。
-従来のv2.4公開用ライセンス整理候補とは別の改訂です。
+Web Speech APIは話者別の速度・音量指定（0〜100%）。
+Geminiは従来どおり目標WPM指示と手動音量設定。
 
-参考仕様：
-https://webaudio.github.io/web-speech-api/
-https://developer.mozilla.org/en-US/docs/Web/API/SpeechSynthesisVoice/localService
+■測定
+Reading 1「A Visit to the Library」本文69語、6文。
+各文を合成速度1.00倍、音量100%で合成し、24kHz 16bit mono PCMを集計。
+設定によって挿入する無音は除外。各モデル由来の音声区間はそのまま集計。
+WPM = 69 × 60 × 24000 / サンプル数
+RMS dBFS = 20 log10(sqrt(全PCMサンプルの二乗平均) / 32768)
+ピーク dBFS = 20 log10(最大絶対値 / 32768)
+Piper 35モデル、Kokoro 28音声（複数話者Piperはspeaker 0）。
+HTML末尾、CSV、JSONに実測値一覧を収録。
+計測環境 WASM：Chromium 151、同梱ランタイム。
+計測環境 CPU：同じKokoro q8モデル、声ベクトル、同梱ランタイムから取り出した
+実際の米英音素列・トークンIDをONNX Runtime CPU 1.32.0で推論。
+Kokoroモデル：onnx-community/Kokoro-82M-v1.0-ONNX
+revision 1939ad2a8e416c0acfeecc08a694d14ef25f2231
+onnx/model_quantized.onnx
+sha256 fbae9257e1e05ffc727e951ef9b9c98418e6d79f1c9b6b13bd59f5c9028a1478
+
+従来のエンジン・原稿・モデル一覧・ライセンスを維持。
