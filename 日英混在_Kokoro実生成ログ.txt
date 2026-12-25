@@ -1,0 +1,13 @@
+plan [
+  { role: 'N', text: '次の会話を聞いてください。', lang: 'ja' },
+  0.5,
+  { role: 'A', text: 'Good morning.' },
+  0.5,
+  { role: 'N', text: 'Question.' },
+  0.5,
+  { role: 'N', text: '答えを選んでください。', lang: 'ja' }
+]
+FAIL blob:http://127.0.0.1:39603/8eb7a943-2bc4-44ba-a503-f948dbbe02d2 { errorText: 'net::ERR_ABORTED' }
+status 全範囲の生成が完了しました。再生して内容を確認し、WAVを保存してください。
+{"calls":[{"engine":"piperplus","voice":"ja_JP-css10-6lang-medium","text":"次の会話を聞いてください。","speed":1},{"engine":"kokoro","voice":"bf_alice","text":"Good morning.","speed":1},{"engine":"kokoro","voice":"am_michael","text":"Question.","speed":1},{"engine":"piperplus","voice":"ja_JP-css10-6lang-medium","text":"答えを選んでください。","speed":1}],"nonzero":135741,"bytes":380566,"rate":24000,"gap":"PCで挿入した無音：1.50 秒"}
+PASS actual mixed Japanese and kokoro WAV + MP3
