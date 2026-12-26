@@ -1,0 +1,26 @@
+{
+  "size": 60130163,
+  "sha256": "d9454973ccd4e8e3ffe69faad4b4aa04331c94e8e0f6541904fd5e9d914494e6",
+  "parts": [
+    {
+      "name": "piper_plus_wasm_bg.wasm.part1",
+      "size": 20000000,
+      "sha256": "6f7d6002120effb2d4937f34c6cd28f73062d1e925e38014d7c7b1eab38b32ae"
+    },
+    {
+      "name": "piper_plus_wasm_bg.wasm.part2",
+      "size": 20000000,
+      "sha256": "17579999ad10eb364de0e6bf17d67f983c72fe66cae57553e3f8f638c9196814"
+    },
+    {
+      "name": "piper_plus_wasm_bg.wasm.part3",
+      "size": 20000000,
+      "sha256": "54b720ac981be3849e3d8ecc26858c3cc60f477a49e48e0fad520f728d97fe7e"
+    },
+    {
+      "name": "piper_plus_wasm_bg.wasm.part4",
+      "size": 130163,
+      "sha256": "4d429ced255452f86e2b3741e242fc69c83213d067c6c52825ccf594686571e3"
+    }
+  ]
+}
