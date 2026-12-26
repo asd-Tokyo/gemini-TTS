@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; worker-src 'self' blob:; connect-src 'self' https://raw.githubusercontent.com https://tts-models.zenryoku.work; style-src 'self' 'unsafe-inline'; media-src blob:; object-src 'none'; base-uri 'none'">
+<title>Listening Studio | 日本語感情音声</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:15px/1.6 system-ui,sans-serif;color:#172438;background:#f2f5f9}header{padding:22px max(18px,calc((100% - 900px)/2));background:#142943;color:white}h1{margin:0;font-size:26px}header a{color:#c8e8ff}main{max-width:940px;margin:auto;padding:18px}section{background:white;border-radius:12px;border:1px solid #dce4ed;padding:20px;margin-bottom:14px}label{display:block;font-weight:600}textarea,select,input,button{font:inherit}textarea{width:100%;height:240px;resize:vertical;padding:12px;border:1px solid #b6cad9;border-radius:6px}select,input[type=text]{width:100%;padding:8px;border:1px solid #b6cad9;border-radius:6px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.sl{display:grid;grid-template-columns:110px 1fr 60px;gap:10px;align-items:center;margin:7px 0}.sl output{text-align:right}input[type=range]{width:100%;accent-color:#1558a6}button{padding:9px 14px;border:1px solid #c3d1df;border-radius:7px;background:#f3f6fa;color:#172438;cursor:pointer}button:disabled{opacity:.5;cursor:default}.primary{background:#247ace;color:white;border:0}.play{background:#287e50;color:white;border:0}.actions{display:flex;flex-wrap:wrap;gap:8px}audio{width:100%;margin-top:10px}small{color:#596b81}a{color:#1558a6}header p{margin:4px 0}#status{white-space:pre-wrap;color:#334765}details{margin-top:10px}@media(max-width:640px){.grid{grid-template-columns:1fr}.sl{grid-template-columns:90px 1fr 52px}}
+</style></head><body><header><h1>Listening Studio 日本語感情音声</h1><p>ZEN-TTS ｜ Public v2.4.1.2</p><p><a href="../">← Listening Studio 英語教材作成に戻る</a></p></header><main>
+<section><label for="script">日本語原稿</label><textarea id="script" maxlength="2500">次の英文を聞いて、質問に答えてください。</textarea>
+<div class="actions"><button id="sample">基本例</button><button id="clear">クリア</button></div></section>
+<section><div class="grid"><div><label for="voice">音声</label><select id="voice"><option value="marine">Marine（女性）</option><option value="kikka">Kikka（女性）</option><option value="hashiro">Hashiro（男性）</option><option value="kai">Kai（男性）</option></select></div><div><label for="speed">速度 <output id="speedValue">1.00倍</output></label><input id="speed" type="range" min=".5" max="1.5" step=".05" value="1"></div></div>
+<h2>感情の配合</h2><div id="sliders"></div><small>各感情の値を合計100%に換算して合成します。</small><div style="margin-top:10px"><button id="reset">通常に戻す</button></div>
+</section><section><div class="actions"><button id="generate" class="play">All再生</button><button id="save" class="primary">All保存【WAV】</button><button id="selectedPlay" class="play">選択範囲再生</button><button id="selectedSave" class="primary">選択範囲保存【WAV】</button><button id="load">モデル読み込み</button><button id="stop" disabled>中止</button></div><p id="status" role="status" aria-live="polite">原稿と音声を選択してください。</p><audio id="player" controls></audio><div class="actions"><button id="credit">クレジットをコピー</button><button id="creditFile">クレジットを保存</button></div><p>音声合成：ZEN-TTS（<a href="https://zenryokukikai.com" target="_blank" rel="noopener">https://zenryokukikai.com</a>）</p>
+<details><summary>動作・利用条件</summary><p>初回はモデル取得にインターネットが必要です。音声合成は端末内で実行します。WAVをMP3にする場合は<a href="../#mp3Converter">英語版のWAV→MP3変換</a>を開いて、保存したWAVを読み込んでください。</p><p>生成音声を公開する場合は上記クレジットを併記してください。他の機械学習モデルの学習・蒸留・評価用データには使用できません。エンジン・モデルの改変や単体での再配布は禁止されています。</p><p><a href="licenses/ZEN-TTS-LICENSE.md">ZEN-TTSライセンス</a> ｜ <a href="licenses/ZEN-TTS-THIRD_PARTY_NOTICES.md">第三者ライセンス</a> ｜ <a href="https://github.com/zenryokukikai/zen-tts">公式ソース</a></p></details></section></main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const names={neutral:'通常',happy:'喜び',sad:'悲しみ',angry:'怒り',apologetic:'申し訳なさ'};
+const creditText='音声合成：ZEN-TTS（https://zenryokukikai.com ）';
+let worker=null, busy=false,seq=0,active=null,cached=null,url=null;
+for(const [key,label] of Object.entries(names)){
+ const row=document.createElement('label');row.className='sl';row.htmlFor=key;
+ const text=document.createElement('span');text.textContent=label;
+ const input=document.createElement('input');Object.assign(input,{id:key,type:'range',min:0,max:100,step:1,value:key==='neutral'?100:0});
+ const out=document.createElement('output');out.id=key+'Value';row.append(text,input,out);$('sliders').append(row);input.oninput=percentages;
+}
+function weights(){return Object.fromEntries(Object.keys(names).map(k=>[k,Number($(k).value)]))}
+function percentages(){let w=weights(),sum=Object.values(w).reduce((a,b)=>a+b,0);let p=Object.keys(w).map((k,i)=>({k,i,x:sum?100*w[k]/sum:0}));let left=sum?100-p.reduce((n,a)=>n+Math.floor(a.x),0):0;let order=p.slice().sort((a,b)=>(b.x%1)-(a.x%1)||a.i-b.i);for(const item of p)$(item.k+'Value').textContent=(Math.floor(item.x)+(order.indexOf(item)<left?1:0))+'%'}
+percentages();
+$('speed').oninput=()=>{$('speedValue').textContent=Number($('speed').value).toFixed(2)+'倍'};
+$('reset').onclick=()=>{for(const k of Object.keys(names))$(k).value=k==='neutral'?100:0;percentages()};
+$('sample').onclick=()=>{$('script').value='次の英文を聞いて、質問に答えてください。準備はいいですか。では、始めましょう。'};
+$('clear').onclick=()=>{$('script').value='';$('script').focus()};
+function status(s){$('status').textContent=s}
+function lock(on){busy=on;for(const id of ['generate','save','selectedPlay','selectedSave','load','voice','speed','reset','sample','clear','script',...Object.keys(names)])$(id).disabled=on;$('stop').disabled=!on}
+function getWorker(){if(worker)return worker; worker=new Worker('vendor/zen-worker.js',{type:'module'}); worker.onmessage=({data:d})=>{if(d.type==='progress'){status(d.text);return}if(!active||d.id!==active.id)return;const a=active;active=null;lock(false);if(d.type==='error'){status(d.message);return}if(d.type==='loaded'){status('モデルの準備ができました。');return}if(d.type==='done'){const blob=new Blob([d.buffer],{type:'audio/wav'});cached={key:a.key,blob};result(blob,a.save)}};worker.onerror=e=>{status('モデルの起動エラー：'+(e.message||'接続を確認してください。'));worker?.terminate();worker=null;active=null;lock(false)};return worker}
+function download(blob,name){const a=document.createElement('a'),u=URL.createObjectURL(blob);a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000)}
+function result(blob,save){if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(blob);$('player').src=url;status('音声を生成しました。');if(save){download(blob,'listening-ja.wav');status('WAVを保存しました。公開時はクレジットを添えてください。')}else $('player').play().catch(()=>status('音声を生成しました。プレーヤーの再生ボタンを押してください。'))}
+function start({selection=false,save=false,load=false}={}){if(busy)return;const el=$('script'),text=(selection?el.value.slice(el.selectionStart,el.selectionEnd):el.value).trim(),emotion=weights(),speed=Number($('speed').value),voice='ja_JP-zen-'+$('voice').value;
+ if(!load&&(!text||text.length>2500)){status(selection?'原稿の読み上げ範囲を選択してください。':'1～2500文字の原稿を入力してください。');return}if(!load&&!Object.values(emotion).some(v=>v>0)){status('感情の配合を一つ以上指定してください。');return}const key=JSON.stringify({text,emotion,speed,voice});if(!load&&cached?.key===key){result(cached.blob,save);return} $('player').pause();lock(true);const id=++seq;active={id,key,save};status('準備しています…');try{getWorker().postMessage({type:load?'load':'generate',id,text,emotion,speed,voice})}catch(e){active=null;lock(false);status(e.message)}}
+$('generate').onclick=()=>start();$('save').onclick=()=>start({save:true});$('selectedPlay').onclick=()=>start({selection:true});$('selectedSave').onclick=()=>start({selection:true,save:true});$('load').onclick=()=>start({load:true});
+for(const id of ['selectedPlay','selectedSave'])$(id).onmousedown=e=>e.preventDefault();
+$('stop').onclick=()=>{worker?.terminate();worker=null;active=null;lock(false);$('player').pause();status('中止しました。')};
+$('credit').onclick=async()=>{try{await navigator.clipboard.writeText(creditText);status('クレジットをコピーしました。')}catch{status(creditText)}};
+$('creditFile').onclick=()=>download(new Blob([creditText+'\n'],{type:'text/plain;charset=utf-8'}),'listening-ja-credit.txt');
+</script></body></html>
