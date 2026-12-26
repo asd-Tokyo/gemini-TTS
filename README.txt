@@ -1,4 +1,4 @@
-Listening Studio v2.3.7.6 (2026.12.26) 生徒用・現行音声保全／日本語機能試験版
+Listening Studio v2.3.7.7 (2026.12.27) 生徒用・現行音声保全／日本語機能試験版
 非商用の英語学習・教材作成用。
 Piper（標準）：英語 A hfc_female medium、B hfc_male medium、N Joe medium（現行35声）。Kokoro英語28声、Web Speech。
 日本語（Piper/Kokoro利用時）：A つくよみちゃん、B・N HFC男性（日本語試験版）。CSS10、HFC女性、ZEN-TTSマリン・キッカ・ハシロウ・カイも選択可能。計8声。

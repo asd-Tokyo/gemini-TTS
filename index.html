@@ -1,8 +1,211 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light"><title>Listening Studio v2.3.7.6 (2026.12.26)</title>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="dark"><title>Listening Studio v2.3.7.7 (2026.12.27)</title>
 <style>
 :root{--ink:#172438;--muted:#596b81;--accent:#1558a6;--line:#dce4ed;--surface:#fff;--bg:#f2f5f9;--light:#eaf2fc}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}header{background:#142943;color:white;padding:24px max(24px,calc((100% - 1300px)/2));}header h1{margin:0;font-size:25px;letter-spacing:-.5px}header p{margin:3px 0 0;color:#c1d1e6;font-size:14px}main{max-width:1340px;margin:auto;padding:23px 24px 40px}.layout{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(290px,.85fr);grid-template-areas:"script settings" "reference settings";grid-template-rows:auto 1fr;column-gap:18px;row-gap:0;align-items:start}.script-column{grid-area:script;min-width:0}.right{grid-area:settings;min-width:0}.reference-column{grid-area:reference;min-width:0}.card{background:white;border:1px solid var(--line);border-radius:13px;padding:20px;margin-bottom:16px;box-shadow:0 2px 8px #25476d06}.head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:13px}h2{font-size:18px;line-height:1.3;margin:0}h3{font-size:15px;margin:14px 0 7px}small,.muted{font-size:12px;color:var(--muted)}label{display:block;font-weight:650;font-size:13px;margin-bottom:5px}input,textarea,select,button{font:inherit}input,textarea,select{width:100%;border:1px solid #cbd6e3;border-radius:8px;background:#fff;color:var(--ink);padding:9px 10px;outline:none}input:focus,textarea:focus,select:focus{border-color:var(--accent);box-shadow:0 0 0 3px #1558a617}textarea{resize:vertical;min-height:110px}#script{font:14px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace;height:240px;min-height:48px;resize:vertical;tab-size:2;white-space:pre-wrap}#style{font-size:13px;min-height:100px}button{border:1px solid var(--line);border-radius:8px;background:white;color:var(--ink);padding:9px 14px;cursor:pointer;font-weight:650;font-size:13px;white-space:nowrap}button:hover:not(:disabled){background:var(--light);border-color:#9cbadd}button:disabled{opacity:.48;cursor:not-allowed}.primary{background:var(--accent);color:white;border-color:var(--accent);font-size:15px;padding:12px 21px}.primary:hover:not(:disabled){background:#114b8e;color:#fff}.toolbar{display:flex;gap:7px;flex-wrap:wrap}.field{margin-bottom:13px}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.three{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}.pill{padding:4px 9px;border-radius:20px;background:#edf3fb;color:#315d91;font-size:12px;font-weight:650}.notice{padding:10px 12px;background:#f1f6fd;border-radius:8px;color:#315578;font-size:12px;line-height:1.55;margin-top:8px}.keyrow{display:flex;gap:7px}.keyrow input{flex:1;min-width:0}.statrow{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:15px 0}.stat{padding:10px 12px;background:#f4f7fb;border-radius:8px}.stat strong{display:block;color:#163b67;font-size:19px}.stat span{font-size:11px;color:var(--muted)}details{margin-top:10px}summary{cursor:pointer;color:#25598f;font-size:13px;font-weight:600}code{background:#edf1f6;padding:1px 4px;border-radius:3px}.help{font-size:12px;line-height:1.7;color:#42566d}#status{white-space:pre-wrap;font-size:13px;overflow-wrap:anywhere}.error{color:#a42d32}.success{color:#1b6a46}progress{width:100%;height:8px;accent-color:var(--accent);margin-top:12px}audio{width:100%;margin:10px 0}.result{border-top:1px solid var(--line);margin-top:14px;padding-top:14px}.check{display:flex;align-items:center;gap:8px;font-size:13px;margin:8px 0}.check input{width:auto}.right{position:static}.generation-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.generation-actions button{white-space:normal;overflow-wrap:anywhere;line-height:1.4;padding:10px 8px;font-size:13px}#run,#runSelected,#download,#mp3Download{background:#64b5f6;border-color:#3894de;color:#092d4a}#run:hover:not(:disabled),#runSelected:hover:not(:disabled),#download:hover:not(:disabled),#mp3Download:hover:not(:disabled){background:#90caf9;border-color:#3894de;color:#092d4a}.read-action{background:#62d68a;border-color:#38ad62;color:#103c23}.read-action:hover:not(:disabled){background:#91e7a9;border-color:#38ad62;color:#103c23}.read-action:focus-visible{outline:3px solid #38ad62;outline-offset:2px}.range-label{display:flex;align-items:center;justify-content:space-between;gap:10px}.range-label output{font-weight:700;color:#1558a6;white-space:nowrap}#sentenceGap{padding:0;border:0;accent-color:#1558a6;cursor:pointer;height:28px;box-shadow:none}#preview{font-size:12px;max-height:220px;overflow:auto;border:1px solid var(--line);border-radius:8px;padding:8px;margin-top:10px}#preview div{padding:4px 3px;border-bottom:1px solid #eef2f6}#preview div:last-child{border:0}.speaker{font-weight:700;color:var(--accent)}footer{color:var(--muted);font-size:12px;text-align:center;padding:10px}@media(max-width:850px){.layout{grid-template-columns:minmax(0,1fr);grid-template-areas:"script" "settings" "reference";grid-template-rows:auto auto auto}.right{position:static}.card{padding:15px}main{padding:15px}header{padding:20px 15px}#script{height:240px}}@media(max-width:430px){.three{grid-template-columns:1fr}.statrow{grid-template-columns:1fr 1fr}.toolbar button{font-size:12px;padding:8px}}
-.gain-row{display:grid;grid-template-columns:minmax(82px,auto) minmax(0,1fr) 76px;align-items:center;gap:6px;margin:5px 0}.gain-row label{margin:0;font-size:12px}.gain-row input[type=range]{min-width:0;padding:0;accent-color:#1558a6}.gain-number{display:flex;align-items:center;gap:3px;font-size:12px}.gain-number input{min-width:0;padding:5px 3px;text-align:center}.gain-row input[type=number]{font-size:13px}@media(max-width:480px){.gain-row{grid-template-columns:minmax(68px,auto) minmax(0,1fr) 66px;gap:4px}}[hidden]{display:none!important}#manualSpeedPanel .speed-slider-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.speed-slider{min-width:0}.speed-slider label{display:flex;align-items:baseline;justify-content:space-between;gap:3px;flex-wrap:wrap;font-size:12px}.speed-slider output{color:#1558a6;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}.speed-slider input[type=range]{display:block;width:100%;min-width:0;padding:0;margin:3px 0 10px;accent-color:#1558a6}#manualSpeedPanel small{display:block}</style></head><body><header><h1>Listening Studio</h1><p>Piper / Kokoro / Piper Plus / ZEN-TTS / Web Speech API ｜ 会話式リスニング教材 · v2.3.7.6 (2026.12.26)</p></header><main>
+.gain-row{display:grid;grid-template-columns:minmax(82px,auto) minmax(0,1fr) 76px;align-items:center;gap:6px;margin:5px 0}.gain-row label{margin:0;font-size:12px}.gain-row input[type=range]{min-width:0;padding:0;accent-color:#1558a6}.gain-number{display:flex;align-items:center;gap:3px;font-size:12px}.gain-number input{min-width:0;padding:5px 3px;text-align:center}.gain-row input[type=number]{font-size:13px}@media(max-width:480px){.gain-row{grid-template-columns:minmax(68px,auto) minmax(0,1fr) 66px;gap:4px}}[hidden]{display:none!important}#manualSpeedPanel .speed-slider-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.speed-slider{min-width:0}.speed-slider label{display:flex;align-items:baseline;justify-content:space-between;gap:3px;flex-wrap:wrap;font-size:12px}.speed-slider output{color:#1558a6;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}.speed-slider input[type=range]{display:block;width:100%;min-width:0;padding:0;margin:3px 0 10px;accent-color:#1558a6}#manualSpeedPanel small{display:block}
+/* Studio theme: blue-grey control surfaces, paper-like script, high-contrast actions. */
+:root {
+  color-scheme: dark;
+  --ink: #f1f5f9;
+  --muted: #c3d0df;
+  --accent: #7dd3fc;
+  --line: #415e7e;
+  --surface: #233e60;
+  --bg: #182d49;
+  --light: #345777;
+  --control: #1b314d;
+  --link: #a5ddff;
+  --save: #38bdf8;
+  --play: #34d399;
+  --focus: #bae6fd;
+}
+body {
+  background: radial-gradient(1000px 450px at 8% 0%, #2b4b70 0%, transparent 80%), var(--bg);
+  color: var(--ink);
+  font: 14px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","Hiragino Sans","Yu Gothic",Meiryo,sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+header {
+  background: #162a45;
+  border-bottom: 1px solid #496e95;
+  padding: 18px max(24px, calc((100% - 1300px)/2));
+  display: grid;
+  grid-template-columns: minmax(0,1fr) auto;
+  align-items: center;
+  column-gap: 20px;
+}
+header h1 {
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: -.8px;
+  line-height: 1.2;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+header h1::before {
+  content: "";
+  width: 38px;
+  height: 38px;
+  border: 1px solid #6aaac4;
+  border-radius: 10px;
+  background:
+    linear-gradient(#78dcf2,#78dcf2) 9px center/3px 12px no-repeat,
+    linear-gradient(#a9eff5,#a9eff5) 15px center/3px 23px no-repeat,
+    linear-gradient(#50d0ec,#50d0ec) 21px center/3px 17px no-repeat,
+    linear-gradient(#6ee7b7,#6ee7b7) 27px center/3px 8px no-repeat,
+    #2b4d72;
+  flex: 0 0 38px;
+}
+header p { color: #c3d2e0; font-size: 12px; margin: 5px 0 0; letter-spacing: .1px; }
+header > p:last-child { grid-column: 2; grid-row: 1 / span 2; margin: 0; }
+header > p:last-child a {
+  display: inline-block;
+  border: 1px solid #496e95;
+  border-radius: 7px;
+  padding: 8px 12px;
+  text-decoration: none;
+  background: #30495e;
+  transition: background .15s ease;
+}
+header > p:last-child a:hover { background:#41617a; }
+main { max-width: 1400px; padding: 20px 24px 36px; }
+.layout { grid-template-columns: minmax(0,1.55fr) minmax(345px,1fr); column-gap: 18px; }
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 18px;
+  margin-bottom: 14px;
+  box-shadow: 0 5px 14px #1c283840;
+}
+.head { gap: 10px; margin-bottom: 12px; }
+h2 { font-size: 17px; font-weight: 700; letter-spacing: .025em; }
+.card > h2, .card > .head > h2 { display: flex; align-items: center; gap: 9px; }
+.card > h2::before, .card > .head > h2::before {
+  content: ""; width: 4px; height: 17px; background: #7dd3fc; border-radius: 2px; flex: 0 0 4px;
+}
+h3 { font-size: 14px; font-weight: 700; color: #d8e5f2; }
+label { color: #edf3fa; letter-spacing: .01em; }
+small,.muted,.help { color: var(--muted); }
+a { color: var(--link); text-underline-offset: 3px; }
+a:hover { color: #e0f2fe; }
+input,textarea,select {
+  color: var(--ink); background: var(--control);
+  border: 1px solid #57789e; border-radius: 7px; padding: 8px 10px;
+}
+input::placeholder,textarea::placeholder { color: #a6b6c7; }
+input:focus,textarea:focus,select:focus,button:focus-visible,a:focus-visible,summary:focus-visible {
+  outline: 2px solid var(--focus); outline-offset: 2px;
+  box-shadow: none;
+}
+#script {
+  color-scheme: light;
+  background: #f1f5f9;
+  color: #182b41;
+  border-color: #b7c7d9;
+  font: 14px/1.75 ui-monospace,SFMono-Regular,Consolas,"Noto Sans Mono",monospace;
+  padding: 14px 15px;
+  background-clip: padding-box;
+}
+#script::placeholder { color:#64748b; }
+#script::selection { background:#bae6fd; color:#183044; }
+button {
+  background: #304c6f;
+  color: #f1f5f9;
+  border-color: #56799d;
+  border-radius: 7px;
+  padding: 8px 12px;
+  font-weight: 650;
+  transition: background .15s ease, border-color .15s ease;
+}
+button:hover:not(:disabled){background:#526b86;border-color:#93c5df;}
+button:disabled { opacity:.50; }
+.primary { background: #45718d; color: #f6fbff; border-color: #72a0b9; }
+.primary:hover:not(:disabled){background:#5485a4;border-color:#9ecee3;color:#fff;}
+#run,#runSelected,#download,#mp3Download,#convertGenerated {
+  background:var(--save);color:#0c2940;border-color:#7dd3fc;
+}
+#run:hover:not(:disabled),#runSelected:hover:not(:disabled),#download:hover:not(:disabled),#mp3Download:hover:not(:disabled),#convertGenerated:hover:not(:disabled){
+  background:#7dd3fc;color:#0c2940;border-color:#bae6fd;
+}
+.read-action{background:var(--play);color:#082f26;border-color:#6ee7b7;}
+.read-action:hover:not(:disabled){background:#6ee7b7;color:#082f26;border-color:#a7f3d0;}
+.generation-actions { gap: 8px; }
+.generation-actions button { min-height: 44px; font-size:13px; }
+#stop:not(:disabled),#stopLocal:not(:disabled),#mp3Stop:not(:disabled) { background:#8b424c;border-color:#ef9aab; }
+#clear { background:#233e60; }
+.pill{background:#29465b;color:#c1e7fa;border:1px solid #65859b;}
+.notice { background: #1b3656; color:#d7e8f7; border:1px solid #466889; border-radius:8px; }
+#modeHelp { margin: 8px 0 12px; }
+.statrow { gap: 9px; margin: 14px 0; }
+.stat { background:#1d3654;border:1px solid #4c7091;padding:11px 12px;min-width:0; }
+.stat strong { color:#bcecff;font-size:23px;font-weight:700;font-variant-numeric:tabular-nums; }
+.stat span { color:#c8d5e3; overflow-wrap:anywhere; }
+details { margin-top:10px; }
+summary { color:#a5ddff; font-weight:650; }
+summary:hover { color:#e0f2fe; }
+details[open] > summary { color:#d5edff; }
+code,.help pre { background:#1a304c!important;color:#def1ff; }
+.help pre { border:1px solid var(--line); }
+#preview { background:#1b314d;border-color:#657a90; }
+#preview div { border-color:#415e7e; }
+.speaker { color:#a5ddff; }
+.error { color:#ffc8cb; }
+.success { color:#a7f3d0; }
+progress { accent-color:#38bdf8; }
+input[type="range"],#sentenceGap,.gain-row input[type="range"],.speed-slider input[type="range"] {
+  accent-color:#7dd3fc;
+  padding:0;
+  background:transparent;
+  border:0;
+}
+.range-label output,.speed-slider output { color:#a5ddff; }
+#japaneseVoices,#volumeSettings,#voicePreview,#zenEmotionBox,#zenEmotionRowA,#zenEmotionRowB,#zenEmotionRowN {
+  border-color:var(--line)!important;
+}
+#zenMainCredit { overflow-wrap:anywhere; }
+#zenMainCredit .toolbar { margin:7px 0; }
+#speedReference table { color:var(--ink); font-size:12px!important; }
+#speedReference th { background:#1b3451!important; color:#dce7f2!important; border-bottom:1px solid #6d8399; font-size:11px; }
+#speedReference td { border-color:#415e7e!important; padding:8px!important; }
+#speedReference tbody tr:nth-child(even) { background:#203c5c; }
+#speedReference th:nth-child(3), #speedReference td:nth-child(3) { color:#bcecff!important;background:#24506f!important; }
+#mp3Converter summary { font-size:17px!important; }
+footer { color:#b9c9d9; border-top:1px solid var(--line); margin-top:18px; padding:15px 2px; line-height:1.9; overflow-wrap:anywhere; }
+.license footer a { color:var(--link); }
+@media(max-width:960px){
+  .layout{grid-template-columns:minmax(0,1fr);grid-template-areas:"script" "settings" "reference";grid-template-rows:auto auto auto;}
+  main{padding:16px;}
+  .card{padding:16px;}
+}
+@media(max-width:600px){
+  header{padding:16px;display:block;}
+  header h1{font-size:26px;}
+  header > p:last-child{margin-top:10px;}
+  main{padding:12px;}
+  .card{padding:14px;}
+  #script{height:240px;padding:12px;}
+  .statrow{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;}
+  .stat{padding:9px 6px;}
+  .stat strong{font-size:19px;}
+  .stat span{font-size:10px;}
+  .toolbar button{padding:8px 10px;}
+  .three:not(.speed-slider-grid){grid-template-columns:1fr;}
+  .generation-actions button{font-size:12px;}
+  #mp3Converter .pill{display:inline-block;margin:6px 0!important;}
+}
+@media (prefers-reduced-motion: reduce){*{transition:none!important;}}
+
+/* Student-specific header and integrated terms panels. */
+header {display:block; padding:18px max(24px,calc((100% - 1300px)/2));}
+header > p:last-child {display:block;margin:6px 0 0;}
+#tsukuyomiTerms {border-color:var(--line)!important;background:#1b3656; overflow-wrap:anywhere;}
+.notice a,.help a {color:#b2e3ff;}
+progress::-webkit-progress-bar{background:#1a304c;border-radius:8px;}
+progress::-webkit-progress-value{background:#38bdf8;border-radius:8px;}
+@media(max-width:600px){header{padding:16px;}}
+</style></head><body><header><h1>Listening Studio</h1><p>Piper / Kokoro / Piper Plus / ZEN-TTS / Web Speech API ｜ 会話式リスニング教材 · v2.3.7.7 (2026.12.27)</p></header><main>
 <div class="layout"><section class="script-column">
 <div class="card"><div class="head"><h2>会話原稿</h2><div class="toolbar"><button id="set1">SET 1</button><button id="set2">SET 2</button><button id="reading1">Reading 1</button><button id="reading2">Reading 2</button><button id="example">基本表現</button><button id="clear">クリア</button></div></div><div class="notice" id="modeHelp">明示した無音を端末側で挿入し、反復では生成済み音声を再利用します。</div><div class="field"><label for="scriptMode">原稿形式</label><select id="scriptMode"><option value="dialogue" selected>会話（A / B / N・複数文対応）</option><option value="narration">ナレーション（話者名も読む・Nの声）</option></select><small id="scriptModeHelp">話者ラベルの後に複数の文・行を入力できます。</small></div><label id="scriptLabel" for="script">会話・ナレーション原稿（A / B / N）</label><small id="scheduleHelp">模試形式を認識すると、無音は内部で自動設定します。反復・分割は原稿で指定できます。</small><textarea spellcheck="false" id="script" placeholder="A: What are you doing after school?&#10;B: I'm going to play tennis."></textarea><small class="muted">原稿欄の右下をドラッグして高さを調整できます。</small><div id="statsScope" class="muted" style="margin-top:8px;font-weight:600" aria-live="polite">原稿全体</div><div class="statrow"><div class="stat"><strong id="turns">0</strong><span>発話（反復含む）</span></div><div class="stat"><strong id="calls">0</strong><span id="callsLabel">端末内生成区間数</span></div><div class="stat"><strong id="estimate">—</strong><span id="estimateLabel">想定の全体長（目安）</span></div></div><div id="selectionStatsError" class="error" role="status"></div><div id="parseError" class="error" role="alert"></div><details><summary>原稿の書き方・無音・反復</summary><div class="help"><p><strong>会話モードで使用できる話者ラベル（全20種類）</strong>。各ラベルは設定したA・B・Nの声に対応します。声は選択・交換できます。</p><ul id="speakerLabelList" style="padding-left:1.3em;margin:6px 0"><li><strong>A（話者1・初期設定は女性候補）</strong><br><code>A:</code> / <code>Speaker 1:</code> / <code>Mary:</code> / <code>Woman:</code> / <code>Girl:</code> / <code>Fola:</code> / <code>話者1:</code></li><li><strong>B（話者2・初期設定は男性候補）</strong><br><code>B:</code> / <code>Speaker 2:</code> / <code>Jeff:</code> / <code>Man:</code> / <code>Boy:</code> / <code>Rami:</code> / <code>話者2:</code></li><li><strong>N（ナレーター）</strong><br><code>N:</code> / <code>Q:</code> / <code>Speaker 3:</code> / <code>Narrator:</code> / <code>Question:</code> / <code>ナレーター:</code></li></ul><p>英字の大文字・小文字は区別せず、ラベル内の空白も無視します（例：<code>Speaker1:</code>）。会話モードでは登録済みラベルは読み上げず、次の登録済みラベルまで同じ話者で読み上げます。<code>Mike:</code> など未登録の名前は、A・B・Nなどの登録済みラベルに置き換えてください。</p><h3 style="font-size:15px;margin:12px 0 4px">原稿に使える命令</h3>
 <ul style="padding-left:1.3em;margin:6px 0">
