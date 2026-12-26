@@ -1,0 +1,107 @@
+Piper HFC fixed-version model cards (retrieved 2026-12-27)
+
+URL: https://huggingface.co/rhasspy/piper-voices/resolve/cf910fb59f1d79ab3b625a63993a108751c6c25d/en/en_US/hfc_female/medium/MODEL_CARD
+SHA-256: 0e2c236f7572782e38b58f6ded23d8df231a71483cab2dd9eeae4cafcd1e354a
+# Model card for hfc_female (medium)
+
+* Language: en_US (English, United States)
+* Speakers: 1
+* Quality: medium
+* Samplerate: 22,050Hz
+
+## Dataset
+
+* URL: https://ast-astrec.nict.go.jp/en/release/hi-fi-captain/
+* License: https://creativecommons.org/licenses/by-nc-sa/4.0/deed.en
+
+## Training
+
+Finetuned from the U.S. English hifi_tts_92 base model (medium quality; the voice of Cori Samuel, Hi-Fi TTS reader 92), with MRD and SDP.
+
+Default inference settings are noise_scale 0.5 and noise_w 0.333.
+
+Requires Piper 1.5 or higher.
+
+---
+
+URL: https://huggingface.co/rhasspy/piper-voices/resolve/b9110752e0ab85cfcf6fc4606b9a08df4c5c1c25/en/en_US/hfc_male/medium/MODEL_CARD
+SHA-256: 4dbd52ac9c1d8fda40342913da31f6edf558bf6f5657e38e36d25f1c323283bd
+# Model card for hfc_male (medium)
+
+* Language: en_US (English, United States)
+* Speakers: 1
+* Quality: medium
+* Samplerate: 22,050Hz
+
+## Dataset
+
+* URL: https://ast-astrec.nict.go.jp/en/release/hi-fi-captain/
+* License: https://creativecommons.org/licenses/by-nc-sa/4.0/deed.en
+
+## Training
+
+Finetuned from the rdh base model (medium quality; nl_BE, one Flemish speaker, CC0), with MRD and SDP.
+
+Default inference settings are noise_scale 0.5 and noise_w 0.333.
+
+Requires Piper 1.5 or higher.
+
+---
+
+URL: https://huggingface.co/rhasspy/piper-voices/resolve/cf910fb59f1d79ab3b625a63993a108751c6c25d/en/en_US/hifi_tts_92/medium/MODEL_CARD
+SHA-256: 62cafa98605100626d876aadcfd3dfa961cac263fa338b1fe17fe0989545e700
+# Model card for hifi_tts_92 (medium)
+
+* Language: en_US (English, United States)
+* Speakers: 1
+* Quality: medium
+* Samplerate: 22,050Hz
+
+## Dataset
+
+* URL: https://www.openslr.org/109/
+* License: CC BY 4.0 (Hi-Fi Multi-Speaker English TTS Dataset, NVIDIA Corporation)
+* Paper: Bakhturina, Lavrukhin, Ginsburg and Zhang, "Hi-Fi Multi-Speaker English TTS Dataset", Interspeech 2021, https://arxiv.org/abs/2104.01497
+
+The voice is Cori Samuel, reader 92 of Hi-Fi TTS. Hi-Fi TTS is built from LibriVox
+public-domain audiobooks (https://librivox.org), and this model uses her recordings
+from its clean subset: 27.3 hours, resampled from 44.1kHz, with adjacent segments
+merged up to 12 seconds (35,146 -> 13,574 utterances). Thank you, Cori.
+
+## Training
+
+Trained from scratch (MRD and SDP). Base model for finetuning, replacing lessac.
+
+Cori Samuel speaks British English, but this base was trained with U.S. English
+(`en-us`) phonemes, so on its own it gives American phoneme symbols British vowels
+(BATH words such as "after" and "ask" with a back "ah"). Finetuning removes this:
+an en_US voice finetuned from it on 0.9 hours matched its speaker's American vowels.
+For a British voice of the same reader, see en_GB-cori.
+
+English diphthongs are merged into single ids (`--data.vowel_clusters '[["a","ɪ"],["a","ʊ"],["e","ɪ"],["o","ʊ"],["ɔ","ɪ"]]'`); finetunes must use the same clusters.
+
+Requires Piper 1.5 or higher.
+
+---
+
+URL: https://huggingface.co/rhasspy/piper-voices/resolve/b9110752e0ab85cfcf6fc4606b9a08df4c5c1c25/nl/nl_BE/rdh/medium/MODEL_CARD
+SHA-256: f1d4eccf1292d42057550d5261e4d39959c02a7c509d8516da9f2ffd661ab8d6
+# Model card for rdh (medium)
+
+* Language: nl_BE (Dutch, Belgium)
+* Speakers: 1
+* Quality: medium
+* Samplerate: 22,050Hz
+
+## Dataset
+
+* URL: https://github.com/r-dh/dutch-vl-tts
+* License:  CC0 1.0 Universal
+
+## Training
+
+Trained from scratch, with MRD and SDP. The audio was filtered first with a 70 Hz high-pass and a 50 Hz notch to remove rumble and mains hum.
+
+Default inference settings are noise_scale 0.5 and noise_w 0.333.
+
+Requires Piper 1.5 or higher.
