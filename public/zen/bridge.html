@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; worker-src 'self' blob:; connect-src 'self' https://raw.githubusercontent.com https://tts-models.zenryoku.work; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>Listening Studio Japanese speech service</title></head><body>
+<p>音声合成：ZEN-TTS（<a href="https://zenryokukikai.com/">https://zenryokukikai.com</a> ）</p>
+<script>
+'use strict';
+// Separate Japanese TTS service. The embedding page exchanges text and WAV only.
+// The bundled ZEN-TTS program and model weights are not changed.
+let worker=null,active=null,seq=0;
+const permittedVoices=new Set(['ja_JP-zen-marine','ja_JP-zen-kikka','ja_JP-zen-hashiro','ja_JP-zen-kai']);
+const fail=(port,message)=>{port.postMessage({type:'error',message});port.close()};
+function stopWorker(){worker?.terminate();worker=null;}
+function end(data,transfer=[]){const req=active;active=null;if(!req)return;try{req.port.postMessage(data,transfer)}finally{req.port.close()}}
+function getWorker(){
+ if(worker)return worker;
+ worker=new Worker('vendor/zen-worker.js',{type:'module'});
+ worker.onmessage=({data:d})=>{
+  if(!active)return;
+  if(d.type==='progress'){active.port.postMessage({type:'progress',text:d.text});return;}
+  if(d.id!==active.id)return;
+  if(d.type==='done'&&d.buffer instanceof ArrayBuffer)end({type:'done',buffer:d.buffer},[d.buffer]);
+  else if(d.type==='loaded')end({type:'loaded'});
+  else if(d.type==='error')end({type:'error',message:String(d.message||'日本語音声生成エラー')});
+ };
+ worker.onerror=e=>{end({type:'error',message:'ZEN-TTSの起動エラー：'+(e.message||'接続を確認してください。')});stopWorker()};
+ worker.onmessageerror=()=>{end({type:'error',message:'ZEN-TTSの応答を受け取れませんでした。'});stopWorker()};
+ return worker;
+}
+window.addEventListener('message',e=>{
+ if(e.origin!==location.origin||e.source!==parent||e.data?.type!=='listening-tts-request'||e.ports.length!==1)return;
+ const port=e.ports[0],m=e.data;
+ if(active){fail(port,'日本語エンジンは使用中です。');return;}
+ if(!['load','generate'].includes(m.mode)||!permittedVoices.has(m.voice)){fail(port,'未対応の日本語音声です。');return;}
+ if(m.mode==='generate'&&(typeof m.text!=='string'||!m.text.trim()||m.text.length>2500||!Number.isFinite(m.speed)||m.speed<.5||m.speed>1.5)){fail(port,'日本語原稿または速度を確認してください。');return;}
+ active={id:++seq,port};
+ try{getWorker().postMessage({type:m.mode,id:active.id,voice:m.voice,text:m.mode==='load'?'':m.text,speed:m.mode==='load'?1:m.speed,emotion:m.emotion})}
+ catch(e){end({type:'error',message:e.message||String(e)});stopWorker();}
+});
+if(parent!==window)parent.postMessage({type:'listening-tts-ready'},location.origin);
+</script></body></html>
