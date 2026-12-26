@@ -1,11 +1,11 @@
-Listening Studio v2.3.6.4 (2026.12.26)
-合成速度・音量の自動調整 / 全音声モデル実測版
-
-■更新
-v2.3.6.2以降のフォルダに、付属の index.html を上書き。
-local-worker.js、jp-worker.js、vendor/、licenses/ は従来のまま使用。
-v2.3.6.1以前の場合は、先にv2.3.6.2の日英混在対応ファイル一式を配置。
-
+Listening Studio v2.3.7.2 (2026.12.26) 
+非商用の英語学習・教材作成用。
+原稿の範囲を選択すると発話数・生成区間数・想定時間が切り替わります。選択を解除すると原稿全体の表示に戻ります。
+Piper（標準）：A hfc_female medium、B hfc_male medium、N Joe medium。従来の35英語モデル、Kokoro 28声、Piper Plus日本語2声、Web Speechに対応。
+All保存【mp3】・選択範囲保存【mp3】・All再生・選択範囲再生。WAV保存、WAV→MP3変換は折りたたみ。
+通常発話間・ピリオド後の無音：初期値0.5秒。
+Piper・Kokoroは端末内で音声合成します。初回はモデル等の取得に通信が必要です。Web SpeechのOnline音声は外部サービスへ原稿を送る場合があります。Gemini APIは無効です。
+第三者ライセンス、モデルカード、使用条件：licenses/NOTICE.html
 ■Piper初期値
 A：en_US-hfc_female-medium
 B：en_US-hfc_male-medium
