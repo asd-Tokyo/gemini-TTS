@@ -3,14 +3,6 @@ Listening Studio Public v2.4.1.9 (2026.12.27)
 ライトグレー（初期値）、ダーク（ハイコントラスト）、ライト（ベージュ基調）の3モード。右上で選択し、ブラウザ内に配色を保持します。原稿編集欄は明るく、保存は青、再生は緑。
 初期原稿はSET 1（日本語案内付き）、Piperの話者Aはljspeech (medium)。
 
-■ GitHub Pages に設置
-既存の gemini-TTS リポジトリの公開元ルートと同じ場所に、この public フォルダを置きます。
-既存 index.html、vendor、学校用ページは上書きしません。
-想定 URL: https://asd-tokyo.github.io/gemini-TTS/public/
-日本語専用ページ: https://asd-tokyo.github.io/gemini-TTS/public/zen/
-GitHub Pages の公開ブランチ／公開元が docs であれば docs/public に置いてください。
-note の紹介記事は public/ をリンクしてください。
-
 ■ 内容
 Piper 4声：Kristin / Norman / 新版Joe / LJ Speech。Kokoro英語28声。
 Web Speech API：端末が提供する日本語・英語。Local優先、Onlineは明示選択。
