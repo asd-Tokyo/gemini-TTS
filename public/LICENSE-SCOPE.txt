@@ -4,7 +4,8 @@ Listening Studio 一般公開版 ライセンス適用範囲
 SPDX-License-Identifier: GPL-3.0-or-later
 
 適用対象
-public/index.html、public/local-worker.js、public/piper-runtime.js の
+public/index.html、public/local-worker.js、public/piper-runtime.js、
+public/tsukuyomi-worker.js、public/tsukuyomi-bridge.html の
 独自記述・変更部分。完全な可読ソースを当フォルダに掲載しています。
 GPLの本文は LICENSE.txt です。元の第三者著作権・ライセンス表示は維持します。
 利用、複製、改変およびGPLの条件に従った配布が認められます。
@@ -19,6 +20,7 @@ GPLの条件のもとでの商用再利用も可能です。
   ZEN-TTS本体・モデル・付属文書はZEN-TTS固有のライセンスと各第三者条件に従います。
   英語版のGPL-3.0-or-laterは、これらの素材やZEN-TTSアプリに再許諾を与えません。
   zen/の自作コードについても、本英語版のGPL許諾対象には含めません。
+- Piper Plus つくよみちゃん（zs-v1）：独立した音声サービスを介して利用。基礎モデルはMIT、声質・コーパス由来部分には独自利用条件が適用され、改変・再配布時にも継承されます。重み・設定は固定配布元から取得。既存の../vendor/piperplus/ランタイム（MIT等）を共有します。対応する表示はlicenses/NOTICE.html、licenses/Tsukuyomi-model-NOTICE.md、licenses/Tsukuyomi-base-MIT.txt およびルートのlicenses/にあります。GPLコードの許諾はモデルおよび音声の利用条件を変更しません。
 - 利用者自身が入力する原稿の著作権・利用条件は、その原稿の権利者に帰属します。
 
 第三者ライセンス、モデルの学習元、外部取得先、ソースの出典：
