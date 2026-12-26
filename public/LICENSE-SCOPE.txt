@@ -1,0 +1,25 @@
+Listening Studio 一般公開版 ライセンス適用範囲
+確定日：2026年12月26日
+自作コードのライセンス：GNU General Public License v3.0 or later
+SPDX-License-Identifier: GPL-3.0-or-later
+
+適用対象
+public/index.html、public/local-worker.js、public/piper-runtime.js の
+独自記述・変更部分。完全な可読ソースを当フォルダに掲載しています。
+GPLの本文は LICENSE.txt です。元の第三者著作権・ライセンス表示は維持します。
+利用、複製、改変およびGPLの条件に従った配布が認められます。
+GPLの条件のもとでの商用再利用も可能です。
+本Webサービスの無料・非商用という運営方針は、GPLコードの利用に対する追加制約ではありません。
+
+別個のライセンス
+- ort-piper.mjs：MicrosoftのMITライセンス（licenses/ORT-LICENSE.txt）
+- Piper、Kokoro、eSpeak NG、lamejs、それぞれの音声モデル：
+  licenses/NOTICE.html に記載された上流の許諾条件。
+- zen/：独立した日本語音声のプログラムです。
+  ZEN-TTS本体・モデル・付属文書はZEN-TTS固有のライセンスと各第三者条件に従います。
+  英語版のGPL-3.0-or-laterは、これらの素材やZEN-TTSアプリに再許諾を与えません。
+  zen/の自作コードについても、本英語版のGPL許諾対象には含めません。
+- 利用者自身が入力する原稿の著作権・利用条件は、その原稿の権利者に帰属します。
+
+第三者ライセンス、モデルの学習元、外部取得先、ソースの出典：
+licenses/NOTICE.html

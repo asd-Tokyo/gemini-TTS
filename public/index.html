@@ -1,0 +1,1062 @@
+<!doctype html>
+<!-- Listening Studio — app code SPDX-License-Identifier: GPL-3.0-or-later. See LICENSE.txt and LICENSE-SCOPE.txt. -->
+<html lang="ja"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; connect-src 'self' https://cdn.jsdelivr.net https://huggingface.co https://*.huggingface.co https://*.hf.co https://*.xethub.hf.co https://cdn-lfs.huggingface.co; style-src 'self' 'unsafe-inline'; media-src 'self' blob:; img-src 'self' data: blob:; object-src 'none'; base-uri 'self'; form-action 'none'"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light"><title>Listening Studio 非商用公開検討版 v2.4.1.2 (2026.12.26)</title>
+<style>
+:root{--ink:#172438;--muted:#596b81;--accent:#1558a6;--line:#dce4ed;--surface:#fff;--bg:#f2f5f9;--light:#eaf2fc}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}header{background:#142943;color:white;padding:24px max(24px,calc((100% - 1300px)/2));}header h1{margin:0;font-size:25px;letter-spacing:-.5px}header p{margin:3px 0 0;color:#c1d1e6;font-size:14px}main{max-width:1340px;margin:auto;padding:23px 24px 40px}.layout{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(290px,.85fr);grid-template-areas:"script settings" "reference settings";grid-template-rows:auto 1fr;column-gap:18px;row-gap:0;align-items:start}.script-column{grid-area:script;min-width:0}.right{grid-area:settings;min-width:0}.reference-column{grid-area:reference;min-width:0}.card{background:white;border:1px solid var(--line);border-radius:13px;padding:20px;margin-bottom:16px;box-shadow:0 2px 8px #25476d06}.head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:13px}h2{font-size:18px;line-height:1.3;margin:0}h3{font-size:15px;margin:14px 0 7px}small,.muted{font-size:12px;color:var(--muted)}label{display:block;font-weight:650;font-size:13px;margin-bottom:5px}input,textarea,select,button{font:inherit}input,textarea,select{width:100%;border:1px solid #cbd6e3;border-radius:8px;background:#fff;color:var(--ink);padding:9px 10px;outline:none}input:focus,textarea:focus,select:focus{border-color:var(--accent);box-shadow:0 0 0 3px #1558a617}textarea{resize:vertical;min-height:110px}#script{font:14px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace;height:240px;min-height:48px;resize:vertical;tab-size:2;white-space:pre-wrap}#style{font-size:13px;min-height:100px}button{border:1px solid var(--line);border-radius:8px;background:white;color:var(--ink);padding:9px 14px;cursor:pointer;font-weight:650;font-size:13px;white-space:nowrap}button:hover:not(:disabled){background:var(--light);border-color:#9cbadd}button:disabled{opacity:.48;cursor:not-allowed}.primary{background:var(--accent);color:white;border-color:var(--accent);font-size:15px;padding:12px 21px}.primary:hover:not(:disabled){background:#114b8e;color:#fff}.toolbar{display:flex;gap:7px;flex-wrap:wrap}.field{margin-bottom:13px}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.three{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}.pill{padding:4px 9px;border-radius:20px;background:#edf3fb;color:#315d91;font-size:12px;font-weight:650}.notice{padding:10px 12px;background:#f1f6fd;border-radius:8px;color:#315578;font-size:12px;line-height:1.55;margin-top:8px}.keyrow{display:flex;gap:7px}.keyrow input{flex:1;min-width:0}.statrow{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:15px 0}.stat{padding:10px 12px;background:#f4f7fb;border-radius:8px}.stat strong{display:block;color:#163b67;font-size:19px}.stat span{font-size:11px;color:var(--muted)}details{margin-top:10px}summary{cursor:pointer;color:#25598f;font-size:13px;font-weight:600}code{background:#edf1f6;padding:1px 4px;border-radius:3px}.help{font-size:12px;line-height:1.7;color:#42566d}#status{white-space:pre-wrap;font-size:13px;overflow-wrap:anywhere}.error{color:#a42d32}.success{color:#1b6a46}progress{width:100%;height:8px;accent-color:var(--accent);margin-top:12px}audio{width:100%;margin:10px 0}.result{border-top:1px solid var(--line);margin-top:14px;padding-top:14px}.check{display:flex;align-items:center;gap:8px;font-size:13px;margin:8px 0}.check input{width:auto}.right{position:static}.generation-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.generation-actions button{white-space:normal;overflow-wrap:anywhere;line-height:1.4;padding:10px 8px;font-size:13px}#run,#runSelected,#download,#mp3Download{background:#64b5f6;border-color:#3894de;color:#092d4a}#run:hover:not(:disabled),#runSelected:hover:not(:disabled),#download:hover:not(:disabled),#mp3Download:hover:not(:disabled){background:#90caf9;border-color:#3894de;color:#092d4a}.read-action{background:#62d68a;border-color:#38ad62;color:#103c23}.read-action:hover:not(:disabled){background:#91e7a9;border-color:#38ad62;color:#103c23}.read-action:focus-visible{outline:3px solid #38ad62;outline-offset:2px}.range-label{display:flex;align-items:center;justify-content:space-between;gap:10px}.range-label output{font-weight:700;color:#1558a6;white-space:nowrap}#sentenceGap{padding:0;border:0;accent-color:#1558a6;cursor:pointer;height:28px;box-shadow:none}#preview{font-size:12px;max-height:220px;overflow:auto;border:1px solid var(--line);border-radius:8px;padding:8px;margin-top:10px}#preview div{padding:4px 3px;border-bottom:1px solid #eef2f6}#preview div:last-child{border:0}.speaker{font-weight:700;color:var(--accent)}footer{color:var(--muted);font-size:12px;text-align:center;padding:10px}@media(max-width:850px){.layout{grid-template-columns:minmax(0,1fr);grid-template-areas:"script" "settings" "reference";grid-template-rows:auto auto auto}.right{position:static}.card{padding:15px}main{padding:15px}header{padding:20px 15px}#script{height:240px}}@media(max-width:430px){.three{grid-template-columns:1fr}.statrow{grid-template-columns:1fr 1fr}.toolbar button{font-size:12px;padding:8px}}
+.gain-row{display:grid;grid-template-columns:minmax(82px,auto) minmax(0,1fr) 76px;align-items:center;gap:6px;margin:5px 0}.gain-row label{margin:0;font-size:12px}.gain-row input[type=range]{min-width:0;padding:0;accent-color:#1558a6}.gain-number{display:flex;align-items:center;gap:3px;font-size:12px}.gain-number input{min-width:0;padding:5px 3px;text-align:center}.gain-row input[type=number]{font-size:13px}@media(max-width:480px){.gain-row{grid-template-columns:minmax(68px,auto) minmax(0,1fr) 66px;gap:4px}}[hidden]{display:none!important}#manualSpeedPanel .speed-slider-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.speed-slider{min-width:0}.speed-slider label{display:flex;align-items:baseline;justify-content:space-between;gap:3px;flex-wrap:wrap;font-size:12px}.speed-slider output{color:#1558a6;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}.speed-slider input[type=range]{display:block;width:100%;min-width:0;padding:0;margin:3px 0 10px;accent-color:#1558a6}#manualSpeedPanel small{display:block}</style></head><body><header><h1>Listening Studio</h1><p>Piper / Kokoro / Web Speech API ｜ Public v2.4.1.2 (2026.12.26)・一般公開（非商用）</p><p><a href="zen/" style="color:#c8e8ff">日本語の感情音声を作成（ZEN-TTS）</a></p></header><main>
+<div class="layout"><section class="script-column">
+<div class="card"><div class="head"><h2>会話原稿</h2><div class="toolbar"><button id="set1" title="日英混在例：Web Speech APIで再生">SET 1</button><button id="set2">SET 2</button><button id="reading1" title="日英混在例：Web Speech APIで再生">Reading 1</button><button id="reading2">Reading 2</button><button id="example">基本表現</button><button id="clear">クリア</button></div></div><div class="notice" id="modeHelp">明示した無音を端末側で挿入し、反復では生成済み音声を再利用します。</div><div class="field"><label for="scriptMode">原稿形式</label><select id="scriptMode"><option value="dialogue" selected>会話（A / B / N・複数文対応）</option><option value="narration">ナレーション（話者名も読む・Nの声）</option></select><small id="scriptModeHelp">話者ラベルの後に複数の文・行を入力できます。</small></div><label id="scriptLabel" for="script">会話・ナレーション原稿（A / B / N）</label><small id="scheduleHelp">模試形式を認識すると、無音は内部で自動設定します。反復・分割は原稿で指定できます。</small><textarea spellcheck="false" id="script" placeholder="A: What are you doing after school?
+B: I'm going to play tennis."></textarea><small class="muted">原稿欄の右下をドラッグして高さを調整できます。</small><div id="statsScope" class="muted" style="margin-top:8px;font-weight:600" aria-live="polite">原稿全体</div><div class="statrow"><div class="stat"><strong id="turns">0</strong><span>発話（反復含む）</span></div><div class="stat"><strong id="calls">0</strong><span id="callsLabel">端末内生成区間数</span></div><div class="stat"><strong id="estimate">—</strong><span id="estimateLabel">想定の全体長（目安）</span></div></div><div id="selectionStatsError" class="error" role="status"></div><div id="parseError" class="error" role="alert"></div><details><summary>原稿の書き方・無音・反復</summary><div class="help"><p><strong>サンプル原稿：</strong> SET 1・Reading 1は日本語案内を含むためWeb Speech APIに切り替えて再生します。SET 2・Reading 2は英語のみで、PiperまたはKokoroによる音声保存にも使えます。</p><p><strong>会話モードで使用できる話者ラベル（全20種類）</strong>。各ラベルは設定したA・B・Nの声に対応します。声は選択・交換できます。</p><ul id="speakerLabelList" style="padding-left:1.3em;margin:6px 0"><li><strong>A（話者1・初期設定は女性候補）</strong><br><code>A:</code> / <code>Speaker 1:</code> / <code>Mary:</code> / <code>Woman:</code> / <code>Girl:</code> / <code>Fola:</code> / <code>話者1:</code></li><li><strong>B（話者2・初期設定は男性候補）</strong><br><code>B:</code> / <code>Speaker 2:</code> / <code>Jeff:</code> / <code>Man:</code> / <code>Boy:</code> / <code>Rami:</code> / <code>話者2:</code></li><li><strong>N（ナレーター）</strong><br><code>N:</code> / <code>Q:</code> / <code>Speaker 3:</code> / <code>Narrator:</code> / <code>Question:</code> / <code>ナレーター:</code></li></ul><p>英字の大文字・小文字は区別せず、ラベル内の空白も無視します（例：<code>Speaker1:</code>）。会話モードでは登録済みラベルは読み上げず、次の登録済みラベルまで同じ話者で読み上げます。<code>Mike:</code> など未登録の名前は、A・B・Nなどの登録済みラベルに置き換えてください。</p><h3 style="font-size:15px;margin:12px 0 4px">原稿に使える命令</h3>
+<ul style="padding-left:1.3em;margin:6px 0">
+<li><code>@pause 2</code>：2秒無音。0～60秒（例：<code>@pause 0.5</code>）。<code>@pause 0</code> はその箇所の通常の無音を入れません。</li>
+<li><code>@repeat 2</code> ～ <code>@end</code>：囲んだ区間を2回読み上げ。1～5回指定でき、反復の入れ子は不可。端末内合成では生成した音声を再利用します。</li>
+<li><code>@split</code>：生成処理の区切り。反復区間の外に記述します。別ファイル出力や無音の指定にはなりません。</li>
+<li><code># メモ</code>：コメント行。音声には含めません。</li>
+<li><code>[ja]2027[/ja]</code> / <code>[en]2027[/en]</code>：同じ文字列を日本語または英語として指定できます。タグは必ず閉じ、入れ子にはしません。</li>
+</ul>
+<pre style="white-space:pre-wrap;overflow-wrap:anywhere;background:#f2f5f9;border-radius:6px;padding:8px;font-size:12px"># 日本語の指示と英語の会話
+N: 次の会話を聞いてください。
+@pause 1
+@repeat 2
+A: Where are you going?
+B: To the library.
+@end
+@pause 2
+@split
+N: Question. Where is the boy going?
+@pause 5</pre>
+<h3 style="font-size:15px;margin:12px 0 4px">模試形式の自動無音（会話モード）</h3>
+<p><code>N: Part One.</code> または <code>N: Number 23.</code> から始まり、会話・設問が所定の順序で並んでいる原稿を自動判定します。<code>Part 1</code> / <code>Part 2</code> も使用できます。<code>Number</code> と <code>Question Number</code> に続く番号は数字（23など）または英字1語（Oneなど）。大文字・小文字、末尾のピリオドの有無は問いません。</p>
+<ul style="padding-left:1.3em;margin:6px 0">
+<li><strong>Part One：</strong>問題番号の後1秒 → 会話 → 2秒 → 設問（文末は <code>?</code> または <code>？</code>） → 5秒。</li>
+<li><strong>Part Two：</strong>Part Oneの後に続けて指定します。Part Twoの宣言後1秒、共通会話の後2秒、各 <code>N: Question Number 24.</code> に続く設問の後5秒。設問を反復指定した場合、反復区間の各設問の後に1秒を挿入し、区間の後に5秒を挿入します。</li>
+</ul>
+<pre style="white-space:pre-wrap;overflow-wrap:anywhere;background:#f2f5f9;border-radius:6px;padding:8px;font-size:12px">N: Part One.
+N: Number 23.
+A: Where are you going?
+B: To the library.
+N: Question. Where is the boy going?
+@split
+N: Part Two.
+@repeat 2
+A: Shall we go by bus?
+B: Yes, let's go.
+@end
+N: Question Number 24.
+@repeat 2
+N: Question. How will they go?
+@end</pre>
+<p>この形式では自動で無音を追加します。<code>N: Number 23.</code> 単独、Part Twoだけの原稿、順序が異なる原稿は通常の読み上げになります。<strong>原稿内に <code>@pause</code> を1つでも指定すると模試形式の自動無音は停止し、明示した箇所の秒数を優先</strong>します。指定していない箇所には通常の無音設定を使います。</p>
+<h3 style="font-size:15px;margin:12px 0 4px">読み上げモード・無音・範囲選択</h3>
+<ul style="padding-left:1.3em;margin:6px 0">
+<li>会話：話者ラベル後に複数の文・行を続けられます。文末の <code>.</code> / <code>。</code> の後は文間スライダー、それ以外の話者交代は通常発話間スライダー（初期値は各0.5秒）。</li>
+<li>ナレーション：話者名も本文としてすべてNの声で読み、空行を段落区切りにします。文・段落間は文間スライダーで調整します。</li>
+<li>日本語・英語：文字種を見て自動的に切り替えます。数字など読み分けが必要な箇所は上記の言語タグで指定できます。</li>
+<li>選択範囲：原稿内をドラッグして範囲を指定すると、発話数・生成区間数・時間の目安がその範囲の表示に切り替わります。「選択範囲再生」「選択範囲保存【mp3】」で選んだ範囲だけを処理します。</li>
+<li>「原稿全体の話者認識結果を確認」では話者・言語・挿入する無音を確認できます。</li>
+<li>長い文は合成エンジンの上限に合わせて自動分割します。同じ文の内部には設定した発話間の無音を追加しません。</li>
+</ul>
+<p>「基本表現」は制御命令の使用例、SET 1・2は会話形式、Reading 1・2はナレーション形式のサンプルです。</p></div></details><details><summary>原稿全体の話者認識結果を確認</summary><div id="preview"></div></details></div>
+</section><aside class="right"><div class="card"><h2>音声合成エンジン</h2><div class="field" style="margin-top:14px"><label for="engine">エンジン</label><select id="engine"><option value="kokoro">Kokoro-82M（端末内）</option><option value="piper" selected>Piper TTS（標準・端末内）</option><option value="webspeech">Web Speech API（即時読み上げ・保存不可）</option></select></div><p class="muted">Piper：標準・端末内　／　Kokoro：高品質・端末内　／　Web Speech API：日英即時読み上げ（保存不可）</p><details id="engineDetails"><summary>エンジンの動作・通信について</summary><div class="notice" id="engineHelp"></div><p class="notice" id="webNotice" hidden>Local音声を初期選択します。Online音声を選ぶと原稿を外部の音声サービスへ送信します。利用可能な音声は端末・ブラウザによって異なります。WAV・MP3保存にはPiperまたはKokoroを選択してください。</p></details></div>
+<div class="card" id="generationCard"><div class="head"><h2>音声を生成</h2><span class="pill" id="formatBadge">WAV · 16 kHz mono</span></div><div class="field"><label for="filename">保存名</label><input id="filename" value="listening_set1" spellcheck="false"></div><div class="generation-actions"><button id="run" class="primary">All保存【mp3】</button><button id="runSelected" class="primary" disabled>選択範囲保存【mp3】</button><button id="readAll" class="read-action">All再生</button><button id="readSelected" class="read-action" disabled>選択範囲再生</button></div><div class="toolbar" style="margin-top:8px"><button id="stop" disabled>中止</button><button id="reset" disabled>最初から</button></div><p class="muted" id="selectionInfo" aria-live="polite">原稿で文字を選択すると、選択範囲をMP3保存・再生できます。</p><p class="muted" id="resumeInfo"></p><div id="selectionPlayback" class="result" hidden><h3 id="playbackTitle">読み上げ（保存なし）</h3><p id="selectionPlaybackInfo" class="muted"></p><audio id="selectionPlayer" controls controlslist="nodownload" preload="metadata"></audio><p id="selectionPlaybackStatus" class="muted" role="status"></p></div><progress id="progress" value="0" max="1"></progress><p id="status" role="status" aria-live="polite">原稿とエンジンを確認して、保存または再生してください。</p><div class="result" id="result" hidden><h3 id="resultTitle">生成結果</h3><audio id="player" controls preload="metadata"></audio><div class="statrow"><div class="stat"><strong id="duration">—</strong><span>全体の長さ</span></div><div class="stat"><strong id="actualWpm">—</strong><span id="wpmLabel">実測目安 WPM</span></div><div class="stat"><strong id="size">—</strong><span>WAVサイズ</span></div></div><details id="saveRecovery"><summary>保存形式・再保存</summary><div class="toolbar" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px"><button id="download" class="primary" disabled>WAV保存</button><button id="convertGenerated" class="primary" disabled>MP3保存</button></div></details><p id="directMp3Status" class="muted" role="status" aria-live="polite" hidden></p><p id="speedReport" class="muted"></p><p id="gapReport" class="muted"></p><p id="jpCredit" class="muted" hidden></p><p class="muted">生成音声は必ず試聴し、発話の脱落・読み違い・実際の速度・無音の長さを確認してください。</p></div></div>
+<div class="card"><h2>話者・読み上げ設定</h2><div id="localVoices"><h3>英語音声</h3><div style="display:grid;gap:10px;margin-top:14px"><div><label for="localA">A（話者1）</label><div class="keyrow"><select id="localA" style="min-width:0;flex:1"></select><button type="button" id="previewA" style="white-space:nowrap">A 試聴</button></div></div><div><label for="localB">B（話者2）</label><div class="keyrow"><select id="localB" style="min-width:0;flex:1"></select><button type="button" id="previewB" style="white-space:nowrap">B 試聴</button></div></div><div><label for="localN">N（ナレーター）</label><div class="keyrow"><select id="localN" style="min-width:0;flex:1"></select><button type="button" id="previewN" style="white-space:nowrap">N 試聴</button></div></div></div><div id="japaneseVoices" data-lang="ja" style="margin-top:12px;border-top:1px solid #cbd5e1;padding-top:10px"><h3>日本語音声</h3><p id="jpEngineLabel" class="muted">Web Speech API</p><div style="display:grid;gap:8px"><div id="jaRowA"><label for="localJaA">A（話者1）</label><div class="keyrow"><select id="localJaA" style="min-width:0;flex:1"></select><button type="button" id="previewJaA" style="white-space:nowrap">A 試聴</button></div></div><div id="jaRowB"><label for="localJaB">B（話者2）</label><div class="keyrow"><select id="localJaB" style="min-width:0;flex:1"></select><button type="button" id="previewJaB" style="white-space:nowrap">B 試聴</button></div></div><div id="jaRowN"><label for="localJaN">N（ナレーター）</label><div class="keyrow"><select id="localJaN" style="min-width:0;flex:1"></select><button type="button" id="previewJaN" style="white-space:nowrap">N 試聴</button></div></div></div><button type="button" id="preloadJa" style="margin-top:8px">日本語モデルを読み込む</button><details id="jpHelp"><summary>日本語・英語の読み分け</summary><p class="muted">Web Speech APIで日英混在を読み上げます。Piper・Kokoroでは英文の音声を保存できます。</p></details></div><div class="toolbar" style="margin-top:12px"><button type="button" id="preload" class="primary">選択したモデルを読み込む</button><button type="button" id="webRefreshVoices" hidden>音声一覧を更新</button><button type="button" id="swapVoices">A・Bを交換</button><button type="button" id="stopLocal" disabled>中止</button></div><p id="voiceStatus" role="status" aria-live="polite" class="muted">モデル未読み込み</p><div id="voicePreview" hidden style="margin-top:10px;padding:10px;border:1px solid #cbd5e1;border-radius:8px"><p id="previewInfo" style="margin:0 0 5px"></p><p id="previewPlaybackStatus" role="status" aria-live="polite" style="margin:4px 0"></p><div id="voicePlaybackControls" hidden><audio id="voicePlayer" controls preload="auto" style="width:100%"></audio><div class="toolbar"><button type="button" id="replayVoice">▶ 再生・聞き直す</button><button type="button" id="pauseVoice">■ 停止</button></div></div></div><details id="voiceHelp"><summary>音声候補・試聴・モデル読み込みについて</summary><p class="muted" id="modelVoiceHelp">全話者で同じ音声候補を選択できます。試聴ボタンで選択した声を合成し、準備でき次第自動再生します。初回はモデルの取得・合成に時間がかかります。自動再生が制限された場合は表示される再生ボタンを押してください。モデル読み込みは原稿を生成せず、選択した声のモデルを事前準備します。速度測定は試聴または原稿生成時に行います。Piperは声ごとに約63 MB以上のモデルを取得します。音声ごとの使用条件・クレジットはライセンス一覧に記載しています。<a href="./licenses/NOTICE.html" target="_blank" rel="noopener">ライセンス・モデルカード一覧</a>を確認してください。</p><p class="muted" id="webVoiceHelp" hidden>端末が提供する日本語・英語の音声をLocal / Onlineで分類します。A・B・Nは利用可能なLocal音声を優先します。必要に応じて選択欄からOnline音声を選んでください。試聴はその場で再生します。</p></details></div><div id="localSpeedSettings" class="field"><label for="speedMode">合成速度・音量の指定方法</label><select id="speedMode"><option value="manual" selected>話者別の速度・音量倍率（標準）</option><option value="auto">目標WPM/音量から自動調整</option></select><div id="manualSpeedPanel" style="margin-top:10px"><div class="three speed-slider-grid"><div class="speed-slider"><label for="speedA">A の倍率 <output id="speedAValue" for="speedA">1.00倍</output></label><input id="speedA" type="range" min="0.5" max="2" step="0.01" value="1.00" aria-valuetext="1.00倍"></div><div class="speed-slider"><label for="speedB">B の倍率 <output id="speedBValue" for="speedB">1.00倍</output></label><input id="speedB" type="range" min="0.5" max="2" step="0.01" value="1.00" aria-valuetext="1.00倍"></div><div class="speed-slider"><label for="speedN">N の倍率 <output id="speedNValue" for="speedN">1.00倍</output></label><input id="speedN" type="range" min="0.5" max="2" step="0.01" value="1.00" aria-valuetext="1.00倍"></div></div><small>1.00＝モデル標準。0.80＝ゆっくり、1.20＝速め。標準倍率の想定全体長はReading 1の実測値から概算します。倍率は各エンジンの読み上げ速度パラメータです。<a href="#speedReference">全モデルの実測WPM・音量一覧</a></small></div><small id="autoSpeedHelp" hidden>英語は読み上げ速度を測定し、声ごとに目標WPMに近づけます（0.50～2.00倍）。日本語は標準速度。音量は各話者・言語の音声波形を測り、指定のRMSレベルに近づけます。</small></div><div class="two"><div class="field" id="wpmField"><label for="wpm">目標速度（WPM）</label><input id="wpm" type="number" min="60" max="240" step="5" value="130" required></div></div><div id="volumeSettings" class="field" style="border-top:1px solid #cbd5e1;margin-top:14px;padding-top:8px"><div class="head" style="margin:0"><h3>話者別音量調整</h3><button type="button" id="resetGain">100%に戻す</button></div><div id="gainGroupen"><h3>英語の音量</h3><div class="gain-row" id="gainRowenA"><label for="gainenA">A（話者1）</label><input type="range" id="gainenA" min="0" max="200" step="1" value="100" aria-label="英語 A 音量"><div class="gain-number"><input type="number" id="gainNumenA" aria-label="英語 A 音量パーセント" min="0" max="200" step="1" value="100" required><span>%</span></div></div><div class="gain-row" id="gainRowenB"><label for="gainenB">B（話者2）</label><input type="range" id="gainenB" min="0" max="200" step="1" value="100" aria-label="英語 B 音量"><div class="gain-number"><input type="number" id="gainNumenB" aria-label="英語 B 音量パーセント" min="0" max="200" step="1" value="100" required><span>%</span></div></div><div class="gain-row" id="gainRowenN"><label for="gainenN">N（ナレーター）</label><input type="range" id="gainenN" min="0" max="200" step="1" value="100" aria-label="英語 N 音量"><div class="gain-number"><input type="number" id="gainNumenN" aria-label="英語 N 音量パーセント" min="0" max="200" step="1" value="100" required><span>%</span></div></div></div><div id="gainGroupja"><h3>日本語の音量</h3><div class="gain-row" id="gainRowjaA"><label for="gainjaA">A（話者1）</label><input type="range" id="gainjaA" min="0" max="200" step="1" value="100" aria-label="日本語 A 音量"><div class="gain-number"><input type="number" id="gainNumjaA" aria-label="日本語 A 音量パーセント" min="0" max="200" step="1" value="100" required><span>%</span></div></div><div class="gain-row" id="gainRowjaB"><label for="gainjaB">B（話者2）</label><input type="range" id="gainjaB" min="0" max="200" step="1" value="100" aria-label="日本語 B 音量"><div class="gain-number"><input type="number" id="gainNumjaB" aria-label="日本語 B 音量パーセント" min="0" max="200" step="1" value="100" required><span>%</span></div></div><div class="gain-row" id="gainRowjaN"><label for="gainjaN">N（ナレーター）</label><input type="range" id="gainjaN" min="0" max="200" step="1" value="100" aria-label="日本語 N 音量"><div class="gain-number"><input type="number" id="gainNumjaN" aria-label="日本語 N 音量パーセント" min="0" max="200" step="1" value="100" required><span>%</span></div></div></div><small id="gainHelp">100%＝元の音量。0〜200%で調整。試聴・保存・読み上げに反映します。</small><details><summary>音量の調整方法</summary><p class="muted">音声モデルごとの音量差を、合成した音声データの振幅で調整します。音量変更時は合成済みのデータを再利用し、再結合します。音割れを防ぐため、増幅後に最大値を超える場合は同じ話者・言語内の倍率を必要な範囲で制限します。Web Speech APIは0〜100%の範囲で音声サービスに音量を指定します。</p></details></div><div id="autoLevelField" class="field" hidden><label for="targetLevel">目標音量（RMS dBFS）</label><div class="gain-row"><span id="targetLevelValue" aria-live="polite">−22 dBFS</span><input id="targetLevel" aria-label="目標音量" type="range" min="-36" max="-10" step="1" value="-22"><div class="gain-number"><input id="targetLevelNum" aria-label="目標音量の数値" type="number" min="-36" max="-10" step="1" value="-22" required><span>dB</span></div></div><small>数値が0に近いほど大きな音量。−22 dBFSを標準とし、話者・言語ごとに音量をそろえます。</small><details><summary>自動音量調整について</summary><p class="muted">読み上げ区間の実効音量（RMS）を集計し、話者・言語ごとに一定倍率を適用します。設定で挿入した無音は測定対象から除きます。ピーク上限−1 dBFS。生成結果に実際のRMSと倍率を表示します。音量だけを変更した場合は合成済みデータを再利用します。</p></details></div><div class="field" id="turnGapField"><label for="turnGap">通常の発話間の無音（ピリオド以外・秒）</label><input id="turnGap" type="number" min="0" max="5" step="0.1" value="0.5"><small>@pause がある箇所はその秒数を優先します。ピリオドで終わる発話の後は下の文間の設定を使用します。</small><label class="check" hidden><input type="checkbox" id="gapCorrection">無音補正</label></div><div class="field" id="sentenceGapField"><div class="range-label"><label for="sentenceGap">文間の無音（ピリオド後）</label><output id="sentenceGapValue" for="sentenceGap">0.5 秒</output></div><input type="range" id="sentenceGap" min="0" max="5" step="0.1" value="0.5" aria-describedby="sentenceGapHelp"><small id="sentenceGapHelp">ピリオドで終わる文の後に追加する無音（0～5秒）。会話モードでも同じ話者の複数文を分けます。ナレーションでは疑問文・感嘆文・段落間にも適用。@pause と模試形式の指定間隔を優先し、加算しません。</small></div><div class="field" id="outputRateField"><label for="outputRate">保存時のサンプリング周波数</label><select id="outputRate"><option value="16000" selected>16 kHz（リスニング教材向け・軽量）</option><option value="24000">24 kHz（元の音質を保持）</option></select><small>16 bit PCM・モノラル。出力時に変換するため、生成回数・利用制限は変わりません。</small></div><p class="muted">合成速度の標準は1.00倍。Piper・Kokoroは話者別の倍率または目標WPMで設定し。Web Speech APIは話者別の倍率で調整します。</p></div>
+<div class="card"><h2>練習例の解答</h2><details><summary>SET 1 / SET 2（オリジナル問題）</summary><p>SET 1：3:15 / library / by bus<br>SET 2：4:30 / museum / by train</p></details></div></aside><div class="reference-column"><details class="card" id="mp3Converter" style="margin:0 0 16px"><summary style="font-size:18px;font-weight:700">WAV → MP3変換 <span class="pill" style="font-size:12px;margin-left:8px">端末内処理・API不要</span></summary><div style="margin-top:16px">
+<div class="field"><label for="mp3File">WAVファイルを選択</label><input id="mp3File" type="file" accept=".wav,audio/wav,audio/x-wav,audio/wave"><small>150 MB以下の通常のRIFF/WAVファイル</small></div><div class="toolbar"><button id="mp3UseGenerated" disabled>生成済みWAVを使用</button></div><p id="mp3SourceInfo" class="muted">WAVファイルを選択していません。</p>
+<div class="three"><div class="field"><label for="mp3Rate">サンプリング周波数</label><select id="mp3Rate"><option value="auto" selected>元の周波数</option><option value="16000">16 kHz</option><option value="24000">24 kHz</option><option value="44100">44.1 kHz</option><option value="48000">48 kHz</option></select></div><div class="field"><label for="mp3Bitrate">ビットレート</label><select id="mp3Bitrate"><option value="32">32 kbps</option><option value="48">48 kbps</option><option value="64" selected>64 kbps（教材向け）</option><option value="96">96 kbps</option><option value="128">128 kbps</option></select></div><div class="field"><label for="mp3Channels">チャンネル</label><select id="mp3Channels"><option value="mono" selected>モノラル</option><option value="auto">元に合わせる（1/2ch）</option></select></div></div>
+<div class="toolbar"><button class="primary" id="mp3Convert" disabled>MP3に変換する</button><button id="mp3Stop" disabled>中止</button></div><progress id="mp3Progress" value="0" max="1"></progress><p id="mp3Status" class="muted" role="status" aria-live="polite">WAVファイルを選択してください。</p>
+<div class="result" id="mp3Result" hidden><h3>MP3変換結果</h3><audio id="mp3Player" controls preload="metadata"></audio><p id="mp3ResultInfo" class="muted"></p><div class="field"><label for="mp3Filename">保存名</label><input id="mp3Filename" value="listening" spellcheck="false"></div><button class="primary" id="mp3Download">MP3を保存</button></div>
+<details><summary>エンコーダーとライセンス</summary><p class="help">lamejs 1.2.1（LGPL-3.0）を外部CDNから取得します。<a href="licenses/NOTICE.html">ライセンスと出典</a></p></details></div></details>
+<section class="card" id="speedReference" style="margin-top:16px"><h2>Piper・Kokoro 音声モデルの実測速度・音量一覧</h2><p class="muted">共通原稿：Reading 1本文69語・6文。標準速度1.00倍、音量100%、24 kHz monoで合成。WPMは毎分の語数、RMSは波形の実効音量、ピークは最大振幅（dBFS）。設定による文間無音を除いて集計。Piper 4声（Joeは再学習版）・Kokoro 28声の測定結果。</p><details><summary>測定原稿</summary><p id="benchmarkText" lang="en" style="white-space:pre-wrap"></p></details><p class="muted" id="benchmarkSummary"></p><div style="overflow:auto"><table style="border-collapse:collapse;width:100%;font-size:14px;min-width:510px"><thead><tr><th scope="col" style="padding:8px;text-align:left">エンジン・音声モデル</th><th scope="col" style="padding:8px">秒</th><th scope="col" style="padding:8px;background:#e8f3ff;color:#164b85">標準 WPM</th><th scope="col" style="padding:8px">RMS dBFS</th><th scope="col" style="padding:8px">ピーク dBFS</th><th scope="col" style="padding:8px">計測環境</th></tr></thead><tbody id="speedReferenceRows"></tbody></table></div><p class="muted">2026-12-26。WASM＝同梱ブラウザ版ランタイム、CPU＝同じKokoro量子化モデル・音素列・声ベクトルを使ったONNX Runtime CPU計測。Piperの複数話者モデルはspeaker 0。<a href="https://github.com/hexgrad/kokoro/blob/main/demo/app.py" target="_blank" rel="noopener">Kokoro公式デモ</a> · <a href="https://github.com/OHF-Voice/piper1-gpl/blob/main/docs/API_PYTHON.md" target="_blank" rel="noopener">Piper公式API仕様</a></p></section></div></div><footer>Listening Studio · 無料・非商用の教材作成 ｜ <a href="LICENSE.txt">GPL 3.0</a> ｜ <a href="LICENSE-SCOPE.txt">適用範囲</a> ｜ <a href="zen/">日本語感情音声（ZEN-TTS）</a> ｜ <a href="https://github.com/asd-Tokyo/gemini-TTS/tree/main/public">ソースコード</a> ｜ <a href="./licenses/NOTICE.html" target="_blank" rel="noopener">第三者ライセンス・音声モデル出典</a></footer></main>
+
+<script>
+'use strict';
+const $=id=>document.getElementById(id), RATE=24000, WINDOW_MS=61000, MAX_RETRIES=3;
+let session=null,selectionSession=null;const dispatchTimes=[];
+const LABELS={'a':'A','b':'B','n':'N','q':'N','speaker1':'A','speaker2':'B','speaker3':'N','mary':'A','jeff':'B','narrator':'N','question':'N','woman':'A','girl':'A','man':'B','boy':'B','fola':'A','rami':'B','話者1':'A','話者2':'B','ナレーター':'N'};
+const PUBLIC_SET1 = `N: Listen to the first conversation.
+@repeat 2
+A: When does the bus leave?
+B: It leaves at three fifteen.
+@pause 2
+@end
+N: Question. What time does the bus leave?
+@pause 5
+@split
+N: Listen to the next conversation.
+A: Where are we going after school?
+B: Let's go to the library.
+N: Question. Where will they go?
+@pause 5
+@split
+A: How do you get to school?
+B: I take the bus.
+N: Question. How does the boy get to school?
+@pause 5`;
+const PUBLIC_SET2 = `N: Listen to the first conversation.
+@repeat 2
+A: When does the train leave?
+B: It leaves at four thirty.
+@pause 2
+@end
+N: Question. What time does the train leave?
+@pause 5
+@split
+A: Where shall we go on Saturday?
+B: Let's visit the museum.
+N: Question. Where will they go?
+@pause 5
+@split
+A: How do you get to town?
+B: I take the train.
+N: Question. How does the boy get to town?
+@pause 5`;
+const NUM=['One','Two','Three','Four','Five'];
+function sample(n){return n===1?PUBLIC_SET1:PUBLIC_SET2;}
+const BASIC_EXAMPLE = `# 基本表現例：A＝話者1 / B＝話者2 / N＝ナレーター
+# コメント行（#）は読み上げません。
+N: Listen to the conversation.
+@pause 1.5
+
+# @repeat 2 から @end までを2回繰り返す。
+@repeat 2
+A: What are you going to do after school?
+B: I'm going to visit the library.
+A: What are you going to do there?
+B: I want to borrow an English book.
+@pause 2
+@end
+
+# @split はここで生成区間を分ける。
+@split
+N: What is the boy going to do after school?
+@pause 5
+# ここまで。最後に5秒の解答時間。
+`;
+const NARRATION_EXAMPLE = `# ナレーション例：話者名も含めてNの声で読みます。
+Mary: Good morning.
+Jeff: How are you today?
+
+Last Sunday, I went to the city library.
+I found a book about animals and read it by the window.
+It was very interesting.
+
+@pause 1.5
+# 同じ英文を2回読みます。
+@repeat 2
+We are going to have a school festival next month.
+Our class will sell sandwiches and juice to visitors.
+@end
+
+@split
+Try reading these sentences aloud.
+@pause 3
+`;
+const READING_1 = `A Visit to the Library.
+Last Sunday, my friend and I went to the city library.　We wanted to find some books for our English class.　I found a book about animals, but my friend could not find one.　A kind woman showed us where the books were.　After that, we sat by the window and read for a while.
+We had to leave at noon, so we borrowed two books and went home.`;
+const READING_2 = `Our School Festival.
+Our class is going to have a school festival next month. We are going to sell sandwiches and juice to visitors. At first, we wanted to make cakes, but they cost too much. We talked about our plan and decided to make something easy. After school, we went to a store to check the prices. We hope that many people will come to our festival.`;
+// Bilingual samples; keep the original English-only benchmark passage unchanged.
+function sample1WithIntro(){
+ const original=sample(1);
+ const timed=autoSchedule(normalizeScript(original,'dialogue').text);
+ return 'N: これから英語の会話を聞きます。会話の内容を聞いて、質問に答えてください。\n@pause 1\n'+timed.text;
+}
+const READING_1_WITH_INTRO='これから英文の音読練習をします。英文を聞いて、続いて声に出して読みましょう。\n@pause 1\n'+READING_1;
+function getScriptMode(){return $('scriptMode').value==='narration'?'narration':'dialogue';}
+function activeRoles(cfg){return cfg.scriptMode==='narration'?['N']:['A','B','N'];}
+function scriptModeUI(){
+ const narr=getScriptMode()==='narration';
+ $('scriptLabel').textContent=narr?'ナレーション原稿（話者名も読み上げ）':'会話・ナレーション原稿（A / B / N）';
+ $('scriptModeHelp').textContent=narr?'話者名を含む英文をそのままNの声で読みます。空行は段落区切り。制御コマンドも使えます。':'話者ラベルの後に複数文・複数行を入力できます。次のラベルまで同じ声で読みます。';
+ $('script').placeholder=narr?'Mary: Good morning.\nJeff: How are you today?':'A: Good morning.\nHow are you today?\nB: I’m fine. Thank you.';
+ for(const r of ['A','B']){$('jaRow'+r).hidden=narr;$('local'+r).closest('.keyrow').parentElement.hidden=narr;$('speed'+r).parentElement.hidden=narr;}
+ $('manualSpeedPanel').querySelector('.three').style.gridTemplateColumns=narr?'1fr':'';
+ $('sentenceGapField').hidden=false;$('turnGapField').hidden=narr;updateSentenceGapLabel();
+ volumeModeUI();$('swapVoices').hidden=narr;$('preload').textContent=narr?'ナレーターのモデルを読み込む':'選択したモデルを読み込む';
+}
+// Normalize continuation lines into logical speaker blocks, not separate audio turns.
+// Commands keep the previous role. Blank narration lines delimit paragraphs.
+function normalizeScript(raw,mode,{initialRole=null,literalFirst=false,lineOffset=0}={}){
+ const out=[],lineNumbers=[];let role=mode==='narration'?'N':initialRole,parts=[],start=0,awaitingLabel=false;
+ const emit=(line,n)=>{out.push(line);lineNumbers.push(n);};
+ function flush(){
+  if(parts.length){emit(role+': '+parts.join(' ').replace(/\s+/g,' ').trim(),start);parts=[];awaitingLabel=false;}
+  else if(awaitingLabel)throw Error(start+'行目：話者名の後に英文を入力してください。');
+ }
+ const lines=raw.replace(/\r\n?/g,'\n').split('\n');
+ for(let i=0;i<lines.length;i++){
+  const line=lines[i].trim(),ln=i+1+lineOffset,fail=m=>{throw Error(ln+'行目：'+m);};
+  const literal=literalFirst&&i===0;
+  if(!literal&&line.startsWith('#'))continue;
+  if(!line){if(mode==='narration'&&parts.length)flush();continue;}
+  if(!literal&&line.startsWith('@')){flush();emit(line,ln);continue;}
+  const m=literal?null:line.match(/^([^:：]+)[:：]\s*(.*)$/);
+  const key=m?m[1].trim().toLowerCase().replace(/\s+/g,''):'',next=Object.hasOwn(LABELS,key)?LABELS[key]:null;
+  // Narration is literal text: preserve every speaker label, including N:.
+  // Only explicit control commands and comment lines above are interpreted.
+  if(mode==='narration'){
+   if(!parts.length)start=ln;
+   parts.push(line);
+   continue;
+  }
+  const recognized=next;
+  if(recognized){
+   flush();role=next;start=ln;awaitingLabel=true;
+   if(m[2].trim()){parts.push(m[2].trim());awaitingLabel=false;}
+   continue;
+  }
+  if(mode==='dialogue'&&m&&!next&&(/^[a-z]$|^speaker\d+$/i.test(key)||/^話者\d+$/.test(key)))fail('未対応の話者「'+m[1]+'」。A / B / N を使ってください。');
+  if(!role)fail('最初の英文にA: / B: / N: の話者名を指定してください。ナレーションモードでは不要です。');
+  if(!parts.length&&!awaitingLabel)start=ln;
+  parts.push(line);awaitingLabel=false;
+ }
+ flush();
+ return {text:out.join('\n'),lineNumbers};
+}
+// Add timing internally; preserve explicit repeat and split controls exactly.
+function autoSchedule(raw){
+ const fallback={text:raw,kind:/^\s*@/m.test(raw)?'manual':'plain'};
+ if(/^\s*@pause\b/im.test(raw))return fallback;
+ const rows=raw.replace(/\r\n?/g,'\n').split('\n').map(x=>x.trim()).filter(x=>x&&!x.startsWith('#'));
+ const partOne=x=>/^N[:：]\s*Part\s+(?:One|1)[.。]?$/i.test(x||'');
+ const partTwo=x=>/^N[:：]\s*Part\s+(?:Two|2)[.。]?$/i.test(x||'');
+ const number=x=>/^N[:：]\s*Number\s+(?:[A-Za-z]+|\d+)[.。]?$/i.test(x||'');
+ const questionNumber=x=>/^N[:：]\s*Question\s+Number\s+(?:[A-Za-z]+|\d+)[.。]?$/i.test(x||'');
+ const question=x=>/^N[:：]\s*.+[?？]$/.test(x||'');
+ const dialogue=x=>/^([^:：]+)[:：]\s*.+$/.test(x||'')&&!/^N[:：]/i.test(x);
+ const split=x=>/^@split$/i.test(x||''), repeat=x=>/^@repeat\s+\d+$/i.test(x||''), end=x=>/^@end$/i.test(x||'');
+ if(!partOne(rows[0])&&!number(rows[0]))return fallback;
+ const out=[];let i=0;const takeSplits=()=>{while(split(rows[i]))out.push(rows[i++]);};
+ if(partOne(rows[i]))out.push(rows[i++]);takeSplits();
+ let count=0;
+ while(number(rows[i])){const head=rows[i++],body=[];while(i<rows.length&&!number(rows[i])&&!partTwo(rows[i])&&!split(rows[i]))body.push(rows[i++]);if(body.length<2||!question(body.at(-1))||!body.slice(0,-1).every(dialogue))return fallback;const q=body.pop();out.push(head,'@pause 1',...body,'@pause 2',q,'@pause 5');count++;takeSplits();}
+ if(!count)return fallback;
+ if(partTwo(rows[i])){
+   out.push(rows[i++],'@pause 1');const begin=repeat(rows[i])?rows[i++]:null,conversation=[];
+   while(i<rows.length&&!questionNumber(rows[i])&&!end(rows[i])&&!split(rows[i]))conversation.push(rows[i++]);
+   if(!conversation.length||!conversation.every(dialogue))return fallback;
+   if(begin){if(!end(rows[i]))return fallback;out.push(begin,...conversation,'@pause 2',rows[i++]);}else{if(end(rows[i]))return fallback;out.push(...conversation,'@pause 2');}
+   takeSplits();let questions=0;
+   while(questionNumber(rows[i])){const hd=rows[i++],r=repeat(rows[i])?rows[i++]:null,q=rows[i++];if(!question(q))return fallback;out.push(hd);if(r){if(!end(rows[i]))return fallback;out.push(r,q,'@pause 1',rows[i++]);}else out.push(q);out.push('@pause 5');questions++;takeSplits();}
+   if(!questions)return fallback;
+ }
+ if(i!==rows.length)return fallback;
+ return {text:out.join('\n'),kind:'exam'};
+}
+function wordCount(s){return (s.replace(/<[^>]*>/g,' ').match(/[\p{L}\p{N}]+(?:['’\-][\p{L}\p{N}]+)*/gu)||[]).length;}
+// Parse into ordered audio jobs and exact inserted silences. Repeat nodes reuse the same jobs.
+function parseScript(input,lineNumbers=null){
+ let seq=[], root=seq, group=null, inGroup=0, pending=[], jobs=[], id=0;
+ function flush(){if(!pending.length)return;const job={kind:'speech',id:id++,turns:pending,words:pending.reduce((s,t)=>s+wordCount(t.text),0)};jobs.push(job);seq.push(job);pending=[];}
+ const lines=input.replace(/\r\n?/g,'\n').split('\n');
+ for(let i=0;i<lines.length;i++){const line=lines[i].trim();if(!line||line.startsWith('#'))continue;const fail=m=>{throw Error(`${lineNumbers?.[i]??i+1}行目：${m}`)};let m;
+  if((m=line.match(/^@pause\s+(\d+(?:\.\d+)?)$/i))){flush();const sec=+m[1];if(sec>60)fail('無音は0～60秒で指定してください。');seq.push({kind:'pause',sec});continue;}
+  if((m=line.match(/^@repeat\s+(\d+)$/i))){flush();if(group)fail('反復の入れ子は使用できません。');inGroup=+m[1];if(inGroup<1||inGroup>5)fail('反復回数は1～5回です。');group=[];seq=group;continue;}
+  if(/^@end$/i.test(line)){flush();if(!group)fail('@repeat と対応しない @end です。');if(!group.length)fail('反復区間が空です。');seq=root;for(let k=0;k<inGroup;k++)seq.push(...group);group=null;continue;}
+  if(/^@split$/i.test(line)){if(group)fail('@split は反復区間の外に書いてください。');flush();seq.push({kind:'split'});continue;}
+  if(line.startsWith('@'))fail('未対応の指示です。@pause / @repeat / @end / @split を使ってください。');
+  m=line.match(/^([^:：]+)[:：]\s*(.+)$/);if(!m)fail('話者名とコロンが必要です（A: 英文）。');
+  const roleKey=m[1].toLowerCase().replace(/\s+/g,'');const role=Object.hasOwn(LABELS,roleKey)?LABELS[roleKey]:null;if(!role)fail('未対応の話者「'+m[1]+'」。A / B / N を使ってください。');
+  if(!m[2].trim())fail('発話が空です。');
+  // Narration belongs to a separate request, allowing a third voice while the dialogue retains two speakers.
+  if(pending.length && ((role==='N') !== (pending[0].role==='N')))flush();
+  pending.push({role,text:m[2].trim()});
+ }
+ flush();if(group)throw Error('@repeat に対応する @end がありません。');if(!jobs.length)throw Error('原稿に発話がありません。');
+ const spoken=root.filter(x=>x.kind==='speech');const words=spoken.reduce((s,j)=>s+j.words,0), turns=spoken.reduce((s,j)=>s+j.turns.length,0), silence=root.filter(x=>x.kind==='pause').reduce((s,j)=>s+j.sec,0);
+ if(root.length>500||words>12000||silence>1800)throw Error('原稿が長すぎます。セットを分けて入力してください。');
+ return {sequence:root,jobs,words,turns,silence};
+}
+// Split long logical turns at sentence / clause / word boundaries. Never truncate text.
+// 240 characters is the existing conservative Kokoro limit; Piper has a 400-char internal chunk
+// threshold. Gemini is deliberately bounded to 1200 characters per job, not a service guarantee.
+function splitSpeechText(text,engine){
+ const max=engine==='webspeech'?180:engine==='kokoro'?240:engine==='piper'?400:1200;
+ const full=text.trim().replace(/\s+/g,' '),chunks=[];
+ let rest=full;
+ const segmenter=typeof Intl.Segmenter==='function'?new Intl.Segmenter('en',{granularity:'sentence'}):null;
+ while(rest.length>max){
+  let cut=0;
+  if(segmenter){
+   for(const seg of segmenter.segment(rest)){
+    const end=seg.index+seg.segment.trimEnd().length;
+    if(end>max)break;
+    if(rest[end]===' ')cut=end;
+   }
+  }else{
+   for(const m of rest.slice(0,max+1).matchAll(/[.!?][”"')\]]* /g))cut=m.index+m[0].length-1;
+  }
+  if(!cut){for(const m of rest.slice(0,max+1).matchAll(/[,;:] /g))cut=m.index+1;}
+  if(!cut)cut=rest.lastIndexOf(' ',max);
+  if(cut<=0)throw Error('1語が長すぎるため安全に分割できません。原稿を確認してください。');
+  chunks.push(rest.slice(0,cut));rest=rest.slice(cut+1);
+ }
+ if(rest)chunks.push(rest);
+ if(!chunks.length||chunks.join(' ')!==full)throw Error('原稿分割の整合性を確認できません。');
+ return chunks;
+}
+// Sentence boundaries in narration: English sentence segmentation, plus common
+// titles, initials and nonterminal abbreviations. No content is removed or added.
+function splitNarrationSentences(text){
+ const full=text.trim().replace(/\s+/g,' ');
+ let parts=[];
+ if(typeof Intl.Segmenter==='function'){
+  parts=Array.from(new Intl.Segmenter('en',{granularity:'sentence'}).segment(full),x=>x.segment.trim()).filter(Boolean);
+ }else{
+  // Fallback preserves punctuation, decimal points and closing quotation marks.
+  let start=0;
+  for(const m of full.matchAll(/[.!?。！？]+[”’"')\]]* +/g)){
+   const end=m.index+m[0].length;
+   parts.push(full.slice(start,end).trim());start=end;
+  }
+  if(start<full.length)parts.push(full.slice(start));
+ }
+ const merged=[];
+ for(const part of parts){
+  const prev=merged.at(-1);
+  // A capitalized name after a title or initial is not a new sentence.
+  const title=prev&&/(?:^|\s)(?:Mr|Mrs|Ms|Dr|Prof|Rev|Gen|Lt|Col|Capt|Sgt|St|Mt)\.$/i.test(prev);
+  const initial=prev&&/(?:^|\s)[A-Z]\.$/.test(prev);
+  const abbreviation=prev&&/(?:^|\s)(?:e\.g|i\.e|vs)\.$/i.test(prev);
+  if(prev&&(title||initial||abbreviation)&&/^[\p{L}\p{N}]/u.test(part))merged[merged.length-1]=prev+' '+part;
+  else merged.push(part);
+ }
+ if(!merged.length||merged.join(' ')!==full)throw Error('文の分割の整合性を確認できません。');
+ return merged;
+}
+// Dialogue: split only at genuine sentence-ending periods, not decimal points or
+// common abbreviations. Questions/exclamations retain the existing dialogue gap.
+function periodEnd(text){return /[.。][”’"')\]」』）】]*$/.test(text.trim());}
+function splitDialoguePeriods(text){
+ const merged=[];
+ for(const part of splitNarrationSentences(text)){
+  if(merged.length&&!periodEnd(merged.at(-1)))merged[merged.length-1]+=' '+part;
+  else merged.push(part);
+ }
+ return merged;
+}
+// Language segmentation works for spoken spans, not control commands or speaker labels.
+// Japanese script includes Han, Hiragana, Katakana and iteration marks.
+const JP_CHAR=/[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}々〆ヶー]/u;
+const LATIN_CHAR=/\p{Script=Latin}/u;
+function autoLanguages(text){
+ if(!JP_CHAR.test(text))return [{lang:'en',text:text.trim()}];
+ const out=[];let lang=null,buf='';
+ const flush=()=>{if(buf.trim())out.push({lang:lang||'ja',text:buf.trim()});buf='';};
+ for(const ch of text){
+  const next=JP_CHAR.test(ch)?'ja':LATIN_CHAR.test(ch)?'en':null;
+  if(next&&lang&&next!==lang)flush();
+  if(next)lang=next;
+  buf+=ch;
+ }
+ flush();return out;
+}
+function languageSpans(text){
+ const source=text.trim();let pos=0,mode=null,spans=[];
+ const add=t=>{if(!t.trim())return;if(mode)spans.push({lang:mode,text:t.trim()});else spans.push(...autoLanguages(t));};
+ for(const m of source.matchAll(/\[(\/?)(ja|en)\]/gi)){
+  add(source.slice(pos,m.index));const lang=m[2].toLowerCase();
+  if(m[1]){if(mode!==lang)throw Error('言語指定 [ja]…[/ja] または [en]…[/en] を確認してください。');mode=null;}
+  else{if(mode)throw Error('言語指定を入れ子にできません。');mode=lang;}
+  pos=m.index+m[0].length;
+ }
+ add(source.slice(pos));if(mode)throw Error('言語指定の閉じタグがありません。');
+ // Preserve separate adjacent fragments, so explicit overrides never change
+ // the preceding English-only or Japanese-only content.
+ if(!spans.length)throw Error('読み上げる原稿がありません。');
+ return spans;
+}
+function splitJapaneseSentences(text){
+ const s=text.trim().replace(/\s+/g,' ');if(!s)return [];
+ let parts;
+ if(typeof Intl.Segmenter==='function')parts=Array.from(new Intl.Segmenter('ja',{granularity:'sentence'}).segment(s),x=>x.segment.trim()).filter(Boolean);
+ else parts=(s.match(/[^。！？!?]+[。！？!?]*|[。！？!?]+/gu)||[s]).map(x=>x.trim()).filter(Boolean);
+ if(parts.join('').replace(/\s/g,'')!==s.replace(/\s/g,''))throw Error('日本語の文分割を確認してください。');
+ return parts;
+}
+function splitJapaneseChunks(text,max=160){
+ const out=[];let rest=text.trim();
+ while(rest.length>max){
+  let cut=0;
+  if(typeof Intl.Segmenter==='function')for(const seg of new Intl.Segmenter('ja',{granularity:'word'}).segment(rest)){const end=seg.index+seg.segment.length;if(end>max)break;cut=end;}
+  if(!cut){let n=0;for(const ch of rest){if(n+ch.length>max)break;n+=ch.length;}cut=n;}
+  if(!cut)throw Error('日本語原稿の分割に失敗しました。');
+  out.push(rest.slice(0,cut).trim());rest=rest.slice(cut).trimStart();
+ }
+ if(rest)out.push(rest);return out.filter(Boolean);
+}
+function langEnd(text){return /[.。!?！？][”’"')\]」』）】]*$/.test(text.trim());}
+function langOf(t){return t.lang||'en';}
+function selectionLanguageSlice(raw,start,end){
+ // Preserve a language override when only its spoken content is selected.
+ let before=null,after=null,mode=null;
+ for(const m of raw.matchAll(/\[(\/?)(ja|en)\]/gi)){
+  const a=m.index,b=a+m[0].length;
+  if((start>a&&start<b)||(end>a&&end<b))throw Error('言語指定タグの途中から選択しないでください。');
+  if(b<=start)mode=m[1]?null:m[2].toLowerCase();
+ }
+ before=mode;mode=null;
+ for(const m of raw.matchAll(/\[(\/?)(ja|en)\]/gi))if(m.index+m[0].length<=end)mode=m[1]?null:m[2].toLowerCase();
+ after=mode;
+ return (before?'['+before+']':'')+raw.slice(start,end)+(after?'[/'+after+']':'');
+}
+
+function makePlan(source,engine,narrationGap=null,periodGap=.5){
+ const jobs=[],sequence=[],byKey=new Map();let seen=false,explicit=false,pause=0,spokenTurns=0,previousPeriod=false;
+ function pending(){if(seen||explicit){const sec=explicit?pause:(narrationGap===null?(previousPeriod?periodGap:getGap()):narrationGap);if(sec>0)sequence.push({kind:'pause',sec});}explicit=false;pause=0;}
+ for(const node of source.sequence){
+  if(node.kind==='pause'){explicit=true;pause+=node.sec;continue;}
+  if(node.kind==='split')continue;
+  for(let i=0;i<node.turns.length;i++){
+   pending();const t=node.turns[i],key=node.id+':'+i;
+   let chunks=byKey.get(key);
+   if(!chunks){
+    chunks=[];
+    for(const span of languageSpans(t.text)){
+     let sentences=span.lang==='ja'?splitJapaneseSentences(span.text):narrationGap===null?splitDialoguePeriods(span.text):splitNarrationSentences(span.text);
+     if(span.lang==='ja'&&narrationGap===null){const merged=[];for(const sentence of sentences){if(merged.length&&!periodEnd(merged.at(-1)))merged[merged.length-1]+=' '+sentence;else merged.push(sentence);}sentences=merged;}
+     for(let i=0;i<sentences.length;i++){
+      const sentence=sentences[i],last=chunks.at(-1),gapBefore=!!last&&(i>0||(narrationGap===null?periodEnd(last.text):langEnd(last.text)));
+      const texts=span.lang==='ja'?splitJapaneseChunks(sentence,engine==='webspeech'?150:160):splitSpeechText(sentence,engine);
+      const items=texts.map((text,k)=>{const turn={role:t.role,text,...(span.lang==='ja'?{lang:'ja'}:{})};const job={kind:'speech',id:jobs.length,turns:[turn],words:span.lang==='ja'?0:wordCount(text),chunk:k+1,chunkCount:texts.length};jobs.push(job);return job;});
+      chunks.push({items,gapBefore,text:sentence});
+     }
+    }
+    byKey.set(key,chunks);
+   }
+   // Insert only between sentences, never between long chunks of the same sentence.
+   for(let j=0;j<chunks.length;j++){
+    const between=narrationGap===null?periodGap:narrationGap;
+    if(chunks[j].gapBefore&&between>0)sequence.push({kind:'pause',sec:between});
+    sequence.push(...chunks[j].items);spokenTurns++;
+   }
+   seen=true;previousPeriod=periodEnd(chunks.at(-1)?.text||t.text);
+  }
+ }
+ if(explicit&&pause>0)sequence.push({kind:'pause',sec:pause});
+ if(jobs.length>500||sequence.length>1500)throw Error('自動分割後の原稿が長すぎます。別のセットに分けてください。');
+ return {...source,words:sequence.filter(x=>x.kind==='speech').reduce((n,x)=>n+x.words,0),turns:spokenTurns,engine,mode:'precise',jobs,sequence};
+}
+function summarize(sec){const s=Math.round(sec);return `${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;}
+function numWpm(){let n=Number($('wpm').value);return Number.isFinite(n)&&n>=60&&n<=240?n:130;}
+function getNarrationGap(){const n=Number($('sentenceGap').value);return Number.isFinite(n)?Math.max(0,Math.min(5,n)):0.5;}
+function updateSentenceGapLabel(){const value=getNarrationGap().toFixed(1)+' 秒';$('sentenceGapValue').textContent=value;$('sentenceGap').setAttribute('aria-valuetext',value);}
+function getGap(){const n=Number($('turnGap').value);return Number.isFinite(n)?Math.max(0,Math.min(5,n)):0.5;}
+const KOKORO_VOICES=["af_heart", "af_alloy", "af_aoede", "af_bella", "af_jessica", "af_kore", "af_nicole", "af_nova", "af_river", "af_sarah", "af_sky", "am_adam", "am_echo", "am_eric", "am_fenrir", "am_liam", "am_michael", "am_onyx", "am_puck", "am_santa", "bf_emma", "bf_isabella", "bm_george", "bm_lewis", "bf_alice", "bf_lily", "bm_daniel", "bm_fable"];
+const PIPER_VOICES=["en_US-joe-medium", "en_US-kristin-medium", "en_US-norman-medium", "en_US-ljspeech-medium"];
+const VOICE_OPTIONS={kokoro:KOKORO_VOICES,piper:PIPER_VOICES};
+const PIPER_MULTI=new Set();
+const JAPANESE_MODELS=[];
+const JP_PREVIEW='こんにちは。次の会話を聞いてください。';
+function jpVoiceUI(web){$('japaneseVoices').hidden=!web;$('preloadJa').hidden=true;$('jpEngineLabel').textContent='Web Speech API';if(!web)for(const r of ['A','B','N'])$('localJa'+r).replaceChildren();}
+function voiceFor(cfg,turn){return langOf(turn)==='ja'&&cfg.engine!=='gemini'?cfg.jaVoices[turn.role]:cfg.voices[turn.role];}
+function engineFor(cfg,turn){return langOf(turn)==='ja'&&['piper','kokoro'].includes(cfg.engine)?'piperplus':cfg.engine;}
+function hasJapanese(parsed){return !!parsed?.jobs.some(j=>langOf(j.turns[0])==='ja');}
+
+const VOICE_DEFAULTS={kokoro:{A:'af_heart',B:'am_fenrir',N:'am_michael'},piper:{A:'en_US-kristin-medium',B:'en_US-norman-medium',N:'en_US-joe-medium'}};
+function voiceLabel(engine,v){
+ if(engine==='kokoro')return (v[0]==='a'?'米':'英')+'・'+(v[1]==='f'?'女性':'男性')+' '+v;
+ // Piper: model IDs are authoritative, not inferred gender from listening.
+ const m=v.match(/^en_(US|GB)-(.+)-(low|medium|high)$/);return m?(m[1]==='US'?'米':'英')+'・'+m[2]+' ('+m[3]+')'+(m[2]==='joe'?' 【新版】':'')+(PIPER_MULTI.has(v)?' [speaker 0]':''):v;
+}
+const SPEED_REFERENCE=[{"engine":"piper","voice":"en_US-joe-medium","seconds":20.178,"wpm":205.17395182872434,"rms":-24.9222197467374,"peak":-2.803409972464863,"backend":"新版・WASM"},{"engine":"piper","voice":"en_US-kristin-medium","seconds":19.620708333333333,"wpm":211.0015566036734,"rms":-22.967340255661437,"peak":-4.492285767178213,"backend":"WASM"},{"engine":"piper","voice":"en_US-norman-medium","seconds":17.98375,"wpm":230.2078265100438,"rms":-24.829897342457492,"peak":-5.835965355450754,"backend":"WASM"},{"engine":"piper","voice":"en_US-ljspeech-medium","seconds":20.979125,"wpm":197.3390215273516,"rms":-23.600051944775473,"peak":-3.8134755228652146,"backend":"WASM"},{"engine":"kokoro","voice":"af_heart","seconds":21.15,"wpm":195.74468,"rms":-23.52108,"peak":-4.56103,"backend":"前版 WASM"},{"engine":"kokoro","voice":"af_alloy","seconds":23.4,"wpm":176.92308,"rms":-22.32949,"peak":-0.80429,"backend":"前版 WASM"},{"engine":"kokoro","voice":"af_aoede","seconds":21.3,"wpm":194.3662,"rms":-18.50712,"peak":-0.412,"backend":"前版 WASM"},{"engine":"kokoro","voice":"af_bella","seconds":23.075,"wpm":179.41495,"rms":-22.94332,"peak":-2.76761,"backend":"前版 WASM"},{"engine":"kokoro","voice":"af_jessica","seconds":20.675,"wpm":200.24184,"rms":-22.77195,"peak":-0.63811,"backend":"前版 WASM"},{"engine":"kokoro","voice":"af_kore","seconds":22.25,"wpm":186.06742,"rms":-19.14156,"peak":-2.95108,"backend":"前版 CPU"},{"engine":"kokoro","voice":"af_nicole","seconds":31.825,"wpm":130.08641,"rms":-22.80224,"peak":-1.32962,"backend":"前版 CPU"},{"engine":"kokoro","voice":"af_nova","seconds":22.55,"wpm":183.59202,"rms":-27.30705,"peak":-6.89672,"backend":"前版 CPU"},{"engine":"kokoro","voice":"af_river","seconds":20.4,"wpm":202.94118,"rms":-22.09981,"peak":-1.12839,"backend":"前版 CPU"},{"engine":"kokoro","voice":"af_sarah","seconds":23.725,"wpm":174.49947,"rms":-22.18063,"peak":-0.00027,"backend":"前版 CPU"},{"engine":"kokoro","voice":"af_sky","seconds":22.225,"wpm":186.27672,"rms":-24.36515,"peak":-3.94648,"backend":"前版 CPU"},{"engine":"kokoro","voice":"am_adam","seconds":21.95,"wpm":188.61048,"rms":-19.46205,"peak":-0.54786,"backend":"前版 CPU"},{"engine":"kokoro","voice":"am_echo","seconds":23.225,"wpm":178.25619,"rms":-22.75925,"peak":-3.73814,"backend":"前版 CPU"},{"engine":"kokoro","voice":"am_eric","seconds":20.525,"wpm":201.70524,"rms":-21.51389,"peak":-5.49502,"backend":"前版 CPU"},{"engine":"kokoro","voice":"am_fenrir","seconds":21.075,"wpm":196.44128,"rms":-20.01923,"peak":-0.00027,"backend":"前版 CPU"},{"engine":"kokoro","voice":"am_liam","seconds":20.625,"wpm":200.72727,"rms":-22.13011,"peak":-1.35127,"backend":"前版 CPU"},{"engine":"kokoro","voice":"am_michael","seconds":24.625,"wpm":168.12183,"rms":-24.77823,"peak":-4.48873,"backend":"前版 CPU"},{"engine":"kokoro","voice":"am_onyx","seconds":23.3,"wpm":177.6824,"rms":-23.09819,"peak":-1.46505,"backend":"前版 CPU"},{"engine":"kokoro","voice":"am_puck","seconds":21.15,"wpm":195.74468,"rms":-19.33981,"peak":-0.00027,"backend":"前版 CPU"},{"engine":"kokoro","voice":"am_santa","seconds":21.75,"wpm":190.34483,"rms":-23.08902,"peak":-1.93237,"backend":"前版 WASM"},{"engine":"kokoro","voice":"bf_emma","seconds":22.125,"wpm":187.11864,"rms":-21.30949,"peak":-2.5232,"backend":"前版 WASM"},{"engine":"kokoro","voice":"bf_isabella","seconds":22.675,"wpm":182.57993,"rms":-18.59388,"peak":0,"backend":"前版 WASM"},{"engine":"kokoro","voice":"bm_george","seconds":24.925,"wpm":166.09829,"rms":-21.54303,"peak":-5.62372,"backend":"前版 WASM"},{"engine":"kokoro","voice":"bm_lewis","seconds":24.875,"wpm":166.43216,"rms":-24.52336,"peak":-0.18052,"backend":"前版 WASM"},{"engine":"kokoro","voice":"bf_alice","seconds":22.075,"wpm":187.54247,"rms":-21.01303,"peak":-0.679,"backend":"前版 WASM"},{"engine":"kokoro","voice":"bf_lily","seconds":22.15,"wpm":186.90745,"rms":-21.58357,"peak":-0.65553,"backend":"前版 WASM"},{"engine":"kokoro","voice":"bm_daniel","seconds":21.65,"wpm":191.22402,"rms":-21.74238,"peak":-4.58661,"backend":"前版 WASM"},{"engine":"kokoro","voice":"bm_fable","seconds":23.1,"wpm":179.22078,"rms":-23.60973,"peak":0,"backend":"前版 WASM"}];
+function renderSpeedReference(){
+ const rows=$('speedReferenceRows');rows.replaceChildren();
+ $('benchmarkText').textContent=READING_1.split('\n').slice(1).join(' ').replace(/\s+/g,' ').trim();
+ const complete=SPEED_REFERENCE.filter(r=>Number.isFinite(r.wpm));
+ $('benchmarkSummary').textContent='測定済み：Piper '+complete.filter(r=>r.engine==='piper').length+' / '+PIPER_VOICES.length+'、Kokoro '+complete.filter(r=>r.engine==='kokoro').length+' / '+KOKORO_VOICES.length+'。';
+ for(const row of SPEED_REFERENCE){const tr=document.createElement('tr');const label=(row.engine==='kokoro'?'Kokoro / ':'Piper / ')+row.voice+(row.engine==='piper'&&PIPER_MULTI.has(row.voice)?' [speaker 0]':'');const fmt=(x,d)=>Number.isFinite(x)?x.toFixed(d):'—';const cells=[label,fmt(row.seconds,2),fmt(row.wpm,0),fmt(row.rms,1),fmt(row.peak,1),row.backend||'—'];
+ for(let i=0;i<cells.length;i++){const td=document.createElement('td');td.textContent=cells[i];td.style.cssText='border-top:1px solid #d5e1eb;padding:8px;'+(i?'text-align:center;':'')+(i===2?'background:#e8f3ff;color:#164b85;font-weight:bold;':'');tr.append(td);}rows.append(tr);}
+}
+function speedModeUI(){const gem=false,web=getEngine()==='webspeech',manual=web||$('speedMode').value==='manual';
+ $('localSpeedSettings').hidden=gem;$('speedMode').hidden=web;$('speedMode').previousElementSibling.hidden=web;$('manualSpeedPanel').hidden=!manual;$('autoSpeedHelp').hidden=manual;$('wpmField').hidden=!gem&&manual;const auto=!gem&&!web&&!manual;$('volumeSettings').hidden=auto;$('autoLevelField').hidden=!auto;}
+function speedSettingsValid(cfg){return cfg.speedMode==='manual'?activeRoles(cfg).every(r=>$('speed'+r).checkValidity()&&Number.isFinite(cfg.manualSpeeds[r])&&cfg.manualSpeeds[r]>=.5&&cfg.manualSpeeds[r]<=2):$('wpm').checkValidity()&&(cfg.speedMode!=='auto'||$('targetLevelNum').checkValidity());}
+function speedValidationMessage(cfg){return cfg.speedMode==='manual'?'A・B・Nの速度倍率は0.50～2.00で入力してください。':'WPMは60～240、目標音量は−36～−10 dBFSで指定してください。';}
+function estimateDuration(parsed,cfg){
+ if(cfg.engine==='webspeech'||hasJapanese(parsed))return '—';
+ if(cfg.speedMode!=='manual')return summarize(parsed.words*60/cfg.wpm+estimatedSilence(parsed,cfg.gap));
+ // Standard-speed duration from the Reading 1 benchmark.
+ let speech=0;
+ for(const item of parsed.sequence){if(item.kind==='pause')continue;const turn=item.turns[0],speed=cfg.manualSpeeds[turn.role],ref=SPEED_REFERENCE.find(x=>x.engine===cfg.engine&&x.voice===cfg.voices[turn.role]);
+  if(!ref||!Number.isFinite(ref.wpm)||!Number.isFinite(speed)||speed<=0)return '—';
+  speech+=wordCount(turn.text)*60/(ref.wpm*speed);
+ }
+ return summarize(speech+estimatedSilence(parsed,cfg.gap));
+}
+const presets={};
+function getEngine(){return ['kokoro','piper','webspeech'].includes($('engine').value)?$('engine').value:'piper';}
+function engineUI(){
+ const e=getEngine(),gem=false,web=e==='webspeech';
+ $('localVoices').hidden=false;
+ $('callsLabel').textContent=web?'読み上げ区間数':gem?'API生成回数':'端末内生成区間数';
+ $('webNotice').hidden=!web;$('preload').hidden=web;$('webRefreshVoices').hidden=!web;$('outputRateField').hidden=web;
+ $('modelVoiceHelp').hidden=web;$('webVoiceHelp').hidden=!web;
+ $('formatBadge').textContent=web?'即時読み上げ・保存不可':`WAV · ${snapshot().outputRate/1000} kHz mono`;
+ $('run').disabled=active||mp3Busy||web;
+ $('engineDetails').open=false;
+ $('engineHelp').textContent=web?'Web Speech APIはブラウザが提供する音声を直接読み上げます。Local音声を初期選択します。Online音声は明示的に選択してください。APIキーは不要です。':gem?'原稿をGoogleへ送るクラウド合成です。APIキー・利用制限・料金に注意してください。':'APIキー不要・音声合成は端末内で行い、英文は送信しません。初回はモデルを取得するためインターネットが必要です。端末の性能・ストレージに依存します。'+(e==='piper'?' Piperは声ごとにモデルを取得するため、3話者ではKokoroより初回取得量が大きくなる場合があります。':'');
+ if(!gem)jpVoiceUI(web);
+ if(web)syncWebVoices();
+ else if(!gem)for(const role of ['A','B','N']){const el=$('local'+role);el.replaceChildren(...VOICE_OPTIONS[e].map(v=>{const opt=document.createElement('option');opt.value=v;opt.textContent=voiceLabel(e,v);return opt;}));el.value=presets[e]?.[role]||VOICE_DEFAULTS[e][role];}
+ speedModeUI();volumeUI();
+}
+// Convert a textarea selection to a plan without touching the remaining text.
+// In dialogue mode infer the active role from the original text before the selection.
+function selectionSource(raw,start,end,mode){
+ if(!Number.isInteger(start)||!Number.isInteger(end)||start<0||end>raw.length||end<=start)throw Error('原稿内で読み上げたい範囲を選択してください。');
+ const text=raw.slice(start,end);
+ if(!text.trim())throw Error('空白以外の文字を選択してください。');
+ let pos=0,initialRole=null,literalFirst=false,lineOffset=0,firstLine=1,lastLine=1;
+ const lines=raw.split('\n');
+ for(let i=0;i<lines.length;i++){
+  const line=lines[i],lineEnd=pos+line.length,trim=line.trim(),indent=line.length-line.trimStart().length;
+  const m=trim.match(/^([^:：]+)[:：]\s*(.*)$/),key=m?m[1].trim().toLowerCase().replace(/\s+/g,''):'';
+  const next=Object.hasOwn(LABELS,key)?LABELS[key]:null;
+  const control=trim.startsWith('@')||trim.startsWith('#');
+  const hasLabel=mode==='dialogue'&&!control&&!!next;
+  const labelEnd=hasLabel?pos+indent+m[1].length+1:pos;
+  if(start>=pos&&start<=lineEnd){
+   firstLine=i+1;lineOffset=i;
+   const before=line.slice(0,start-pos);
+   if(control&&before.trim()&&line.slice(start-pos).trim())throw Error((i+1)+'行目：制御指示・コメントは行全体を選択してください。');
+   if(hasLabel&&start>pos+indent&&start<labelEnd)throw Error((i+1)+'行目：話者名の途中からは選択できません。');
+   if(!control&&before.trim()){
+    literalFirst=true;
+    if(hasLabel&&start>=labelEnd)initialRole=next;
+   }
+  }
+  if(end>pos&&end<=lineEnd+1){
+   lastLine=i+1;
+   const tail=line.slice(Math.min(line.length,end-pos));
+   if(control&&tail.trim()&&start<lineEnd)throw Error((i+1)+'行目：制御指示・コメントは行全体を選択してください。');
+   if(hasLabel&&end>pos+indent&&end<labelEnd&&start<end)throw Error((i+1)+'行目：話者名の途中で選択を終えないでください。');
+  }
+  // Only use roles belonging to earlier source lines, never a later one.
+  if(hasLabel&&lineEnd<start)initialRole=next;
+  if(pos>end)break;
+  pos=lineEnd+1;
+ }
+ return {text:selectionLanguageSlice(raw,start,end),initialRole,literalFirst,lineOffset,firstLine,lastLine};
+}
+function readSelection(){
+ const el=$('script');return selectionSource(el.value,el.selectionStart,el.selectionEnd,getScriptMode());
+}
+function planSelection(cfg){
+ const sel=readSelection(),n=normalizeScript(sel.text,cfg.scriptMode,sel);
+ // A selected span is not an entire examination. Explicit controls are honored;
+ // automatic examination-specific extra pauses are applied only to all-range generation.
+ const p=makePlan(parseScript(n.text,n.lineNumbers),cfg.engine,cfg.scriptMode==='narration'?cfg.narrationGap:null,cfg.narrationGap);
+ return {parsed:p,sel};
+}
+// Full and selected summaries use the same plans as the respective playback/save buttons.
+let fullStatsPlan=null,statsRevision=0,lastStatsKey=null;
+function renderScopeStats(){
+ const el=$('script'),start=el.selectionStart,end=el.selectionEnd,selected=end>start;
+ const key=statsRevision+':'+start+':'+end;
+ if(key===lastStatsKey)return;
+ lastStatsKey=key;
+ $('statsScope').textContent=selected?'選択範囲（'+(end-start)+'文字）':'原稿全体';
+ $('estimateLabel').textContent=selected?'想定の選択範囲長（目安）':'想定の全体長（目安）';
+ $('selectionStatsError').textContent='';
+ let p=fullStatsPlan,cfg=snapshot();
+ if(selected){
+  try{({parsed:p}=planSelection(cfg));}
+  catch(e){p=null;$('selectionStatsError').textContent='選択範囲：'+e.message;}
+ }
+ $('turns').textContent=p?String(p.turns):selected?'—':'0';
+ $('calls').textContent=p?String(p.jobs.length):selected?'—':'0';
+ $('estimate').textContent=p?estimateDuration(p,cfg):'—';
+}
+function updateSelectionControls(){
+ const el=$('script'),n=el.selectionEnd-el.selectionStart,ok=n>0&&!!el.value.slice(el.selectionStart,el.selectionEnd).trim();
+ const web=getEngine()==='webspeech';
+ renderScopeStats();
+ $('runSelected').disabled=active||mp3Busy||!ok||web;$('readSelected').disabled=active||!ok;
+ $('run').disabled=active||mp3Busy||web;
+ $('selectionInfo').textContent=web?(ok?'選択中 '+n+' 文字：選択範囲を読み上げます。':'原稿で文字を選択すると、その範囲を読み上げられます。'):ok?'選択中 '+n+' 文字：選択範囲のみをMP3保存・再生できます。':'原稿で文字を選択すると、選択範囲をMP3保存・再生できます。';
+}
+function updateSpeedSliderLabels(){for(const r of ['A','B','N']){const el=$('speed'+r),label=Number(el.value).toFixed(2)+'倍';$('speed'+r+'Value').textContent=label;el.setAttribute('aria-valuetext',label);}}
+function refresh(){
+ statsRevision++;fullStatsPlan=null;
+ updateSpeedSliderLabels();
+ const raw=$('script').value,engine=getEngine(),scriptMode=getScriptMode();
+ $('modeHelp').textContent=engine==='webspeech'?'複数行は同じ話者でまとめ、文間に待機時間を入れます。反復は再読み上げ、@pauseは指定秒数を優先します。':'複数行は同じ話者でまとめ、ピリオドで終わる文の間に設定した無音を挿入。反復は同じ音声を再利用し、@pause は指定秒数を優先。';
+ $('wpmLabel').textContent=JP_CHAR.test(raw)?'英語の実測WPM（区間間無音除外）':'実測目安 WPM（区間間無音除外）';
+ try{
+  if(!raw.trim())throw Error('');
+  const normalized=normalizeScript(raw,scriptMode);
+  const scheduled=scriptMode==='dialogue'?autoSchedule(normalized.text):{text:normalized.text,kind:/^\s*@/m.test(raw)?'manual':'plain'};
+  $('scheduleHelp').textContent=scheduled.kind==='exam'?'模試形式を認識：無音を自動挿入、反復・分割は指定に従います。':scheduled.kind==='manual'?'制御指示を認識：制御文字は読み上げません。':(scriptMode==='narration'?'ナレーション：話者名も含めNの声で読み上げ、文間の無音はスライダーで指定します。':'通常会話：文末ピリオドの後は文間の設定秒数を挿入します。');
+  const p=makePlan(parseScript(scheduled.text,scheduled.kind==='exam'?null:normalized.lineNumbers),engine,scriptMode==='narration'?getNarrationGap():null,getNarrationGap());
+  fullStatsPlan=p;
+  $('parseError').textContent='';const box=$('preview');box.replaceChildren();
+  for(const item of p.sequence){let d=document.createElement('div');if(item.kind==='pause')d.textContent='無音 '+item.sec+' 秒'+(engine==='webspeech'?'（待機）':'（PCで挿入）');else{const t=item.turns[0],b=document.createElement('span');b.className='speaker';b.textContent=t.role+(langOf(t)==='ja'?' [JP]': ' [EN]')+': ';d.append(b,document.createTextNode(t.text+'（生成区間 '+(item.id+1)+(item.chunkCount>1?'・同一発話内 '+item.chunk+'/'+item.chunkCount:'')+'）'));}box.append(d);}
+  updateResumeButton(p);return p;
+ }catch(e){fullStatsPlan=null;updateResumeButton(null);$('parseError').textContent=e.message;$('preview').replaceChildren();return null;}
+}
+const volumeKeys=['enA','enB','enN','jaA','jaB','jaN'];
+const volumeSettingsByEngine={};
+function volumeKey(turn){return langOf(turn)+turn.role;}
+function volumeSetting(cfg,turn){return (cfg.gains?.[volumeKey(turn)]??100)/100;}
+function volumeEngine(){return getEngine();}
+function volumeUI(){
+ const engine=volumeEngine(),web=engine==='webspeech',max=web?100:200,settings=volumeSettingsByEngine[engine]??={};
+ for(const k of volumeKeys){const value=settings[k]??100;for(const id of ['gain'+k,'gainNum'+k]){$(id).max=max;$(id).value=value;}}
+ $('gainHelp').textContent=web?'0～100%で調整。試聴・読み上げに反映します。':'100%＝元の音量。0～200%で調整。試聴・保存・読み上げに反映します。';
+ volumeModeUI();
+}
+function volumeModeUI(){const narr=getScriptMode()==='narration';for(const lang of ['en','ja'])for(const role of ['A','B','N'])$('gainRow'+lang+role).hidden=narr&&role!=='N';}
+function volumeChanged(k,value){
+ if(active)return;
+ const engine=volumeEngine(),max=engine==='webspeech'?100:200;
+ const n=Math.min(max,Math.max(0,Math.round(value)));
+ (volumeSettingsByEngine[engine]??={})[k]=n;$('gain'+k).value=n;$('gainNum'+k).value=n;
+ clearVoicePreview();clearResult();refresh();
+ status(engine==='webspeech'?'音量を変更しました。':'音量を変更しました。次の生成・読み上げで反映します。合成済み音声は再利用します。');
+}
+function volumeSnapshot(){return Object.fromEntries(volumeKeys.map(k=>[k,Number($('gain'+k).value)]));}
+function snapshot(){const engine=getEngine(),gem=false;return {engine,gains:volumeSnapshot(),targetLevel:Number($('targetLevel').value),scriptMode:getScriptMode(),key:'',mode:'precise',model:engine,voices:Object.fromEntries(['A','B','N'].map(r=>[r,$('local'+r).value.trim()])),jaVoices:Object.fromEntries(['A','B','N'].map(r=>[r,$('localJa'+r).value])),wpm:numWpm(),speedMode:gem?'gemini':engine==='webspeech'?'manual':$('speedMode').value,manualSpeeds:Object.fromEntries(['A','B','N'].map(r=>[r,Number($('speed'+r).value)])),gap:getGap(),narrationGap:getNarrationGap(),correctGaps:false,rpm:0,outputRate:Number($('outputRate').value)===24000?24000:16000,accent:'',style:''};}
+function fingerprint(parsed,cfg){return JSON.stringify([cfg.engine,cfg.scriptMode,parsed.jobs.map(j=>j.turns),cfg.scriptMode==='narration'?null:parsed.sequence.filter(x=>x.kind==='speech').map(x=>x.id),cfg.model,cfg.voices,hasJapanese(parsed)?cfg.jaVoices:null,cfg.speedMode,cfg.speedMode==='manual'?cfg.manualSpeeds:cfg.wpm,cfg.accent,cfg.style]);}
+function updateResumeButton(parsed){
+ const match=parsed&&session&&session.fingerprint===fingerprint(parsed,snapshot()),n=match?session.results.size:0;
+ $('resumeInfo').textContent=n?'全範囲の生成済み区間：'+n+'/'+parsed.jobs.length+'（同じ原稿・音声設定で再利用）':'';
+ $('reset').disabled=active||!(session?.results.size||selectionSession?.results.size);
+ updateSelectionControls();
+}
+function estimatedSilence(plan,gap){let sec=0;for(const item of plan.sequence){if(item.kind==='pause')sec+=item.sec;else for(let i=0;i<item.turns.length-1;i++)sec+=Math.max(gap,item.turns[i].pauseHint||0);}return sec;}
+// Conservative local silence extension. Only existing low-energy gaps near expected
+// word-count boundaries are extended. Never cut speech or fabricate a boundary.
+function correctTurnGaps(bytes,turns,gap){
+ const expected=Math.max(0,turns.length-1);if(!expected||bytes.length<2*RATE*.3)return {bytes,expected,matched:0,extended:0,added:0};
+ const frame=Math.round(RATE*.02),n=Math.floor(bytes.length/2),frames=Math.floor(n/frame),view=new DataView(bytes.buffer,bytes.byteOffset,bytes.byteLength);if(frames<15)return {bytes,expected,matched:0,extended:0,added:0};
+ const rms=[];for(let f=0;f<frames;f++){let sq=0;for(let j=0;j<frame;j++){const v=view.getInt16(2*(f*frame+j),true);sq+=v*v;}rms.push(Math.sqrt(sq/frame));}
+ const sorted=rms.slice().sort((a,b)=>a-b),p90=sorted[Math.floor(.9*(sorted.length-1))];if(p90<250)return {bytes,expected,matched:0,extended:0,added:0};const threshold=Math.max(35,Math.min(320,p90*.035));
+ const candidates=[];let activeFrames=0;for(let i=0;i<frames;){if(rms[i]>threshold){activeFrames++;i++;continue;}let j=i;while(j<frames&&rms[j]<=threshold)j++;if(i>5&&j<frames-5&&j-i>=12)candidates.push({start:i*frame,end:j*frame,speech:activeFrames*.02,duration:(j-i)*.02});i=j;}
+ const totalSpeech=activeFrames*.02,weights=turns.map(t=>Math.max(1,wordCount(t.text))),totalWeight=weights.reduce((a,b)=>a+b,0);if(totalSpeech<.3||!candidates.length)return {bytes,expected,matched:0,extended:0,added:0};
+ let last=-1,cumulative=0;const inserts=[];let matched=0,added=0;
+ for(let i=0;i<expected;i++){cumulative+=weights[i];const predicted=totalSpeech*cumulative/totalWeight;const adjacent=totalSpeech*Math.min(weights[i],weights[i+1])/totalWeight;const tolerance=Math.max(.26,Math.min(1.25,adjacent*.42));let best=-1,bestScore=Infinity;for(let k=last+1;k<candidates.length;k++){const c=candidates[k],err=Math.abs(c.speech-predicted);if(c.speech>predicted+tolerance)break;if(err<=tolerance){const score=err-Math.min(.13,c.duration*.04);if(score<bestScore){bestScore=score;best=k;}}}if(best<0)continue;last=best;matched++;const c=candidates[best],target=Math.max(gap,turns[i].pauseHint||0),samples=Math.max(0,Math.round(target*RATE)-(c.end-c.start));if(samples>=Math.round(.04*RATE)){inserts.push({at:Math.floor((c.start+c.end)/2)*2,length:samples*2});added+=samples/RATE;}}
+ if(!inserts.length)return {bytes,expected,matched,extended:0,added:0};const pieces=[];let off=0;for(const e of inserts){pieces.push(bytes.subarray(off,e.at),new Uint8Array(e.length));off=e.at;}pieces.push(bytes.subarray(off));return {bytes:joinBytes(pieces),expected,matched,extended:inserts.length,added};
+}
+function bytesFrom64(s){let b=atob(s),a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return a;}
+function ascii(view,off,s){for(let i=0;i<s.length;i++)view.setUint8(off+i,s.charCodeAt(i));}
+function formatWav(bytes,rate=RATE){const out=new ArrayBuffer(44+bytes.length),v=new DataView(out);ascii(v,0,'RIFF');v.setUint32(4,36+bytes.length,true);ascii(v,8,'WAVE');ascii(v,12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,rate,true);v.setUint32(28,rate*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);ascii(v,36,'data');v.setUint32(40,bytes.length,true);new Uint8Array(out,44).set(bytes);return out;}
+// PCM gain is applied only after synthesis and resampling. Never modify cached raw PCM.
+function pcmPeak(bytes){const v=new DataView(bytes.buffer,bytes.byteOffset,bytes.byteLength);let pos=0,neg=0,sq=0;for(let i=0;i<v.byteLength;i+=2){const n=v.getInt16(i,true);sq+=n*n;if(n>pos)pos=n;else if(n<neg)neg=n;}return {pos,neg:-neg,sq,n:v.byteLength/2};}
+function rmsDb(stats){return stats.n&&stats.sq>0?20*Math.log10(Math.sqrt(stats.sq/stats.n)/32768):-Infinity;}
+function requestedGain(cfg,k,stats){if(cfg.speedMode!=='auto')return (cfg.gains[k]??100)/100;const rms=rmsDb(stats);return Number.isFinite(rms)?10**((cfg.targetLevel-rms)/20):1;}
+function levelGain(cfg,k,stats){const requested=requestedGain(cfg,k,stats);if(cfg.speedMode==='auto'){const peak=Math.max(stats.pos,stats.neg);return Math.min(requested,peak?32767*10**(-1/20)/peak:Infinity);}return safeGain(requested,stats);}
+function levelLabel(cfg,k,stats,g){const requested=requestedGain(cfg,k,stats),rms=rmsDb(stats),level=Number.isFinite(rms)&&g>0?(rms+20*Math.log10(g)).toFixed(1)+' dBFS':'無音';return Math.round(g*100)+'%'+(cfg.speedMode==='auto'?'（RMS '+level+(g<requested-1e-9?'・ピーク制限':'')+'）':(g<requested-1e-9?'（指定 '+cfg.gains[k]+'%・音割れ防止）':''));}
+function safeGain(requested,peak){return Math.min(requested,peak.pos?32767/peak.pos:Infinity,peak.neg?32768/peak.neg:Infinity);}
+function gainPcm(bytes,gain){if(gain===1)return bytes;const out=new Uint8Array(bytes.length),dst=new DataView(out.buffer),src=new DataView(bytes.buffer,bytes.byteOffset,bytes.byteLength);for(let i=0;i<bytes.length;i+=2)dst.setInt16(i,Math.max(-32768,Math.min(32767,Math.round(src.getInt16(i,true)*gain))),true);return out;}
+function gainPreview(bytes,cfg,turn){const k=volumeKey(turn),stats=pcmPeak(bytes),gain=levelGain(cfg,k,stats);return {pcm:gainPcm(bytes,gain),label:' ／ 音量 '+levelLabel(cfg,k,stats,gain)};}
+function joinBytes(parts){const len=parts.reduce((s,p)=>s+p.length,0),r=new Uint8Array(len);let off=0;for(const p of parts){r.set(p,off);off+=p.length;}return r;}
+function isWav(bytes){return bytes.length>=12&&String.fromCharCode(...bytes.slice(0,4))==='RIFF'&&String.fromCharCode(...bytes.slice(8,12))==='WAVE';}
+async function decodePcm(bytes,mime,outputRate=RATE){let ab=bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.byteLength);if(!isWav(bytes)&&/audio\/(?:l16|pcm|raw)/i.test(mime)){const r=Number(mime.match(/rate\s*=\s*(\d+)/i)?.[1]||RATE);ab=formatWav(bytes,r);}const Offline=window.OfflineAudioContext||window.webkitOfflineAudioContext;if(!Offline)throw Error('このブラウザは音声の結合に対応していません。');const ctx=new Offline(1,1,outputRate);const decoded=await ctx.decodeAudioData(ab);let samples=new Int16Array(decoded.length);const channels=Array.from({length:decoded.numberOfChannels},(_,i)=>decoded.getChannelData(i));for(let i=0;i<samples.length;i++){let s=channels.reduce((sum,ch)=>sum+ch[i],0)/channels.length;s=Math.max(-1,Math.min(1,s));samples[i]=s<0?Math.round(s*32768):Math.round(s*32767);}const out=new Uint8Array(samples.length*2),v=new DataView(out.buffer);for(let i=0;i<samples.length;i++)v.setInt16(i*2,samples[i],true);return out;}
+function aborted(signal){if(signal.aborted)throw new DOMException('Aborted','AbortError');}
+function sleepAbort(ms,signal){return new Promise((resolve,reject)=>{if(signal.aborted){reject(new DOMException('Aborted','AbortError'));return;}let timer=setTimeout(()=>{signal.removeEventListener('abort',onAbort);resolve();},ms);function onAbort(){clearTimeout(timer);signal.removeEventListener('abort',onAbort);reject(new DOMException('Aborted','AbortError'));}signal.addEventListener('abort',onAbort,{once:true});});}
+// Local-only inference worker. Aborting terminates the current model load/inference,
+// preserving completed PCM chunks in session for a subsequent resume.
+let localWorker=null,jpWorker=null,localId=0;
+const calibrations=new Map(),manualPreviews=new Map(),loadedVoices=new Set();
+let previewUrl=null,previewEpoch=0,previewTimer=null;
+const PREVIEW_TEXT='Last Sunday, my friend and I went to the city library.';
+const CALIBRATION_TEXTS=[PREVIEW_TEXT,'We had to leave at noon, so we borrowed two books and went home.'];
+function voiceKey(cfg,voice){return JSON.stringify([cfg.engine,voice,cfg.wpm]);}
+function resetLocalWorker(){if(localWorker)localWorker.terminate();if(jpWorker)jpWorker.terminate();localWorker=null;jpWorker=null;calibrations.clear();manualPreviews.clear();loadedVoices.clear();}
+function clearVoicePreview(){
+ previewEpoch++;clearInterval(previewTimer);previewTimer=null;
+ const player=$('voicePlayer');player.pause();player.removeAttribute('src');player.load();
+ if(previewUrl)URL.revokeObjectURL(previewUrl);previewUrl=null;
+ $('voicePreview').hidden=true;$('voicePlaybackControls').hidden=true;$('previewPlaybackStatus').textContent='';
+}
+function previewMessage(text){$('previewPlaybackStatus').textContent=text;}
+function previewReportError(text){$('voicePreview').hidden=false;previewMessage(text);}
+function startPreviewTimer(role,cfg){
+ $('voicePreview').hidden=false;$('voicePlaybackControls').hidden=true;
+ $('previewInfo').textContent=role+'：'+cfg.voices[role]+'（試聴用の短文）';
+ const start=Date.now();const report=()=>previewMessage('読み込み・音声合成中… '+Math.floor((Date.now()-start)/1000)+' 秒経過。初回は時間がかかります。');
+ report();previewTimer=setInterval(report,1000);
+}
+async function playVoicePreview(epoch=previewEpoch){
+ if(!previewUrl||epoch!==previewEpoch)return;
+ const player=$('voicePlayer');
+ // Call play() directly for replay clicks, and attempt immediate playback after asynchronous synthesis.
+ try{
+  if(player.ended)player.currentTime=0;
+  // Pause the full-script / MP3 players before preview playback; never mix speech.
+  $('player').pause();$('mp3Player').pause();
+  previewMessage('再生を開始しています…');
+  await player.play();
+  if(epoch===previewEpoch)previewMessage('試聴中…');
+ }catch(e){
+  if(epoch!==previewEpoch)return;
+  previewMessage(e.name==='NotAllowedError'?'ブラウザが自動再生を制限しました。「▶ 再生・聞き直す」を押してください。':'再生できませんでした：'+(e.message||e.name)+'。「▶ 再生・聞き直す」をお試しください。');
+ }
+}
+$('replayVoice').onclick=()=>{const player=$('voicePlayer');player.currentTime=0;void playVoicePreview();};
+$('pauseVoice').onclick=()=>{const player=$('voicePlayer');player.pause();if(previewUrl){player.currentTime=0;previewMessage('試聴を停止しました。もう一度再生できます。');}};
+$('voicePlayer').addEventListener('playing',()=>{if(previewUrl)previewMessage('試聴中…');});
+$('voicePlayer').addEventListener('ended',()=>{if(previewUrl)previewMessage('試聴が終了しました。聞き直すこともできます。');});
+$('voicePlayer').addEventListener('error',()=>{if(previewUrl)previewMessage('音声を再生できません：'+($('voicePlayer').error?.message||'ブラウザがWAVを再生できません。'));});
+$('player').addEventListener('play',()=>{$('voicePlayer').pause();if(previewUrl)previewMessage('試聴を停止しました。');});
+$('mp3Player').addEventListener('play',()=>{$('voicePlayer').pause();if(previewUrl)previewMessage('試聴を停止しました。');});
+function voiceStatus(text){$('voiceStatus').textContent=text;}
+function updateVoiceReady(){
+ const cfg=snapshot();if(cfg.engine==='gemini')return;
+ if(cfg.engine==='webspeech'){webVoiceStatus();return;}
+ const voices=[...new Set(activeRoles(cfg).map(r=>cfg.voices[r]))],ready=voices.filter(v=>loadedVoices.has(JSON.stringify([cfg.engine,v]))).length,cal=voices.filter(v=>calibrations.has(voiceKey(cfg,v))).length;
+ voiceStatus('モデル '+ready+' / '+voices.length+' 種類読み込み済み'+(cfg.speedMode==='auto'?'・速度測定キャッシュ '+cal+' / '+voices.length+' 種類（目標 '+cfg.wpm+' WPM）':'・話者別の倍率指定'));
+}
+const limitSpeed=s=>Math.max(0.5,Math.min(2,s));
+const measuredWpm=(text,pcm)=>wordCount(text)*60*RATE*2/pcm.length;
+function synthLocal(cfg,voice,text,speed,signal,label,mode='generate'){
+ if(location.protocol==='file:')return Promise.reject(Error('端末内エンジンはHTTPS（GitHub Pages）またはlocalhostで開いてください。'));
+ return new Promise((resolve,reject)=>{
+  if(signal.aborted){reject(new DOMException('Aborted','AbortError'));return;}
+  const jp=false;
+  try{if(!localWorker)localWorker=new Worker(new URL('./local-worker.js?v=2.4.0.7',location.href),{type:'module'});}catch(e){reject(Error('端末内エンジンを起動できません：'+e.message));return;}
+  const worker=jp?jpWorker:localWorker,id=++localId;let finished=false;
+  function cleanup(){worker.removeEventListener('message',message);worker.removeEventListener('error',error);signal.removeEventListener('abort',abort);}
+  function finish(err,data){if(finished)return;finished=true;cleanup();if(err)reject(err);else resolve(data);}
+  function stop(){if(localWorker===worker||jpWorker===worker)resetLocalWorker();else worker.terminate();}
+  function abort(){stop();finish(new DOMException('Aborted','AbortError'));}
+  function error(e){stop();finish(Error('端末内ワーカーの起動・読み込みに失敗しました。'+(e.message||'')));}
+  async function message({data}){
+   if(data.type==='evicted'){loadedVoices.delete(JSON.stringify([data.engine,data.voice]));for(const map of [calibrations,manualPreviews])for(const key of map.keys()){const [engine,voice]=JSON.parse(key);if(engine===data.engine&&voice===data.voice)map.delete(key);}return;}
+   if(data.type==='progress'){status(label+'：'+data.text);voiceStatus(label+'：'+data.text);return;}
+   if(data.id!==id)return;
+   if(data.type==='error'){stop();finish(Error(data.message));return;}
+   if(data.type==='loaded'){loadedVoices.add(JSON.stringify([cfg.engine,voice]));finish(null,null);return;}
+   if(data.type==='done'){try{const pcm=await decodePcm(new Uint8Array(data.buffer),'audio/wav');aborted(signal);if(!pcm.length)throw Error('生成音声が空です。');loadedVoices.add(JSON.stringify([cfg.engine,voice]));finish(null,pcm);}catch(e){finish(e);}}
+  }
+  worker.addEventListener('message',message);worker.addEventListener('error',error);signal.addEventListener('abort',abort,{once:true});
+  status(label);voiceStatus(label);
+  try{worker.postMessage({type:mode,engine:cfg.engine,voice,text,speed:limitSpeed(speed),id});}catch(e){stop();finish(e);}
+ });
+}
+function rememberLimited(map,key,value){map.delete(key);map.set(key,value);while(map.size>16)map.delete(map.keys().next().value);}
+async function measureCalibration(cfg,voice,speed,signal,label){
+ const chunks=[];let bytes=0,words=0;
+ for(const text of CALIBRATION_TEXTS){const pcm=await synthLocal(cfg,voice,text,speed,signal,label);chunks.push(pcm);bytes+=pcm.length;words+=wordCount(text);}
+ if(!bytes)throw Error('速度校正用の音声が空です。');
+ return {speed,pcm:chunks[0],actual:measuredWpm(CALIBRATION_TEXTS[0],chunks[0]),average:words*60*RATE*2/bytes};
+}
+async function calibrateVoice(cfg,voice,signal){
+ const key=voiceKey(cfg,voice);if(calibrations.has(key))return calibrations.get(key);
+ // Seed from measured Reading 1, then test and refine with two Reading 1 sentences.
+ const ref=SPEED_REFERENCE.find(r=>r.engine===cfg.engine&&r.voice===voice);
+ const initial=Number.isFinite(ref?.wpm)?limitSpeed(cfg.wpm/ref.wpm):1;
+ let chosen=await measureCalibration(cfg,voice,initial,signal,'速度測定 '+voice);
+ const corrected=limitSpeed(chosen.speed*cfg.wpm/chosen.average);
+ if(Math.abs(chosen.average-cfg.wpm)/cfg.wpm>.05&&Math.abs(corrected-chosen.speed)>.005){
+  const candidate=await measureCalibration(cfg,voice,corrected,signal,'補正倍率で速度測定 '+voice);
+  if(Math.abs(candidate.average-cfg.wpm)<Math.abs(chosen.average-cfg.wpm))chosen=candidate;
+ }
+ aborted(signal);rememberLimited(calibrations,key,chosen);updateVoiceReady();return chosen;
+}
+async function previewAtSpeed(cfg,voice,speed,signal){
+ const key=JSON.stringify([cfg.engine,voice,speed]);if(manualPreviews.has(key))return manualPreviews.get(key);
+ const pcm=await synthLocal(cfg,voice,PREVIEW_TEXT,speed,signal,'試聴音声 '+voice);
+ const result={speed,pcm,actual:measuredWpm(PREVIEW_TEXT,pcm)};rememberLimited(manualPreviews,key,result);return result;
+}
+async function freezeAutoSpeedPlan(parsed,cfg,signal){
+ if(cfg.speedMode!=='auto')return;
+ // Preserve the selected rate in the session even if a worker is stopped / its cache is evicted.
+ for(const job of parsed.jobs){
+  if(langOf(job.turns[0])==='ja')continue;const voice=cfg.voices[job.turns[0].role];if(cfg.speedPlan.has(voice))continue;
+  const cal=await calibrateVoice(cfg,voice,signal);
+  cfg.speedPlan.set(voice,{speed:cal.speed,average:cal.average});
+ }
+}
+async function generateLocal(job,cfg,signal,label){
+ const turn=job.turns[0],voice=voiceFor(cfg,turn),engine=engineFor(cfg,turn);
+ const speed=langOf(turn)==='ja'&&cfg.speedMode==='auto'?1:cfg.speedMode==='manual'?cfg.manualSpeeds[turn.role]:cfg.speedPlan?.get(voice)?.speed;
+ if(!Number.isFinite(speed)||speed<.5||speed>2)throw Error('話者の合成倍率が未確定です。');
+ // No per-utterance speed correction, no re-synthesis to force WPM.
+ return synthLocal({...cfg,engine},voice,turn.text,speed,signal,label+' '+turn.role+' '+voice+' '+speed.toFixed(2)+'倍');
+}
+async function prepareVoices(role=null){
+ if(active||getEngine()==='gemini')return;
+ if(getEngine()==='webspeech'){if(role)await runWebSpeech('preview',role);return;}
+ const cfg=snapshot();if(role&&!speedSettingsValid(cfg)){voiceStatus(speedValidationMessage(cfg));return;}const current=refresh();const frozen=current&&session?.fingerprint===fingerprint(current,cfg)?session.speedPlan:null;
+ controller=new AbortController();busy(true);clearVoicePreview();
+ const epoch=previewEpoch;
+ if(role){$('player').pause();$('mp3Player').pause();startPreviewTimer(role,cfg);}
+ try{
+  const voices=role?[cfg.voices[role]]:[...new Set(activeRoles(cfg).map(r=>cfg.voices[r]))];
+  let result=null;
+  for(const voice of voices){
+   if(role){
+    if(cfg.speedMode==='manual')result=await previewAtSpeed(cfg,voice,cfg.manualSpeeds[role],controller.signal);
+    else if(frozen?.has(voice)){result=await previewAtSpeed(cfg,voice,frozen.get(voice).speed,controller.signal);result={...result,average:frozen.get(voice).average};}
+    else result=await calibrateVoice(cfg,voice,controller.signal);
+   }else if(!loadedVoices.has(JSON.stringify([cfg.engine,voice])))await synthLocal(cfg,voice,'',1,controller.signal,'モデル読み込み '+voice,'load');
+  }
+  if(role){
+   clearInterval(previewTimer);previewTimer=null;
+   const adjusted=gainPreview(result.pcm,cfg,{role});previewUrl=URL.createObjectURL(new Blob([formatWav(adjusted.pcm,RATE)],{type:'audio/wav'}));
+   $('voicePlayer').src=previewUrl;
+   $('previewInfo').textContent=role+'：'+cfg.voices[role]+' ／ '+result.speed.toFixed(2)+'倍 ／ 試聴 '+Math.round(result.actual)+' WPM'+(cfg.speedMode==='auto'?' ／ 2文校正 '+Math.round(result.average)+' WPM（目標 '+cfg.wpm+'）':'')+adjusted.label;
+   $('voicePlaybackControls').hidden=false;
+   status('試聴用音声の準備ができました。','success');
+   // Do not await actual playback completion: playback restrictions must not lock generation UI.
+   void playVoicePreview(epoch);
+  }else status('選択した音声モデルの読み込みが完了しました。試聴または原稿生成ができます。','success');
+  updateVoiceReady();
+ }catch(e){
+  const msg=e.name==='AbortError'?'読み込み・試聴を中止しました。':'読み込み・試聴に失敗：'+e.message;
+  voiceStatus(msg);status(msg,'error');if(role)previewReportError(msg);
+ }
+ finally{
+  clearInterval(previewTimer);previewTimer=null;controller=null;busy(false);refresh();
+ }
+}
+// Local MP3 conversion. LAME runs in a private worker; no API key or file is sent.
+let mp3Input=null,mp3Result=null,mp3Url=null,mp3Busy=false,mp3Cancel=null,mp3AbortRequested=false,directMp3Busy=false;
+function getWavInfo(buf){const bytes=new Uint8Array(buf),v=new DataView(buf);if(!isWav(bytes))throw Error('RIFF/WAVE形式のWAVファイルを選択してください。');for(let p=12;p+8<=v.byteLength;){const id=String.fromCharCode(...bytes.subarray(p,p+4)),length=v.getUint32(p+4,true);if(p+8+length>v.byteLength)throw Error('WAVファイルのチャンクが不正です。');if(id==='fmt '&&length>=16){const channels=v.getUint16(p+10,true),rate=v.getUint32(p+12,true);if(channels<1||rate<8000||rate>384000)throw Error('WAVの形式を認識できません。');return {channels,rate};}p+=8+length+(length%2);}throw Error('WAVの音声形式を認識できません。');}
+function toInt16(channel){const out=new Int16Array(channel.length);for(let i=0;i<out.length;i++){const x=Math.max(-1,Math.min(1,channel[i]));out[i]=x<0?Math.round(x*32768):Math.round(x*32767);}return out;}
+function getMp3Rate(rate,requested){const supported=[8000,11025,12000,16000,22050,24000,32000,44100,48000];return requested==='auto'?(supported.includes(rate)?rate:44100):Number(requested);}
+function mp3WorkerMain(){self.onmessage=e=>{try{const {left,right,rate,bitrate}=e.data,channels=right?2:1,encoder=new lamejs.Mp3Encoder(channels,rate,bitrate),step=1152,parts=[];let total=0;for(let i=0;i<left.length;i+=step){const a=left.subarray(i,i+step),encoded=right?encoder.encodeBuffer(a,right.subarray(i,i+step)):encoder.encodeBuffer(a);if(encoded.length){const copy=new Uint8Array(encoded);parts.push(copy);total+=copy.length;}if(i%(step*40)===0)self.postMessage({type:'progress',value:i/left.length});}const end=encoder.flush();if(end.length){const copy=new Uint8Array(end);parts.push(copy);total+=copy.length;}if(!total)throw Error('MP3エンコーダーが空の結果を返しました。');const result=new Uint8Array(total);let pos=0;for(const p of parts){result.set(p,pos);pos+=p.length;}self.postMessage({type:'done',buffer:result.buffer},[result.buffer]);}catch(err){self.postMessage({type:'error',message:String(err.message||err)});}};}
+function encodeMp3InWorker(left,right,rate,bitrate,onProgress){return new Promise((resolve,reject)=>{let worker,url;try{const code= 'importScripts("https://cdn.jsdelivr.net/npm/lamejs@1.2.1/lame.all.js");' +'\n('+mp3WorkerMain.toString()+')();';url=URL.createObjectURL(new Blob([code],{type:'application/javascript'}));worker=new Worker(url);}catch(e){if(url)URL.revokeObjectURL(url);reject(Error('このブラウザではローカルMP3エンコーダーを起動できません。Chrome等で開いてください。'));return;}URL.revokeObjectURL(url);let finished=false;function finish(err,data){if(finished)return;finished=true;worker.terminate();mp3Cancel=null;if(err)reject(err);else resolve(data);}mp3Cancel=()=>finish(new DOMException('Aborted','AbortError'));worker.onmessage=e=>{const x=e.data;if(x.type==='progress')onProgress(x.value);else if(x.type==='done')finish(null,x.buffer);else if(x.type==='error')finish(Error(x.message));};worker.onerror=e=>finish(Error(e.message||'MP3エンコード中にエラーが発生しました。'));try{worker.postMessage({left,right,rate,bitrate},right?[left.buffer,right.buffer]:[left.buffer]);}catch(e){finish(e);}});}
+function mp3Status(text,kind=''){$('mp3Status').textContent=text;$('mp3Status').className=kind;if(directMp3Busy){$('directMp3Status').hidden=false;$('directMp3Status').textContent=text;}}
+function clearMp3Result(){if(mp3Url)URL.revokeObjectURL(mp3Url);mp3Url=null;mp3Result=null;$('mp3Player').removeAttribute('src');$('mp3Player').load();$('mp3Result').hidden=true;}
+function updateMp3Controls(){const lock=mp3Busy||active;$('mp3File').disabled=lock;$('mp3Rate').disabled=lock;$('mp3Bitrate').disabled=lock;$('mp3Channels').disabled=lock;$('mp3Convert').disabled=lock||!mp3Input;$('mp3Stop').disabled=!mp3Busy;$('mp3UseGenerated').disabled=lock||!lastBlob;$('convertGenerated').disabled=lock||!lastBlob;$('download').disabled=active||!lastBlob;$('convertGenerated').textContent=directMp3Busy?'MP3変換中…':'MP3保存';updateSelectionControls();}
+function selectMp3Source(blob,name){if(mp3Busy)return;if(!blob){mp3Input=null;clearMp3Result();$('mp3SourceInfo').textContent='WAVファイルを選択していません。';updateMp3Controls();return;}if(blob.size>150*1024*1024){mp3Status('150 MB以下のWAVを選択してください。','error');return;}if(blob.size<44){mp3Status('WAVファイルが短すぎます。','error');return;}mp3Input={blob,name};clearMp3Result();$('mp3SourceInfo').textContent=`${name}（${(blob.size/1048576).toFixed(2)} MB）`;$('mp3Filename').value=name.replace(/\.wav$/i,'');$('mp3Progress').value=0;mp3Status('変換設定を選択して、MP3に変換してください。');updateMp3Controls();}
+async function convertMp3(){if(mp3Busy||!mp3Input)return;const src=mp3Input,sampleChoice=$('mp3Rate').value,bitrate=Number($('mp3Bitrate').value),channelMode=$('mp3Channels').value;mp3Busy=true;mp3AbortRequested=false;updateMp3Controls();clearMp3Result();$('mp3Progress').value=0;try{mp3Status('WAVを読み込んでいます…');const buf=await src.blob.arrayBuffer(),info=getWavInfo(buf),rate=getMp3Rate(info.rate,sampleChoice);if(mp3AbortRequested)throw new DOMException('Aborted','AbortError');const Offline=window.OfflineAudioContext||window.webkitOfflineAudioContext;if(!Offline)throw Error('ブラウザが音声変換に対応していません。');const ctx=new Offline(1,1,rate),decoded=await ctx.decodeAudioData(buf);if(!decoded.length)throw Error('音声が空です。');if(mp3AbortRequested)throw new DOMException('Aborted','AbortError');const channels=channelMode==='auto'&&decoded.numberOfChannels===2?2:1;let left,right=null;if(channels===2){left=toInt16(decoded.getChannelData(0));right=toInt16(decoded.getChannelData(1));}else{if(decoded.numberOfChannels===1)left=toInt16(decoded.getChannelData(0));else{const mixed=new Float32Array(decoded.length);for(let ch=0;ch<decoded.numberOfChannels;ch++){const samples=decoded.getChannelData(ch);for(let i=0;i<mixed.length;i++)mixed[i]+=samples[i]/decoded.numberOfChannels;}left=toInt16(mixed);}}
+ mp3Status('端末内でMP3に変換しています…');const encoded=await encodeMp3InWorker(left,right,rate,bitrate,p=>{$('mp3Progress').value=p;mp3Status(`MP3に変換中 ${Math.floor(p*100)}%`);});if(mp3AbortRequested)throw new DOMException('Aborted','AbortError');mp3Result=new Blob([encoded],{type:'audio/mpeg'});mp3Url=URL.createObjectURL(mp3Result);$('mp3Player').src=mp3Url;$('mp3ResultInfo').textContent=`${rate/1000} kHz · ${channels===1?'モノラル':'ステレオ'} · ${bitrate} kbps · ${(mp3Result.size/1048576).toFixed(2)} MB（元の${Math.round(mp3Result.size/src.blob.size*100)}%）`;$('mp3Result').hidden=false;$('mp3Progress').value=1;mp3Status('変換完了。試聴してMP3を保存してください。','success');return true;
+ }catch(e){mp3Status(e.name==='AbortError'?'変換を中止しました。':`変換できませんでした：${e.message}`,'error');return false;}finally{mp3Busy=false;mp3Cancel=null;updateMp3Controls();}}
+async function saveGeneratedMp3(){if(!lastBlob||mp3Busy||directMp3Busy)return false;const source=lastBlob;directMp3Busy=true;$('mp3File').value='';try{selectMp3Source(source,($('filename').value.trim()||'listening').replace(/\.wav$/i,'')+'.wav');if(mp3Input?.blob!==source)return false;const ok=await convertMp3();if(ok&&mp3Url){$('mp3Download').click();mp3Status('MP3の保存を開始しました。','success');return true;}return false;}finally{directMp3Busy=false;updateMp3Controls();}}
+function useGeneratedMp3(){if(!lastBlob||mp3Busy)return;$('mp3File').value='';selectMp3Source(lastBlob,($('filename').value.trim()||'listening').replace(/\.wav$/i,'')+'.wav');$('mp3Converter').open=true;$('mp3Converter').scrollIntoView({behavior:'smooth',block:'start'});}
+
+let controller=null,lastBlob=null,lastUrl=null,active=false,selectionUrl=null,selectionGeneratedName=null;
+function busy(on){active=on;['run','readAll','set1','set2','reading1','reading2','example','clear','scriptMode','script','engine','localA','localB','localN','localJaA','localJaB','localJaN','previewJaA','previewJaB','previewJaN','preloadJa','previewA','previewB','previewN','preload','webRefreshVoices','swapVoices','speedMode','speedA','speedB','speedN','wpm','turnGap','sentenceGap','gapCorrection','outputRate','resetGain','targetLevel','targetLevelNum',...volumeKeys.flatMap(k=>['gain'+k,'gainNum'+k])].forEach(id=>$(id).disabled=on);$('stop').disabled=!on;$('stopLocal').disabled=!on;$('reset').disabled=on||!(session?.results.size||selectionSession?.results.size);$('filename').disabled=on;updateMp3Controls();}
+function status(s,klass=''){$('status').textContent=s;$('status').className=klass;}
+function clearResult(){if(!directMp3Busy){$('directMp3Status').hidden=true;$('directMp3Status').textContent='';}clearSelectionPlayback();if(lastUrl)URL.revokeObjectURL(lastUrl);lastBlob=null;lastUrl=null;$('player').removeAttribute('src');$('player').load();$('result').hidden=true;updateMp3Controls();}
+function clearSelectionPlayback(){
+ const player=$('selectionPlayer');player.pause();player.removeAttribute('src');player.load();
+ if(selectionUrl)URL.revokeObjectURL(selectionUrl);selectionUrl=null;$('selectionPlayback').hidden=true;
+}
+function outputFilenameForScope(selected){
+ const el=$('filename'),current=el.value;
+ if(selected){
+  if(selectionGeneratedName&&current===selectionGeneratedName.generated)return;
+  const base=current.trim()||'listening',generated=base.replace(/\.wav$/i,'')+'_selection';
+  selectionGeneratedName={original:current,generated};el.value=generated;
+ }else if(selectionGeneratedName){
+  if(current===selectionGeneratedName.generated)el.value=selectionGeneratedName.original;
+  selectionGeneratedName=null;
+ }
+}
+async function run(scope='all'){
+ if(active)return;
+ if(mp3Busy&&scope!=='read'&&scope!=='readAll'){status('MP3変換の完了を待ってください。','error');return;}
+ if(getEngine()==='webspeech'){if(scope==='read'||scope==='readAll')await runWebSpeech(scope);else status('Web Speech APIは読み上げ専用です。','error');return;}
+ const selected=scope==='selected'||scope==='read',listenOnly=scope==='read'||scope==='readAll',cfg=snapshot();
+ let parsed,sel;
+ try{
+  if(selected)({parsed,sel}=planSelection(cfg));
+  else parsed=refresh();
+ }catch(e){status('選択範囲を確認してください。\n'+e.message,'error');return;}
+ if(!parsed){status('原稿を確認してください。','error');return;}if(hasJapanese(parsed)){status('日本語を含む原稿にはWeb Speech APIを選択してください。','error');return;}if(!parsed.jobs.every(j=>j.turns.every(t=>!!voiceFor(cfg,t)))){status('すべての話者の声名を入力してください。','error');return;}if(cfg.scriptMode==='dialogue'&&!$('turnGap').checkValidity()){status('発話間の無音は0～5秒で指定してください。','error');return;}if(!speedSettingsValid(cfg)||hasJapanese(parsed)&&cfg.engine!=='gemini'&&cfg.speedMode==='manual'&&parsed.jobs.filter(j=>langOf(j.turns[0])==='ja').some(j=>!$('speed'+j.turns[0].role).checkValidity())){status('速度設定を確認してください。','error');return;}
+ const fp=fingerprint(parsed,cfg),cached=selected?selectionSession:session,same=cached?.fingerprint===fp,existing=same?cached.results.size:0,remaining=parsed.jobs.length-existing;
+ const working=same?cached:{fingerprint:fp,results:new Map(),speedPlan:new Map()};
+ if(selected)selectionSession=working;else session=working;
+ const results=working.results;cfg.speedPlan=working.speedPlan;
+ $('voicePlayer').pause();$('player').pause();$('mp3Player').pause();
+ if(previewUrl)previewMessage('試聴を停止しました。');
+ clearSelectionPlayback();controller=new AbortController();busy(true);$('progress').max=parsed.jobs.length;$('progress').value=results.size;try{await freezeAutoSpeedPlan(parsed,cfg,controller.signal);for(let i=0;i<parsed.jobs.length;i++){aborted(controller.signal);const job=parsed.jobs[i];if(results.has(job.id))continue;const label=`${i+1} / ${parsed.jobs.length} 件（生成済み ${results.size} 件）`;const pcm=await generateLocal(job,cfg,controller.signal,label);if(!pcm.length)throw Error('生成された音声が空です。');results.set(job.id,pcm);$('progress').value=results.size;}
+ const pieces=[];let spokenBytes=0;const converted=new Map(),roleTiming=new Map();let insertedSamples=0;
+ // Apply one constant gain per language/role across all chunks, preserving their relative levels.
+ const gainPeaks=new Map(),effectiveGains=new Map(),counts=new Map();
+ for(const item of parsed.sequence)if(item.kind==='speech')counts.set(item.id,(counts.get(item.id)||0)+1);
+ for(const job of parsed.jobs){
+  aborted(controller.signal);const pcm=results.get(job.id),raw=cfg.outputRate===RATE?pcm:await decodePcm(new Uint8Array(formatWav(pcm,RATE)),'audio/wav',cfg.outputRate);
+  converted.set(job.id,raw);const t=job.turns[0],k=volumeKey(t),p=pcmPeak(raw),old=gainPeaks.get(k)??{pos:0,neg:0,sq:0,n:0},times=counts.get(job.id)||1;
+  gainPeaks.set(k,{pos:Math.max(old.pos,p.pos),neg:Math.max(old.neg,p.neg),sq:old.sq+p.sq*times,n:old.n+p.n*times});
+ }
+ for(const [k,peak] of gainPeaks)effectiveGains.set(k,levelGain(cfg,k,peak));
+ for(const job of parsed.jobs){aborted(controller.signal);const k=volumeKey(job.turns[0]);converted.set(job.id,gainPcm(converted.get(job.id),effectiveGains.get(k)));}
+ const gainReport='音量：'+[...effectiveGains].map(([k,g])=>(k.startsWith('ja')?'日本語':'英語')+k.at(-1)+' '+levelLabel(cfg,k,gainPeaks.get(k),g)).join(' ／ ');
+ for(const item of parsed.sequence){
+  aborted(controller.signal);
+  if(item.kind==='pause'){const n=Math.round(item.sec*cfg.outputRate);insertedSamples+=n;pieces.push(new Uint8Array(n*2));}
+  else{
+   const pcm=results.get(item.id);if(langOf(item.turns[0])==='en'){spokenBytes+=pcm.length;const r=item.turns[0].role,t=roleTiming.get(r)||{words:0,bytes:0};t.words+=item.words;t.bytes+=pcm.length;roleTiming.set(r,t);}
+   pieces.push(converted.get(item.id));
+  }
+ }
+ const usedRoles=[...new Set(parsed.jobs.map(j=>j.turns[0].role))];const speedText=cfg.engine==='gemini'?'速度：Geminiに '+cfg.wpm+' WPM を指示':'合成速度（話者ごとに固定）：'+usedRoles.map(r=>r+' '+(cfg.speedMode==='manual'?cfg.manualSpeeds[r]:(cfg.speedPlan.get(cfg.voices[r])?.speed??cfg.manualSpeeds[r])).toFixed(2)+'倍').join(' ／ ');
+ const actualRoleSpeed=' ／ 実測WPM：'+([...roleTiming].map(([r,t])=>r+' '+Math.round(t.words*60*RATE*2/t.bytes)).join(' ／ ')||'—');
+ const jpSpeedText=hasJapanese(parsed)&&cfg.engine!=='gemini'?' ／ 日本語：'+(cfg.speedMode==='auto'?'1.00倍':usedRoles.filter(r=>parsed.jobs.some(j=>j.turns[0].role===r&&langOf(j.turns[0])==='ja')).map(r=>r+' '+cfg.manualSpeeds[r].toFixed(2)+'倍').join(' ／ ')):'';
+ const gapText='PCで挿入した無音：'+(insertedSamples/cfg.outputRate).toFixed(2)+' 秒';
+ status('生成済み音声を結合しています…');
+ const outputPcm=joinBytes(pieces);aborted(controller.signal);const data=formatWav(outputPcm,cfg.outputRate);
+ if(listenOnly){
+  selectionUrl=URL.createObjectURL(new Blob([data],{type:'audio/wav'}));
+  const player=$('selectionPlayer');player.src=selectionUrl;
+  $('playbackTitle').textContent=selected?'選択範囲の読み上げ（保存なし）':'全音声の読み上げ（保存なし）';
+  $('selectionPlaybackInfo').textContent=(selected?'原稿 '+sel.firstLine+'～'+sel.lastLine+' 行目の選択範囲':'原稿全体')+' ／ '+(cfg.scriptMode==='dialogue'?'会話':'ナレーション')+'・'+cfg.engine+' ／ '+summarize(outputPcm.length/(cfg.outputRate*2))+' ／ '+speedText+actualRoleSpeed+' ／ '+gainReport;
+  $('selectionPlayback').hidden=false;
+  $('selectionPlaybackStatus').textContent='自動再生を開始しています。';
+  try{await player.play();$('selectionPlaybackStatus').textContent='読み上げ中です。';}
+  catch(e){$('selectionPlaybackStatus').textContent='自動再生できない場合は、再生ボタンを押してください。';}
+  status((selected?'選択範囲':'全音声')+'の読み上げを準備しました。保存用音声は変更していません。','success');
+  return;
+ }
+ clearResult();outputFilenameForScope(selected);
+ $('resultTitle').textContent=selected?'生成結果（選択範囲）':'生成結果（全範囲）';
+ $('speedReport').textContent=speedText+jpSpeedText+actualRoleSpeed+' ／ '+gainReport;$('gapReport').textContent=gapText;
+ $('formatBadge').textContent=`WAV · ${cfg.outputRate/1000} kHz mono`;lastBlob=new Blob([data],{type:'audio/wav'});lastUrl=URL.createObjectURL(lastBlob);$('player').src=lastUrl;$('duration').textContent=summarize(outputPcm.length/(cfg.outputRate*2));$('actualWpm').textContent=spokenBytes&&parsed.words?String(Math.round(parsed.words*60/(spokenBytes/(RATE*2)))):'—';$('wpmLabel').textContent=hasJapanese(parsed)?'英語の実測WPM（区間間無音除外）':'実測目安 WPM（区間間無音除外）';$('size').textContent=(lastBlob.size/1048576).toFixed(1)+' MB';$('result').hidden=false;const credit=cfg.engine!=='gemini'&&parsed.jobs.some(j=>langOf(j.turns[0])==='ja'&&voiceFor(cfg,j.turns[0])===JAPANESE_MODELS[1][0]);$('jpCredit').hidden=!credit;$('jpCredit').textContent=credit?'使用音声のクレジット：Piper Plus:つくよみちゃん':'';updateMp3Controls();status('音声生成完了。MP3に変換しています…');$('saveRecovery').open=false;const saved=await saveGeneratedMp3();if(saved)status((selected?'選択範囲':'全範囲')+'のMP3保存を開始しました。','success');else{ $('saveRecovery').open=true;status(mp3AbortRequested?'MP3変換を中止しました。生成済み音声は再保存できます。':'MP3を保存できませんでした。生成済み音声から再保存できます。','error');}
+ }catch(e){const resume=`\n生成済み ${results.size}/${parsed.jobs.length} 件は、このページを開いたままなら同じ原稿・読み上げ設定で再利用できます。`;status(e.name==='AbortError'?'生成を中止しました。'+resume:`生成を停止しました（${results.size}/${parsed.jobs.length} 件完了）。\n${e.message}\n${e.dailyQuota?'日次上限に達しました。Google指定の再試行可能時刻まで待つか、端末内エンジンを選んでください。':(cfg.engine==='gemini'?'毎日上限・課金等の制限や、指定回数を超えた再試行は自動で続行しません。':'ネット接続・端末メモリ・ブラウザの対応状況をご確認ください。他エンジンへの自動切替はしません。')}`+resume,'error');}finally{controller=null;busy(false);refresh();updateVoiceReady();}}
+function replaceScript(value,name,newMode=null,newEngine=null){if(active)return;if($('script').value.trim()&&$('script').value!==value&&!confirm('現在の原稿を置き換えますか？'))return;if(newEngine&&getEngine()!==newEngine){$('engine').value=newEngine;$('engine').dispatchEvent(new Event('change'));}if(newMode){$('scriptMode').value=newMode;scriptModeUI();clearVoicePreview();updateVoiceReady();}$('script').value=value;$('script').setSelectionRange(0,0);if(name){$('filename').value=name;selectionGeneratedName=null;}refresh();clearSelectionPlayback();clearResult();status(newEngine==='webspeech'?'日英混在の原稿を読み込みました。Web Speech APIで再生します。音声保存は英語のみの原稿でPiperまたはKokoroを選択してください。':'原稿を読み込みました。');}
+$('set1').onclick=()=>replaceScript(sample1WithIntro(),'listening_set1','dialogue','webspeech');$('set2').onclick=()=>replaceScript(sample(2),'listening_set2','dialogue');$('reading1').onclick=()=>replaceScript(READING_1_WITH_INTRO,'reading_1','narration','webspeech');$('reading2').onclick=()=>replaceScript(READING_2,'reading_2','narration');$('example').onclick=()=>replaceScript(getScriptMode()==='narration'?NARRATION_EXAMPLE:BASIC_EXAMPLE,getScriptMode()==='narration'?'narration_example':'listening_example');$('scriptMode').addEventListener('change',()=>{scriptModeUI();clearVoicePreview();clearResult();refresh();updateVoiceReady();});$('clear').onclick=()=>replaceScript('','listening');$('script').addEventListener('input',refresh);$('engine').addEventListener('change',()=>{resetLocalWorker();clearVoicePreview();clearResult();engineUI();refresh();updateVoiceReady();status('エンジンを変更しました。声名と生成区間数を確認してください。');});['A','B','N'].forEach(r=>$('local'+r).addEventListener('change',()=>{const e=getEngine();presets[e]??={};presets[e][r]=$('local'+r).value;clearVoicePreview();clearResult();refresh();updateVoiceReady();}));$('wpm').addEventListener('input',()=>{clearVoicePreview();clearResult();refresh();updateVoiceReady();});$('speedMode').addEventListener('change',()=>{speedModeUI();clearVoicePreview();clearResult();refresh();updateVoiceReady();});['A','B','N'].forEach(r=>$('speed'+r).addEventListener('input',()=>{clearVoicePreview();clearResult();refresh();updateVoiceReady();}));$('turnGap').addEventListener('input',()=>{clearResult();refresh();});$('sentenceGap').addEventListener('input',()=>{updateSentenceGapLabel();clearResult();refresh();status(getEngine()==='webspeech'?'文間の無音を変更しました。読み上げボタンを押してください。':'文間の無音を変更しました。合成済みの音声は再利用できます。読み上げ・生成ボタンを押してください。');});$('gapCorrection').addEventListener('change',()=>{if(lastBlob){clearResult();status('無音補正の設定を変更しました。保存済み音声から結合してください。追加API生成は不要です。');}refresh();});$('run').onclick=()=>run('all');$('runSelected').onclick=()=>run('selected');$('readAll').onclick=()=>run('readAll');$('readSelected').onclick=()=>run('read');
+ for(const id of ['runSelected','readSelected'])$(id).addEventListener('mousedown',e=>{if(e.button===0)e.preventDefault();});
+ for(const event of ['select','keyup','mouseup','touchend','input'])$('script').addEventListener(event,updateSelectionControls);
+ document.addEventListener('selectionchange',updateSelectionControls);
+ $('selectionPlayer').addEventListener('play',()=>{$('voicePlayer').pause();$('player').pause();$('mp3Player').pause();});
+ for(const id of ['voicePlayer','player','mp3Player'])$(id).addEventListener('play',()=>{$('selectionPlayer').pause();if(active&&getEngine()==='webspeech')controller?.abort();});
+ $('selectionPlayer').addEventListener('ended',()=>{$('selectionPlaybackStatus').textContent='読み上げが終了しました。聞き直すこともできます。';});
+ $('selectionPlayer').addEventListener('error',()=>{if(selectionUrl)$('selectionPlaybackStatus').textContent='音声を再生できませんでした。';});
+ $('outputRate').addEventListener('change',()=>{$('formatBadge').textContent=`WAV · ${snapshot().outputRate/1000} kHz mono`;if(lastBlob){clearResult();status('出力形式を変更しました。保存済み音声から結合するボタンを押してください。追加のAPI生成は不要です。');}refresh();});$('reset').onclick=()=>{if(active||(!session&&!selectionSession))return;if(!confirm('このページで全範囲・選択範囲の生成済み音声を破棄しますか？ 次回は再生成します。'))return;session=null;selectionSession=null;clearSelectionPlayback();clearResult();refresh();status('生成済み音声を消去しました。');};$('stop').onclick=$('stopLocal').onclick=()=>{controller?.abort();if(directMp3Busy){mp3AbortRequested=true;mp3Cancel?.();}};$('preload').onclick=()=>prepareVoices();['A','B','N'].forEach(r=>$('preview'+r).onclick=()=>prepareVoices(r));$('swapVoices').onclick=()=>{if(active)return;const a=$('localA'),b=$('localB'),old=a.value;a.value=b.value;b.value=old;const sa=$('speedA'),sb=$('speedB'),oldSpeed=sa.value;sa.value=sb.value;sb.value=oldSpeed;const settings=volumeSettingsByEngine[volumeEngine()]??={};[settings.enA,settings.enB]=[Number($('gainenB').value),Number($('gainenA').value)];volumeUI();a.dispatchEvent(new Event('change'));b.dispatchEvent(new Event('change'));};['A','B','N'].forEach(r=>{
+ $('localJa'+r).addEventListener('change',()=>{const e=getEngine()==='webspeech'?'webspeechJa':'piperplus';presets[e]??={};presets[e][r]=$('localJa'+r).value;clearVoicePreview();clearResult();refresh();updateVoiceReady();});
+ $('previewJa'+r).onclick=()=>getEngine()==='webspeech'?runWebSpeech('preview',r,'ja'):prepareJapanese(r);
+});$('preloadJa').onclick=()=>prepareJapanese();
+$('download').onclick=()=>{if(!lastBlob||!lastUrl)return;let name=$('filename').value.trim().replace(/[\\/:*?"<>|\u0000-\u001f]/g,'_')||'listening';if(!/\.wav$/i.test(name))name+='.wav';const a=document.createElement('a');a.href=lastUrl;a.download=name;a.click();};
+$('mp3File').addEventListener('change',()=>{const f=$('mp3File').files?.[0];selectMp3Source(f||null,f?.name||'');});$('mp3UseGenerated').onclick=useGeneratedMp3;$('convertGenerated').onclick=saveGeneratedMp3;$('mp3Convert').onclick=convertMp3;$('mp3Stop').onclick=()=>{mp3AbortRequested=true;mp3Cancel?.();mp3Status('変換を中止しています…');};$('mp3Download').onclick=()=>{if(!mp3Url)return;let name=$('mp3Filename').value.trim().replace(/[\\/:*?"<>|\u0000-\u001f]/g,'_')||'listening';if(!/\.mp3$/i.test(name))name+='.mp3';const a=document.createElement('a');a.href=mp3Url;a.download=name;a.click();};updateMp3Controls();
+// Web Speech synthesis: the browser, not a model worker, owns the audio output.
+const webSynth=window.speechSynthesis;
+const webVoiceKey=v=>JSON.stringify([v.voiceURI||'',v.lang||'',v.name||'',v.localService]);
+function availableWebVoices(){
+ if(!webSynth||typeof window.SpeechSynthesisUtterance!=='function')return [];
+ const map=new Map();
+ try{for(const v of webSynth.getVoices())if(/^(?:en|ja)(?:[-_]|$)/i.test(v.lang)&&typeof v.localService==='boolean')map.set(webVoiceKey(v),v);}catch{}
+ return [...map.values()];
+}
+const webVoiceLabel=v=>v.name+' ('+v.lang+') ['+(v.localService?'Local':'Online')+']';
+function onlineDefaults(voices,lang='en'){
+ const remote=voices.filter(v=>v.localService).sort((a,b)=>Number(/^en[-_]US$/i.test(b.lang))-Number(/^en[-_]US$/i.test(a.lang))||Number(b.default)-Number(a.default)||a.name.localeCompare(b.name));
+ const chosen={},used=new Set();
+ const patterns=lang==='ja'?{A:/nanami|ayumi|haruka|kyoko|female|七海|女性/i,B:/keita|kenji|ichiro|otoya|male|圭太|男性/i,N:/aoi|mayu|naoki|shiori|葵|直樹|ナレーター/i}:{A:/\b(jenny|aria|ava|samantha|emma|sonia|michelle|ana|libby|serena|jane|female)\b/i,B:/\b(guy|ryan|davis|daniel|andrew|brian|christopher|eric|thomas|male)\b/i,N:/\b(roger|steffan|tony|brian|andrew|neil|narrator)\b/i};
+ for(const r of ['A','B','N']){
+  const v=remote.find(v=>!used.has(webVoiceKey(v))&&patterns[r].test(v.name))||remote.find(v=>!used.has(webVoiceKey(v)))||remote.find(v=>patterns[r].test(v.name))||remote[0];
+  if(v){chosen[r]=webVoiceKey(v);used.add(chosen[r]);}
+ }
+ return chosen;
+}
+function syncWebVoices(){
+ if(getEngine()!=='webspeech'||active)return;
+ const all=availableWebVoices();
+ for(const lang of ['en','ja']){
+  const voices=all.filter(v=>v.lang.toLowerCase().startsWith(lang)),defaults=onlineDefaults(voices,lang),key=lang==='ja'?'webspeechJa':'webspeech';
+  presets[key]??={};
+  for(const r of ['A','B','N']){
+   const el=$(lang==='ja'?'localJa'+r:'local'+r),saved=presets[key][r];el.replaceChildren();
+   const placeholder=document.createElement('option');placeholder.value='';placeholder.textContent=voices.length?'音声を選択してください':(lang==='ja'?'日本語':'英語')+'音声なし';el.append(placeholder);
+   for(const local of [false,true]){
+    const group=document.createElement('optgroup');group.label=local?'Local（端末内）':'Online（オンライン）';
+    for(const v of voices.filter(v=>v.localService===local)){const opt=document.createElement('option');opt.value=webVoiceKey(v);opt.textContent=webVoiceLabel(v);group.append(opt);}
+    if(group.children.length)el.append(group);
+   }
+   const desired=saved??defaults[r]??'';
+   el.value=voices.some(v=>webVoiceKey(v)===desired)?desired:'';
+   if(saved===undefined&&el.value)presets[key][r]=el.value;
+  }
+ }
+ webVoiceStatus();
+}
+function webVoiceStatus(){
+ if(!webSynth||typeof window.SpeechSynthesisUtterance!=='function'){voiceStatus('このブラウザではWeb Speech APIを利用できません。');return;}
+ const voices=availableWebVoices(),parts=[];
+ for(const lang of ['en','ja']){
+  const vs=voices.filter(v=>v.lang.toLowerCase().startsWith(lang)),online=vs.filter(v=>!v.localService).length;
+  parts.push((lang==='ja'?'日本語':'英語')+'：Online '+online+' ／ Local '+(vs.length-online));
+ }
+ voiceStatus(parts.join(' ｜ '));
+}
+if(webSynth){
+ const changed=()=>{if(getEngine()==='webspeech'&&!active){syncWebVoices();refresh();}};
+ if(typeof webSynth.addEventListener==='function')webSynth.addEventListener('voiceschanged',changed);
+ else webSynth.onvoiceschanged=changed;
+}
+$('webRefreshVoices').onclick=()=>{if(!active){syncWebVoices();refresh();}};
+function webVoiceFor(key){return availableWebVoices().find(v=>webVoiceKey(v)===key);}
+function webWait(sec,signal){
+ return new Promise((resolve,reject)=>{
+  if(signal.aborted){reject(new DOMException('Aborted','AbortError'));return;}
+  let timer;const stop=()=>{clearTimeout(timer);signal.removeEventListener('abort',stop);reject(new DOMException('Aborted','AbortError'));};
+  signal.addEventListener('abort',stop,{once:true});timer=setTimeout(()=>{signal.removeEventListener('abort',stop);resolve();},Math.round(sec*1000));
+ });
+}
+let webUtterance=null;
+function webSpeak(text,voice,rate,signal,volume=1){
+ return new Promise((resolve,reject)=>{
+  if(signal.aborted){reject(new DOMException('Aborted','AbortError'));return;}
+  if(!webSynth||!voice){reject(Error('音声を選択してください。'));return;}
+  // Re-check the voice before every utterance; a removed Online voice must
+  // not silently fall back to another service.
+  const current=webVoiceFor(webVoiceKey(voice));if(!current){reject(Error('選択した音声が利用できなくなりました。音声を選び直してください。'));return;}
+  const u=new SpeechSynthesisUtterance(text);u.voice=current;u.lang=current.lang;u.rate=rate;u.volume=Math.max(0,Math.min(1,volume));webUtterance=u;
+  let started=0,finished=false,timer;
+  function finish(error,seconds=0){
+   if(finished)return;finished=true;clearTimeout(timer);signal.removeEventListener('abort',abort);
+   u.onstart=u.onend=u.onerror=null;if(webUtterance===u)webUtterance=null;
+   if(error)reject(error);else resolve(seconds);
+  }
+  const abort=()=>{finish(new DOMException('Aborted','AbortError'));webSynth.cancel();};
+  signal.addEventListener('abort',abort,{once:true});
+  u.onstart=()=>{started=performance.now();};
+  u.onend=e=>{const reported=Number(e.elapsedTime),wall=started?(performance.now()-started)/1000:0;finish(null,reported>0?reported:wall);};
+  u.onerror=e=>finish(Error('読み上げエラー：'+(e.error||'音声サービスに接続できません。')));
+  // Prevent a browser/service that never delivers end/error from locking UI.
+  timer=setTimeout(()=>{finish(Error('音声サービスの応答がありません。音声または接続を確認してください。'));webSynth.cancel();},Math.max(45000,wordCount(text)*3000/rate+20000));
+  try{webSynth.speak(u);}catch(e){finish(e);}
+ });
+}
+async function runWebSpeech(scope,role=null,language='en'){
+ if(active||getEngine()!=='webspeech')return;
+ if(!webSynth||typeof window.SpeechSynthesisUtterance!=='function'){status('このブラウザではWeb Speech APIを利用できません。','error');return;}
+ const cfg=snapshot(),selected=scope==='read',trial=scope==='preview';
+ let sequence,roles;
+ try{
+  if(trial){sequence=[{kind:'speech',turns:[{role,text:language==='ja'?JP_PREVIEW:CALIBRATION_TEXTS[0],...(language==='ja'?{lang:'ja'}:{})}]}];}
+  else{const parsed=selected?planSelection(cfg).parsed:refresh();if(!parsed)throw Error('原稿を確認してください。');sequence=parsed.sequence;}
+  roles=[...new Set(sequence.filter(x=>x.kind==='speech').map(x=>x.turns[0].role))];
+  for(const item of sequence.filter(x=>x.kind==='speech')){const t=item.turns[0],r=t.role;if(!webVoiceFor(voiceFor(cfg,t)))throw Error(r+' の'+(langOf(t)==='ja'?'日本語':'英語')+'音声を選択してください。');if(!$('speed'+r).checkValidity()||!Number.isFinite(cfg.manualSpeeds[r])||cfg.manualSpeeds[r]<.5||cfg.manualSpeeds[r]>2)throw Error(r+' の速度倍率は0.50～2.00で入力してください。');}
+  if(!trial&&cfg.scriptMode==='dialogue'&&!$('turnGap').checkValidity())throw Error('発話間の無音は0～5秒で指定してください。');
+ }catch(e){status(e.message,'error');if(trial)voiceStatus(e.message);return;}
+ const voices=new Map(sequence.filter(x=>x.kind==='speech').map(x=>{const key=voiceFor(cfg,x.turns[0]);return [key,webVoiceFor(key)];}));
+ $('voicePlayer').pause();$('player').pause();$('mp3Player').pause();clearSelectionPlayback();clearVoicePreview();
+ controller=new AbortController();const signal=controller.signal;busy(true);
+ const total=sequence.filter(x=>x.kind==='speech').length;
+ let done=0,words=0,seconds=0;
+ $('progress').max=Math.max(1,total);$('progress').value=0;
+ try{
+  for(const item of sequence){
+   aborted(signal);
+   if(item.kind==='pause'){status('無音 '+item.sec+' 秒（待機）');await webWait(item.sec,signal);continue;}
+   const t=item.turns[0],v=voices.get(voiceFor(cfg,t));
+   status((trial?'試聴':'読み上げ '+(done+1)+' / '+total)+'：'+t.role+' '+webVoiceLabel(v));
+   const elapsed=await webSpeak(t.text,v,cfg.manualSpeeds[t.role],signal,volumeSetting(cfg,t));
+   if(langOf(t)==='en'){seconds+=elapsed;words+=wordCount(t.text);}$('progress').value=++done;
+  }
+  const wpm=seconds>0?' ／ 実測 '+Math.round(words*60/seconds)+' WPM（待機時間除外）':'';
+  status((trial?'試聴':'読み上げ')+'が終了しました。'+wpm,'success');
+ }catch(e){status(e.name==='AbortError'?'読み上げを中止しました。':e.message,'error');}
+ finally{controller=null;busy(false);syncWebVoices();refresh();updateVoiceReady();}
+}
+
+async function prepareJapanese(){status('日本語はWeb Speech APIを選択してください。','error');}
+
+for(const k of volumeKeys){
+ $('gain'+k).addEventListener('input',()=>volumeChanged(k,Number($('gain'+k).value)));
+ $('gainNum'+k).addEventListener('input',()=>{const el=$('gainNum'+k);if(el.value!==''&&el.checkValidity())volumeChanged(k,Number(el.value));});
+ $('gainNum'+k).addEventListener('change',()=>{const el=$('gainNum'+k);volumeChanged(k,el.value===''?Number($('gain'+k).value):Number(el.value));});
+}
+$('resetGain').onclick=()=>{if(active)return;volumeSettingsByEngine[volumeEngine()]={};volumeUI();clearVoicePreview();clearResult();refresh();status('音量を100%に戻しました。');};
+function targetChanged(value){if(active)return;const n=Math.min(-10,Math.max(-36,Math.round(value)));$('targetLevel').value=n;$('targetLevelNum').value=n;$('targetLevelValue').textContent=n+' dBFS';clearVoicePreview();clearResult();refresh();status('目標音量を変更しました。合成済み音声を再利用します。');}
+$('targetLevel').addEventListener('input',()=>targetChanged(Number($('targetLevel').value)));
+$('targetLevelNum').addEventListener('input',()=>{const e=$('targetLevelNum');if(e.value!==''&&e.checkValidity())targetChanged(Number(e.value));});
+$('targetLevelNum').addEventListener('change',()=>{const e=$('targetLevelNum');targetChanged(e.value===''?Number($('targetLevel').value):Number(e.value));});
+engineUI();scriptModeUI();renderSpeedReference();updateVoiceReady();$('script').value=sample(2);$('filename').value='listening_set2';refresh();
+</script></body></html>
