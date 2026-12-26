@@ -15,7 +15,7 @@ GPLの条件のもとでの商用再利用も可能です。
 - ort-piper.mjs：MicrosoftのMITライセンス（licenses/ORT-LICENSE.txt）
 - Piper、Kokoro、eSpeak NG、lamejs、それぞれの音声モデル：
   licenses/NOTICE.html に記載された上流の許諾条件。
-- zen/：独立した日本語音声のプログラムです。
+- zen/：独立した日本語音声のプログラムです。メイン画面はzen/bridge.htmlに標準のMessageChannelで原稿・音声設定を渡し、WAVを受け取ります。ZEN-TTSの内部コードや重みをGPLコードに結合・改変・再許諾しません。
   ZEN-TTS本体・モデル・付属文書はZEN-TTS固有のライセンスと各第三者条件に従います。
   英語版のGPL-3.0-or-laterは、これらの素材やZEN-TTSアプリに再許諾を与えません。
   zen/の自作コードについても、本英語版のGPL許諾対象には含めません。

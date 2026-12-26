@@ -1,4 +1,4 @@
-Listening Studio Public v2.4.1.2 (2026.12.26)
+Listening Studio Public v2.4.1.3 (2026.12.26)
 無料・非商用の教材作成・個人学習向け。
 
 ■ GitHub Pages に設置
@@ -15,7 +15,7 @@ Web Speech API：端末が提供する日本語・英語。Local優先、Online�
 All保存【mp3】、選択範囲保存【mp3】、All再生、選択範囲再生。
 WAV保存・WAV→MP3変換、反復・無音・速度・音量・選択範囲集計。
 SET1・SET2は一般向けオリジナル原稿、Reading1・2を収録。
-別ページ zen/：日本語4声、5感情配合、WAV保存と試聴。英語側と独立したJavaScriptプログラム。
+日本語：ZEN-TTS 4声（マリン・キッカ・ハシロウ・カイ）。メイン画面にA/B/Nの日本語選択、試聴、感情配合を設置。英語Piper/Kokoroと組み合わせて日英混在のWAV・MP3を保存できます。専用ページzen/も従来どおり利用できます。
 
 ■ ライセンス
 licenses/NOTICE.html の出典・モデルカード・利用条件を維持してください。
@@ -27,4 +27,4 @@ ZEN生成音声を公開する場合は指定クレジットを添付し、他�
 このフォルダの追加で既存の学校用ルートの公開条件が変更されることはありません。既存ルートも別途整理してください。
 
 SET 1・Reading 1の冒頭に日本語の案内音声を追加。Reading 1の測定基準原稿には変更なし。
-日英混在サンプルの選択時はWeb Speech APIに切り替えます。初期画面はPiperと英語のみのSET 2。英語のみのSET 2・Reading 2はPiper/KokoroでMP3保存できます。
+初期画面はPiperとSET 2。SET 1・Reading 1の日本語案内も選択中のエンジンで生成します。ZEN-TTSは独立したzen/bridge.htmlを介してテキストとWAVの標準的なメッセージだけで連携します。ZEN-TTSの音声を含む教材には指定クレジットを添付してください。
