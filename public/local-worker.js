@@ -2,7 +2,7 @@
 // Third-party code remains subject to its original notices; see LICENSE-SCOPE.txt.
 // Listening Studio local synthesis. Model downloads only; no text is uploaded.
 const CDN='https://cdn.jsdelivr.net/npm/';
-const PIPER_ALLOWED=new Set(["en_US-joe-medium", "en_US-kristin-medium", "en_US-norman-medium", "en_US-ljspeech-medium"]);
+const PIPER_ALLOWED=new Set(["en_US-hfc_female-medium","en_US-hfc_male-medium","en_US-joe-medium", "en_US-kristin-medium", "en_US-norman-medium", "en_US-ljspeech-medium"]);
 let kokoro=null,piper=null;
 const sessions=new Map();
 let active=false;
@@ -19,7 +19,7 @@ async function getKokoro(){
 }
 async function getPiper(voice){
  if(!PIPER_ALLOWED.has(voice))throw Error('公開版で未許可の音声です。');
- if(!piper)piper=await import('./piper-runtime.js');
+ if(!piper)piper=await import('./piper-runtime.js?v=2.4.2.0');
  if(sessions.has(voice)){
   const session=sessions.get(voice);sessions.delete(voice);sessions.set(voice,session);return session;
  }

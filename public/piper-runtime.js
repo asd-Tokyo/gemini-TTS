@@ -16,14 +16,19 @@ var _createPiperPhonemize, _modelConfig, _ort, _ortSession, _progressCallback, _
 const HF_BASE = "https://huggingface.co/rhasspy/piper-voices/resolve/97f2183611472245675bc257b5849a85ad0e853e";
 const HF_NEW = "https://huggingface.co/rhasspy/piper-voices/resolve/6992629d6fdfcf57cbf19cae34e747a532a390f6";
 const NEW_VOICES = new Set(["en_US-joe-medium"]);
-const baseFor = voice => NEW_VOICES.has(voice) ? HF_NEW : HF_BASE;
+const HF_FEMALE = "https://huggingface.co/rhasspy/piper-voices/resolve/cf910fb59f1d79ab3b625a63993a108751c6c25d";
+const HF_MALE = "https://huggingface.co/rhasspy/piper-voices/resolve/b9110752e0ab85cfcf6fc4606b9a08df4c5c1c25";
+const baseFor = voice => voice==='en_US-hfc_female-medium' ? HF_FEMALE : voice==='en_US-hfc_male-medium' ? HF_MALE : NEW_VOICES.has(voice) ? HF_NEW : HF_BASE;
+const cachePath=url=>{const file=url.split('/').at(-1);return /en_US-hfc_(female|male)-medium\.onnx(?:\.json)?$/.test(file)? url.split('/resolve/')[1].split('/')[0]+'-'+file:file;};
 const ONNX_BASE = "https://cdnjs.cloudflare.com/ajax/libs/onnxruntime-web/1.18.0/";
 const WASM_BASE = "https://cdn.jsdelivr.net/npm/@diffusionstudio/piper-wasm@1.0.0/build/piper_phonemize";
 const PATH_MAP = {
   "en_US-kristin-medium": "en/en_US/kristin/medium/en_US-kristin-medium.onnx",
   "en_US-norman-medium": "en/en_US/norman/medium/en_US-norman-medium.onnx",
   "en_US-ljspeech-medium": "en/en_US/ljspeech/medium/en_US-ljspeech-medium.onnx",
-  "en_US-joe-medium": "en/en_US/joe/medium/en_US-joe-medium.onnx"
+  "en_US-joe-medium": "en/en_US/joe/medium/en_US-joe-medium.onnx",
+  "en_US-hfc_female-medium": "en/en_US/hfc_female/medium/en_US-hfc_female-medium.onnx",
+  "en_US-hfc_male-medium": "en/en_US/hfc_male/medium/en_US-hfc_male-medium.onnx"
 };
 async function writeBlob(url, blob) {
   if (!url.match("https://huggingface.co")) return;
@@ -32,7 +37,7 @@ async function writeBlob(url, blob) {
     const dir = await root.getDirectoryHandle("piper-review-6992629", {
       create: true
     });
-    const path = url.split("/").at(-1);
+    const path = cachePath(url);
     const file = await dir.getFileHandle(path, { create: true });
     const writable = await file.createWritable();
     await writable.write(blob);
@@ -45,7 +50,7 @@ async function removeBlob(url) {
   try {
     const root = await navigator.storage.getDirectory();
     const dir = await root.getDirectoryHandle("piper-review-6992629");
-    const path = url.split("/").at(-1);
+    const path = cachePath(url);
     const file = await dir.getFileHandle(path);
     await file.remove();
   } catch (e) {
@@ -59,7 +64,7 @@ async function readBlob(url) {
     const dir = await root.getDirectoryHandle("piper-review-6992629", {
       create: true
     });
-    const path = url.split("/").at(-1);
+    const path = cachePath(url);
     const file = await dir.getFileHandle(path);
     return await file.getFile();
   } catch (e) {
@@ -381,10 +386,8 @@ async function stored() {
   });
   const result = [];
   for await (const name of dir.keys()) {
-    const key = name.split(".")[0];
-    if (name.endsWith(".onnx") && key in PATH_MAP) {
-      result.push(key);
-    }
+    const key=Object.keys(PATH_MAP).find(v=>name===cachePath(`${baseFor(v)}/${PATH_MAP[v]}`));
+    if(key)result.push(key);
   }
   return result;
 }
