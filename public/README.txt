@@ -1,6 +1,7 @@
-Listening Studio Public v2.4.1.4 (2026.12.26)
+Listening Studio Public v2.4.1.5 (2026.12.26)
 無料・非商用の教材作成・個人学習向け。
 ブルーグレーのスタジオテーマ、明るい原稿編集欄、青の保存・緑の再生ボタン。
+初期原稿はSET 1（日本語案内付き）、Piperの話者Aはljspeech (medium)。
 
 ■ GitHub Pages に設置
 既存の gemini-TTS リポジトリの公開元ルートと同じ場所に、この public フォルダを置きます。
