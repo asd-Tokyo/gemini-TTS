@@ -1,4 +1,4 @@
-// Listening Studio integration adapter. ZEN-TTS upstream v1.4.0 is unmodified.
+// Listening Studio integration adapter, shared by student and public versions. ZEN-TTS upstream v1.4.0 is unmodified.
 // Audio synthesis: ZEN-TTS (https://zenryokukikai.com).
 import { ZenTts, ztmUrl, wavBlob, SAMPLE_RATE, SPEED_MIN, SPEED_MAX, type VoiceId } from './src/index.ts';
 const root='https://raw.githubusercontent.com/zenryokukikai/zen-tts/16b12ff6a3eec71ab0bcc7054b5901f5ff3b25cc/';
@@ -17,6 +17,21 @@ function validateEmotion(value:unknown):EmotionWeights {
  if(total<=0)throw Error('ZEN-TTS感情の割合の合計を0より大きくしてください。');
  return result;
 }
+function validateZenOptions(m:any) {
+  const pitch=m.pitch===undefined?0:m.pitch;
+  if(!Number.isFinite(pitch)||pitch< -6||pitch>12)throw Error("ZEN-TTSの高さは-6～+12半音です。");
+  const dict=m.dict===undefined?[]:m.dict;
+  if(!Array.isArray(dict)||dict.length>100)throw Error("ZEN-TTS辞書の形式が不正です。");
+  const safe=dict.map((e:any)=>{
+    if(!e||typeof e.surface!=="string"||!e.surface.trim()||e.surface.length>60||typeof e.reading!=="string"||!e.reading.trim()||e.reading.length>80||!/^[ぁ-ゖァ-ヺー]+$/.test(e.reading))throw Error("ZEN-TTS辞書の表記・読みを確認してください。");
+    if(e.accent!==undefined&&(!Number.isInteger(e.accent)||e.accent<0||e.accent>e.reading.length))throw Error("ZEN-TTS辞書のアクセント型が不正です。");
+    if(e.pitch!==undefined&&(!Array.isArray(e.pitch)||e.pitch.length>e.reading.length||e.pitch.some((v:unknown)=>typeof v!=="number"||!Number.isFinite(v)||v<-6||v>6)))throw Error("ZEN-TTS辞書の拍の高さは-6～+6半音です。");
+    return {surface:e.surface,reading:e.reading,...(e.accent===undefined?{}:{accent:e.accent}),...(e.pitch===undefined?{}:{pitch:e.pitch})};
+  });
+  return {pitch,dict:safe};
+}
+
+
 const scope = self as unknown as { onmessage: ((e: MessageEvent<any>)=>void)|null; postMessage(m:unknown, transfer?:Transferable[]):void };
 const notify=(text:string)=>scope.postMessage({type:'progress',text});
 async function loadVoice(id:VoiceId) {
@@ -40,7 +55,7 @@ scope.onmessage=async ({data:m})=>{
   notify('ZEN-TTS 日本語音声を合成中: '+id);
   const chunks:Float32Array[]=[];
   let total=0;
-  for await(const result of model.speakStream(m.text,{speed:m.speed,emotion})){
+  for await(const result of model.speakStream(m.text,{speed:m.speed,emotion,...validateZenOptions(m)})){
    if(result.sampleRate!==SAMPLE_RATE)throw Error('ZEN-TTS音声のサンプルレートが異なります。');
    if(result.pcm.length===0)throw Error('ZEN-TTSの生成音声が空です。');
    for(const sample of result.pcm){if(!Number.isFinite(sample))throw Error('ZEN-TTSに不正な音声サンプルがあります。');}
