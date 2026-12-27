@@ -2618,6 +2618,56 @@ function validateZenOptions(m) {
   return {pitch,dict:safe};
 }
 
+// Listening Studio's independent graph adapter; the ZEN-TTS runtime is unchanged.
+function lsSentenceParts(text,speed){
+  const max=speed<1?Math.max(20,Math.floor(120*speed)):120;
+  const out=[];
+  for(const line of text.split(/\r?\n+/))for(const match of line.matchAll(/[^。！？!?]+[。！？!?]*|[。！？!?]+/gu)){
+    let rest=match[0].trim();
+    while(rest.length>max){const head=rest.slice(0,max),cut=Math.max(...['、','，',',',' '].map(c=>head.lastIndexOf(c)));const i=cut>0?cut+1:max;out.push(rest.slice(0,i).trim());rest=rest.slice(i).trim();}
+    if(rest&&/[^\s。！？!?、，,]/u.test(rest))out.push(rest);
+  }return out;
+}
+function lsGraph(model,result){
+  const ph=Array.from(result.phones),marks=Array.from(result.marks),f0=Array.from(result.f0),dur=Array.from(result.dur);
+  if(!ph.length||ph.length!==marks.length||f0.length!==ph.length+2||dur.length!==ph.length+2)throw Error('ZEN-TTSの音声解析結果が一致しません。');
+  const reverse=new Map();
+  for(const [kana,pair] of Object.entries(model.meta.kana||{})){const key=pair.filter(Boolean).join(' ');if(!reverse.has(key)||kana.length<reverse.get(key).length)reverse.set(key,kana);}
+  const ends=new Set(['a','i','u','e','o','N','a:','i:','u:','e:','o:','q']);
+  const groups=[];let start=0;
+  function push(end,punctuation=false){
+    if(end<start)return;
+    const sounds=ph.slice(start,end+1),key=sounds.join(' '),last=sounds.at(-1);
+    const label=punctuation?({'.':'。',',':'、','?':'？','!':'！','-':'―'}[last]||last):reverse.get(key)||({N:'ン',q:'ッ','a:':'アー','i:':'イー','u:':'ウー','e:':'エー','o:':'オー'}[last])||key;
+    const tone=result.prosody.acc.tone[end+1];const mark=marks[end];const frames=dur.slice(start+1,end+2).reduce((x,y)=>x+y,0);
+    groups.push({label,start,end,punctuation,tone,mark,f0:f0[end+1],frames,phones:sounds});start=end+1;
+  }
+  for(let i=0;i<ph.length;i++){
+    if(ends.has(ph[i]))push(i);
+    else if((Array.isArray(model.meta.punctuation)&&model.meta.punctuation.includes(ph[i]))||['.',',','?','!','-','、','。','？','！','_'].includes(ph[i])){
+      if(i>start)push(i-1);push(i,true);
+    }
+  }if(start<ph.length)push(ph.length-1);
+  if(groups.some(g=>!Number.isFinite(g.f0)||!Number.isFinite(g.frames)))throw Error('音高・長さの解析値が不正です。');
+  return {phones:ph,marks,groups,frameMs:512000/44100};
+}
+function lsValidateEdits(value){
+  if(value===undefined)return [];
+  if(!Array.isArray(value)||value.length>100)throw Error('音高編集の形式が不正です。');
+  return value.map(e=>{
+    if(!e||typeof e.text!=='string'||!e.text.trim()||e.text.length>160||!Array.isArray(e.phones)||!e.phones.length||e.phones.length>512||e.phones.some(p=>typeof p!=='string')||!Array.isArray(e.marks)||e.marks.length!==e.phones.length||e.marks.some(m=>!Number.isInteger(m)||m<0||m>4)||!Array.isArray(e.f0Add)||!Array.isArray(e.durScale)||e.f0Add.length!==e.phones.length||e.durScale.length!==e.phones.length||e.f0Add.some(x=>!Number.isFinite(x)||x<-6||x>6)||e.durScale.some(x=>!Number.isFinite(x)||x<.5||x>2))throw Error('音高・長さの編集値が不正です。');
+    return e;
+  });
+}
+async function lsEditedSpeech(model,text,opts,emotion,edit){
+  if(!edit)return model.speak(text,{...opts,emotion});
+  const a=await model.analyze(text,opts.dict);
+  if(JSON.stringify(Array.from(a.phones))!==JSON.stringify(edit.phones)||JSON.stringify(Array.from(a.marks))!==JSON.stringify(edit.marks))throw Error('音の並びが変化しました。文章の読みと高さを再解析してください。');
+  const sum=Object.values(emotion).reduce((a,b)=>a+b,0);
+  const blend=Object.fromEntries(Object.entries(emotion).map(([k,v])=>[k,v/sum]));
+  return model.speakWith(text,{...opts,blend,f0Add:edit.f0Add,durScale:edit.durScale});
+}
+
 var scope = self;
 var notify = (text) => scope.postMessage({ type: "progress", text });
 async function loadVoice(id) {
@@ -2642,22 +2692,38 @@ async function loadVoice(id) {
   return t;
 }
 scope.onmessage = async ({ data: m }) => {
-  if (active || !["load", "generate"].includes(m?.type)) return;
+  if (active || !["load", "generate", "inspect"].includes(m?.type)) return;
   active = true;
   try {
     const id = String(m.voice || "").replace(/^ja_JP-zen-/, "");
     if (!voices.has(id) || m.voice !== "ja_JP-zen-" + id) throw Error("\u672A\u5BFE\u5FDC\u306EZEN-TTS\u97F3\u58F0\u3067\u3059\u3002");
-    if (m.type === "generate" && (typeof m.text !== "string" || !m.text.trim() || m.text.length > 2500 || !Number.isFinite(m.speed) || m.speed < SPEED_MIN || m.speed > SPEED_MAX)) throw Error("\u539F\u7A3F\u3001\u307E\u305F\u306FZEN-TTS\u306E\u901F\u5EA6\uFF080.5\uFF5E1.5\uFF09\u3092\u78BA\u8A8D\u3057\u3066\u304F\u3060\u3055\u3044\u3002");
-    const emotion = m.type === "generate" ? validateEmotion(m.emotion) : void 0;
+    if (m.type !== "load" && (typeof m.text !== "string" || !m.text.trim() || m.text.length > 2500 || !Number.isFinite(m.speed) || m.speed < SPEED_MIN || m.speed > SPEED_MAX)) throw Error("\u539F\u7A3F\u3001\u307E\u305F\u306FZEN-TTS\u306E\u901F\u5EA6\uFF080.5\uFF5E1.5\uFF09\u3092\u78BA\u8A8D\u3057\u3066\u304F\u3060\u3055\u3044\u3002");
+    const emotion = m.type !== "load" ? validateEmotion(m.emotion) : void 0;
     const model = await loadVoice(id);
     if (m.type === "load") {
       scope.postMessage({ type: "loaded", id: m.id, voice: m.voice });
       return;
     }
     notify("ZEN-TTS \u65E5\u672C\u8A9E\u97F3\u58F0\u3092\u5408\u6210\u4E2D: " + id);
+    const opts={speed:m.speed,...validateZenOptions(m)};
+    const edits=lsValidateEdits(m.graphEdits);
+    if(m.type==='inspect'){
+      const parts=lsSentenceParts(m.text,m.speed);
+      if(parts.length!==1||parts[0]!==m.text.trim())throw Error('グラフ編集は1回に1文です。短い文を選択してください。');
+      const result=await model.speak(parts[0],{...opts,emotion});
+      scope.postMessage({type:'inspected',id:m.id,graph:lsGraph(model,result)});
+      return;
+    }
     const chunks = [];
     let total = 0;
-    for await (const result of model.speakStream(m.text, { speed: m.speed, emotion, ...validateZenOptions(m) })) {
+    async function* stream(){
+      if(!edits.length){yield* model.speakStream(m.text,{...opts,emotion});return;}
+      for(const sentence of lsSentenceParts(m.text,m.speed)){
+        const out=await lsEditedSpeech(model,sentence,opts,emotion,edits.find(e=>e.text===sentence));
+        yield {pcm:out.audio,sampleRate:out.sampleRate};
+      }
+    }
+    for await (const result of stream()) {
       if (result.sampleRate !== SAMPLE_RATE) throw Error("ZEN-TTS\u97F3\u58F0\u306E\u30B5\u30F3\u30D7\u30EB\u30EC\u30FC\u30C8\u304C\u7570\u306A\u308A\u307E\u3059\u3002");
       if (result.pcm.length === 0) throw Error("ZEN-TTS\u306E\u751F\u6210\u97F3\u58F0\u304C\u7A7A\u3067\u3059\u3002");
       for (const sample of result.pcm) {
