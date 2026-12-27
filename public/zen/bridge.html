@@ -14,12 +14,13 @@ function stopWorker(){worker?.terminate();worker=null;}
 function end(data,transfer=[]){const req=active;active=null;if(!req)return;try{req.port.postMessage(data,transfer)}finally{req.port.close()}}
 function getWorker(){
  if(worker)return worker;
- worker=new Worker('vendor/zen-worker.js?v=2.4.2.2',{type:'module'});
+ worker=new Worker('vendor/zen-worker.js?v=2.4.2.3',{type:'module'});
  worker.onmessage=({data:d})=>{
   if(!active)return;
   if(d.type==='progress'){active.port.postMessage({type:'progress',text:d.text});return;}
   if(d.id!==active.id)return;
   if(d.type==='done'&&d.buffer instanceof ArrayBuffer)end({type:'done',buffer:d.buffer},[d.buffer]);
+  else if(d.type==='inspected')end({type:'inspected',graph:d.graph});
   else if(d.type==='loaded')end({type:'loaded'});
   else if(d.type==='error')end({type:'error',message:String(d.message||'日本語音声生成エラー')});
  };
@@ -31,10 +32,10 @@ window.addEventListener('message',e=>{
  if(e.origin!==location.origin||e.source!==parent||e.data?.type!=='listening-tts-request'||e.ports.length!==1)return;
  const port=e.ports[0],m=e.data;
  if(active){fail(port,'日本語エンジンは使用中です。');return;}
- if(!['load','generate'].includes(m.mode)||!permittedVoices.has(m.voice)){fail(port,'未対応の日本語音声です。');return;}
- if(m.mode==='generate'&&(typeof m.text!=='string'||!m.text.trim()||m.text.length>2500||!Number.isFinite(m.speed)||m.speed<.5||m.speed>1.5)){fail(port,'日本語原稿または速度を確認してください。');return;}
+ if(!['load','generate','inspect'].includes(m.mode)||!permittedVoices.has(m.voice)){fail(port,'未対応の日本語音声です。');return;}
+ if(m.mode!=='load'&&(typeof m.text!=='string'||!m.text.trim()||m.text.length>2500||!Number.isFinite(m.speed)||m.speed<.5||m.speed>1.5)){fail(port,'日本語原稿または速度を確認してください。');return;}
  active={id:++seq,port};
- try{getWorker().postMessage({type:m.mode,id:active.id,voice:m.voice,text:m.mode==='load'?'':m.text,speed:m.mode==='load'?1:m.speed,emotion:m.emotion,pitch:m.pitch,dict:m.dict})}
+ try{getWorker().postMessage({type:m.mode,id:active.id,voice:m.voice,text:m.mode==='load'?'':m.text,speed:m.mode==='load'?1:m.speed,emotion:m.emotion,pitch:m.pitch,dict:m.dict,graphEdits:m.graphEdits})}
  catch(e){end({type:'error',message:e.message||String(e)});stopWorker();}
 });
 if(parent!==window)parent.postMessage({type:'listening-tts-ready'},location.origin);
