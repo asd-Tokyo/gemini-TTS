@@ -2603,6 +2603,21 @@ function validateEmotion(value) {
   if (total <= 0) throw Error("ZEN-TTS\u611F\u60C5\u306E\u5272\u5408\u306E\u5408\u8A08\u30920\u3088\u308A\u5927\u304D\u304F\u3057\u3066\u304F\u3060\u3055\u3044\u3002");
   return result;
 }
+
+function validateZenOptions(m) {
+  const pitch=m.pitch===undefined?0:m.pitch;
+  if(!Number.isFinite(pitch)||pitch<PITCH_MIN||pitch>PITCH_MAX)throw Error("ZEN-TTSの高さは-6～+12半音です。");
+  const dict=m.dict===undefined?[]:m.dict;
+  if(!Array.isArray(dict)||dict.length>100)throw Error("ZEN-TTS辞書の形式が不正です。");
+  const safe=dict.map(e=>{
+    if(!e||typeof e.surface!=="string"||!e.surface.trim()||e.surface.length>60||typeof e.reading!=="string"||!e.reading.trim()||e.reading.length>80||!/^[ぁ-ゖァ-ヺー]+$/.test(e.reading))throw Error("ZEN-TTS辞書の表記・読みを確認してください。");
+    if(e.accent!==undefined&&(!Number.isInteger(e.accent)||e.accent<0||e.accent>e.reading.length))throw Error("ZEN-TTS辞書のアクセント型が不正です。");
+    if(e.pitch!==undefined&&(!Array.isArray(e.pitch)||e.pitch.length>e.reading.length||e.pitch.some(v=>!Number.isFinite(v)||v<-6||v>6)))throw Error("ZEN-TTS辞書の拍の高さは-6～+6半音です。");
+    return {surface:e.surface,reading:e.reading,...(e.accent===undefined?{}:{accent:e.accent}),...(e.pitch===undefined?{}:{pitch:e.pitch})};
+  });
+  return {pitch,dict:safe};
+}
+
 var scope = self;
 var notify = (text) => scope.postMessage({ type: "progress", text });
 async function loadVoice(id) {
@@ -2642,7 +2657,7 @@ scope.onmessage = async ({ data: m }) => {
     notify("ZEN-TTS \u65E5\u672C\u8A9E\u97F3\u58F0\u3092\u5408\u6210\u4E2D: " + id);
     const chunks = [];
     let total = 0;
-    for await (const result of model.speakStream(m.text, { speed: m.speed, emotion })) {
+    for await (const result of model.speakStream(m.text, { speed: m.speed, emotion, ...validateZenOptions(m) })) {
       if (result.sampleRate !== SAMPLE_RATE) throw Error("ZEN-TTS\u97F3\u58F0\u306E\u30B5\u30F3\u30D7\u30EB\u30EC\u30FC\u30C8\u304C\u7570\u306A\u308A\u307E\u3059\u3002");
       if (result.pcm.length === 0) throw Error("ZEN-TTS\u306E\u751F\u6210\u97F3\u58F0\u304C\u7A7A\u3067\u3059\u3002");
       for (const sample of result.pcm) {
