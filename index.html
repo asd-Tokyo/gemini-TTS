@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark"><title>Listening Studio v2.3.7.9 (2026.12.27)</title>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark"><title>Listening Studio v2.3.8.0 (2026.12.27)</title>
 <script id="themeInit">(()=>{let t='dark';try{const v=localStorage.getItem('listening-studio-student-theme');if(['dark','gray','light'].includes(v))t=v}catch{}document.documentElement.dataset.theme=t})();</script><style>
 :root{--ink:#172438;--muted:#596b81;--accent:#1558a6;--line:#dce4ed;--surface:#fff;--bg:#f2f5f9;--light:#eaf2fc}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}header{background:#142943;color:white;padding:24px max(24px,calc((100% - 1300px)/2));}header h1{margin:0;font-size:25px;letter-spacing:-.5px}header p{margin:3px 0 0;color:#c1d1e6;font-size:14px}main{max-width:1340px;margin:auto;padding:23px 24px 40px}.layout{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(290px,.85fr);grid-template-areas:"script settings" "reference settings";grid-template-rows:auto 1fr;column-gap:18px;row-gap:0;align-items:start}.script-column{grid-area:script;min-width:0}.right{grid-area:settings;min-width:0}.reference-column{grid-area:reference;min-width:0}.card{background:white;border:1px solid var(--line);border-radius:13px;padding:20px;margin-bottom:16px;box-shadow:0 2px 8px #25476d06}.head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:13px}h2{font-size:18px;line-height:1.3;margin:0}h3{font-size:15px;margin:14px 0 7px}small,.muted{font-size:12px;color:var(--muted)}label{display:block;font-weight:650;font-size:13px;margin-bottom:5px}input,textarea,select,button{font:inherit}input,textarea,select{width:100%;border:1px solid #cbd6e3;border-radius:8px;background:#fff;color:var(--ink);padding:9px 10px;outline:none}input:focus,textarea:focus,select:focus{border-color:var(--accent);box-shadow:0 0 0 3px #1558a617}textarea{resize:vertical;min-height:110px}#script{font:14px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace;height:240px;min-height:48px;resize:vertical;tab-size:2;white-space:pre-wrap}#style{font-size:13px;min-height:100px}button{border:1px solid var(--line);border-radius:8px;background:white;color:var(--ink);padding:9px 14px;cursor:pointer;font-weight:650;font-size:13px;white-space:nowrap}button:hover:not(:disabled){background:var(--light);border-color:#9cbadd}button:disabled{opacity:.48;cursor:not-allowed}.primary{background:var(--accent);color:white;border-color:var(--accent);font-size:15px;padding:12px 21px}.primary:hover:not(:disabled){background:#114b8e;color:#fff}.toolbar{display:flex;gap:7px;flex-wrap:wrap}.field{margin-bottom:13px}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.three{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}.pill{padding:4px 9px;border-radius:20px;background:#edf3fb;color:#315d91;font-size:12px;font-weight:650}.notice{padding:10px 12px;background:#f1f6fd;border-radius:8px;color:#315578;font-size:12px;line-height:1.55;margin-top:8px}.keyrow{display:flex;gap:7px}.keyrow input{flex:1;min-width:0}.statrow{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:15px 0}.stat{padding:10px 12px;background:#f4f7fb;border-radius:8px}.stat strong{display:block;color:#163b67;font-size:19px}.stat span{font-size:11px;color:var(--muted)}details{margin-top:10px}summary{cursor:pointer;color:#25598f;font-size:13px;font-weight:600}code{background:#edf1f6;padding:1px 4px;border-radius:3px}.help{font-size:12px;line-height:1.7;color:#42566d}#status{white-space:pre-wrap;font-size:13px;overflow-wrap:anywhere}.error{color:#a42d32}.success{color:#1b6a46}progress{width:100%;height:8px;accent-color:var(--accent);margin-top:12px}audio{width:100%;margin:10px 0}.result{border-top:1px solid var(--line);margin-top:14px;padding-top:14px}.check{display:flex;align-items:center;gap:8px;font-size:13px;margin:8px 0}.check input{width:auto}.right{position:static}.generation-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.generation-actions button{white-space:normal;overflow-wrap:anywhere;line-height:1.4;padding:10px 8px;font-size:13px}#run,#runSelected,#download,#mp3Download{background:#64b5f6;border-color:#3894de;color:#092d4a}#run:hover:not(:disabled),#runSelected:hover:not(:disabled),#download:hover:not(:disabled),#mp3Download:hover:not(:disabled){background:#90caf9;border-color:#3894de;color:#092d4a}.read-action{background:#62d68a;border-color:#38ad62;color:#103c23}.read-action:hover:not(:disabled){background:#91e7a9;border-color:#38ad62;color:#103c23}.read-action:focus-visible{outline:3px solid #38ad62;outline-offset:2px}.range-label{display:flex;align-items:center;justify-content:space-between;gap:10px}.range-label output{font-weight:700;color:#1558a6;white-space:nowrap}#sentenceGap{padding:0;border:0;accent-color:#1558a6;cursor:pointer;height:28px;box-shadow:none}#preview{font-size:12px;max-height:220px;overflow:auto;border:1px solid var(--line);border-radius:8px;padding:8px;margin-top:10px}#preview div{padding:4px 3px;border-bottom:1px solid #eef2f6}#preview div:last-child{border:0}.speaker{font-weight:700;color:var(--accent)}footer{color:var(--muted);font-size:12px;text-align:center;padding:10px}@media(max-width:850px){.layout{grid-template-columns:minmax(0,1fr);grid-template-areas:"script" "settings" "reference";grid-template-rows:auto auto auto}.right{position:static}.card{padding:15px}main{padding:15px}header{padding:20px 15px}#script{height:240px}}@media(max-width:430px){.three{grid-template-columns:1fr}.statrow{grid-template-columns:1fr 1fr}.toolbar button{font-size:12px;padding:8px}}
 .gain-row{display:grid;grid-template-columns:minmax(82px,auto) minmax(0,1fr) 76px;align-items:center;gap:6px;margin:5px 0}.gain-row label{margin:0;font-size:12px}.gain-row input[type=range]{min-width:0;padding:0;accent-color:#1558a6}.gain-number{display:flex;align-items:center;gap:3px;font-size:12px}.gain-number input{min-width:0;padding:5px 3px;text-align:center}.gain-row input[type=number]{font-size:13px}@media(max-width:480px){.gain-row{grid-template-columns:minmax(68px,auto) minmax(0,1fr) 66px;gap:4px}}[hidden]{display:none!important}#manualSpeedPanel .speed-slider-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.speed-slider{min-width:0}.speed-slider label{display:flex;align-items:baseline;justify-content:space-between;gap:3px;flex-wrap:wrap;font-size:12px}.speed-slider output{color:#1558a6;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}.speed-slider input[type=range]{display:block;width:100%;min-width:0;padding:0;margin:3px 0 10px;accent-color:#1558a6}#manualSpeedPanel small{display:block}
@@ -287,7 +287,7 @@ header > p {grid-column:1;grid-row:2;margin:6px 0 0}
 :root:is([data-theme="gray"],[data-theme="light"]) .theme-switch button{background:transparent;color:var(--theme-nav-ink);border-color:transparent}
 :root:is([data-theme="gray"],[data-theme="light"]) .theme-switch button:hover:not(:disabled),
 :root:is([data-theme="gray"],[data-theme="light"]) .theme-switch button[aria-pressed="true"]{background:var(--theme-nav-active);color:var(--theme-nav-active-ink);border-color:var(--theme-nav-border)}
-</style></head><body><header><h1>Listening Studio</h1><p>Piper / Kokoro / Piper Plus / ZEN-TTS / Web Speech API ｜ 会話式リスニング教材 · v2.3.7.9 (2026.12.27)</p><nav class="theme-switch" aria-label="画面の配色"><button type="button" data-theme-choice="dark" aria-pressed="true">ダークモード</button><button type="button" data-theme-choice="gray" aria-pressed="false">グレーモード</button><button type="button" data-theme-choice="light" aria-pressed="false">ライトモード</button></nav></header><script id="themeSwitch">(()=>{const buttons=[...document.querySelectorAll('[data-theme-choice]')];function apply(t,save=false){if(!['dark','gray','light'].includes(t))t='dark';document.documentElement.dataset.theme=t;for(const b of buttons)b.setAttribute('aria-pressed',String(b.dataset.themeChoice===t));if(save){try{localStorage.setItem('listening-studio-student-theme',t)}catch{}}}for(const b of buttons)b.addEventListener('click',()=>apply(b.dataset.themeChoice,true));apply(document.documentElement.dataset.theme)})();</script><main>
+</style></head><body><header><h1>Listening Studio</h1><p>Piper / Kokoro / Piper Plus / ZEN-TTS / Web Speech API ｜ 会話式リスニング教材 · v2.3.8.0 (2026.12.27)</p><nav class="theme-switch" aria-label="画面の配色"><button type="button" data-theme-choice="dark" aria-pressed="true">ダークモード</button><button type="button" data-theme-choice="gray" aria-pressed="false">グレーモード</button><button type="button" data-theme-choice="light" aria-pressed="false">ライトモード</button></nav></header><script id="themeSwitch">(()=>{const buttons=[...document.querySelectorAll('[data-theme-choice]')];function apply(t,save=false){if(!['dark','gray','light'].includes(t))t='dark';document.documentElement.dataset.theme=t;for(const b of buttons)b.setAttribute('aria-pressed',String(b.dataset.themeChoice===t));if(save){try{localStorage.setItem('listening-studio-student-theme',t)}catch{}}}for(const b of buttons)b.addEventListener('click',()=>apply(b.dataset.themeChoice,true));apply(document.documentElement.dataset.theme)})();</script><main>
 <div class="layout"><section class="script-column">
 <div class="card"><div class="head"><h2>会話原稿</h2><div class="toolbar"><button id="set1">SET 1</button><button id="set2">SET 2</button><button id="reading1">Reading 1</button><button id="reading2">Reading 2</button><button id="example">基本表現</button><button id="clear">クリア</button></div></div><div class="notice" id="modeHelp">明示した無音を端末側で挿入し、反復では生成済み音声を再利用します。</div><div class="field"><label for="scriptMode">原稿形式</label><select id="scriptMode"><option value="dialogue" selected>会話（A / B / N・複数文対応）</option><option value="narration">ナレーション（話者名も読む・Nの声）</option></select><small id="scriptModeHelp">話者ラベルの後に複数の文・行を入力できます。</small></div><label id="scriptLabel" for="script">会話・ナレーション原稿（A / B / N）</label><small id="scheduleHelp">模試形式を認識すると、無音は内部で自動設定します。反復・分割は原稿で指定できます。</small><textarea spellcheck="false" id="script" placeholder="A: What are you doing after school?&#10;B: I'm going to play tennis."></textarea><small class="muted">原稿欄の右下をドラッグして高さを調整できます。</small><div id="statsScope" class="muted" style="margin-top:8px;font-weight:600" aria-live="polite">原稿全体</div><div class="statrow"><div class="stat"><strong id="turns">0</strong><span>発話（反復含む）</span></div><div class="stat"><strong id="calls">0</strong><span id="callsLabel">端末内生成区間数</span></div><div class="stat"><strong id="estimate">—</strong><span id="estimateLabel">想定の全体長（目安）</span></div></div><div id="selectionStatsError" class="error" role="status"></div><div id="parseError" class="error" role="alert"></div><details><summary>原稿の書き方・無音・反復</summary><div class="help"><p><strong>会話モードで使用できる話者ラベル（全20種類）</strong>。各ラベルは設定したA・B・Nの声に対応します。声は選択・交換できます。</p><ul id="speakerLabelList" style="padding-left:1.3em;margin:6px 0"><li><strong>A（話者1・初期設定は女性候補）</strong><br><code>A:</code> / <code>Speaker 1:</code> / <code>Mary:</code> / <code>Woman:</code> / <code>Girl:</code> / <code>Fola:</code> / <code>話者1:</code></li><li><strong>B（話者2・初期設定は男性候補）</strong><br><code>B:</code> / <code>Speaker 2:</code> / <code>Jeff:</code> / <code>Man:</code> / <code>Boy:</code> / <code>Rami:</code> / <code>話者2:</code></li><li><strong>N（ナレーター）</strong><br><code>N:</code> / <code>Q:</code> / <code>Speaker 3:</code> / <code>Narrator:</code> / <code>Question:</code> / <code>ナレーター:</code></li></ul><p>英字の大文字・小文字は区別せず、ラベル内の空白も無視します（例：<code>Speaker1:</code>）。会話モードでは登録済みラベルは読み上げず、次の登録済みラベルまで同じ話者で読み上げます。<code>Mike:</code> など未登録の名前は、A・B・Nなどの登録済みラベルに置き換えてください。</p><h3 style="font-size:15px;margin:12px 0 4px">原稿に使える命令</h3>
 <ul style="padding-left:1.3em;margin:6px 0">
@@ -346,6 +346,34 @@ N: Question. How will they go?
 <div id="zenExtraBox" hidden>
 <details id="zenDictBox" style="margin-top:8px;border:1px solid var(--line,#dce4ed);border-radius:8px;padding:10px">
 <summary>ZEN-TTS　読み方と高さを直す</summary>
+<div id="zenGraphEditor" style="margin:10px 0 14px;padding:10px;border:1px solid var(--line,#dce4ed);border-radius:8px">
+<h3 style="margin:0 0 8px">文のイントネーション編集</h3>
+<p class="muted">原稿から日本語の文を選ぶか、1文を直接入力します。音ごとの高さ・長さを解析して、グラフ上の点を動かしながら調整できます。</p>
+<div class="field"><label for="zenGraphPick">原稿から文を選択</label><select id="zenGraphPick"><option value="">直接入力</option></select></div>
+<div class="field"><label for="zenGraphRole">話者</label><select id="zenGraphRole"></select></div>
+<div class="field"><label for="zenGraphText">直す文</label><textarea id="zenGraphText" rows="2" maxlength="160" style="min-height:0;height:64px;resize:vertical;width:100%">お待たせしました。</textarea></div>
+<div class="keyrow" style="flex-wrap:wrap"><button type="button" id="zenGraphAnalyze">読みと高さを見る</button></div>
+<p id="zenGraphStatus" class="muted" aria-live="polite"></p>
+<div id="zenGraphResult" hidden>
+<p id="zenGraphReading" style="word-break:break-all;font-weight:600"></p>
+<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:12px">
+<span style="color:#87929d">┄ 変更前</span><span style="color:#2688ed">● 現在の高さ</span><span style="color:#e44d5a">● 調整済み</span><span style="color:#e58c30">│ 区切り</span>
+</div>
+<div id="zenGraphScroll" style="overflow-x:auto;max-width:100%;padding:4px 0;border:1px solid var(--line,#dce4ed);border-radius:6px">
+<svg id="zenGraphSvg" xmlns="http://www.w3.org/2000/svg" height="230" aria-label="音ごとの高さと長さ。点を上下にドラッグして調整" style="display:block;max-width:none;touch-action:pan-x;"></svg></div>
+<p class="muted" style="font-size:12px;margin-top:5px">⌝＝アクセントが下がる位置。青・灰の棒＝音の長さ。点をタップして下のボタンでも調整できます。</p>
+<div style="display:flex;align-items:center;flex-wrap:wrap;gap:7px;margin:8px 0">
+<strong id="zenGraphUnit">音を選択</strong>
+<span>高さ</span><button type="button" id="zenGraphPitchDown" aria-label="選んだ音を低くする">−</button><output id="zenGraphPitchValue">0</output><button type="button" id="zenGraphPitchUp" aria-label="選んだ音を高くする">＋</button>
+<span>長さ</span><button type="button" id="zenGraphLengthDown" aria-label="選んだ音を短くする">−</button><output id="zenGraphLengthValue">×1.0</output><button type="button" id="zenGraphLengthUp" aria-label="選んだ音を長くする">＋</button>
+</div>
+<div class="keyrow" style="flex-wrap:wrap"><button type="button" id="zenGraphBefore">直す前</button><button type="button" id="zenGraphAfter">直した後</button><button type="button" id="zenGraphReset">元に戻す</button></div>
+<div class="keyrow" style="flex-wrap:wrap;margin-top:8px"><button type="button" id="zenGraphApply" class="read-action">原稿に反映して読む</button></div>
+<p class="muted" id="zenGraphSaved"></p>
+</div>
+</div>
+<h3 style="margin:0 0 6px">語の読み・アクセント辞書</h3>
+
 <p class="muted">読みを直したい語を登録します。登録した語はZEN-TTSの日本語音声すべてに反映します。アクセントの数字は何拍目の後で下がるかを表します（0＝平板、1＝頭高、空欄＝自動）。</p>
 <div class="field"><label for="zenSurface">原稿の表記</label><input id="zenSurface" maxlength="60" placeholder="例：明日"></div>
 <div class="field"><label for="zenReading">読み（かな）</label><input id="zenReading" maxlength="80" placeholder="例：アス"></div>
@@ -17110,11 +17138,178 @@ const defaultZenEmotion=()=>({neutral:100,happy:0,sad:0,angry:0,apologetic:0});
 const zenEmotionState={A:defaultZenEmotion(),B:defaultZenEmotion(),N:defaultZenEmotion()};
 
 // ZEN-TTS options: separate JP speed/pitch and a session dictionary.
+const GRAPH_PUBLIC=false;
+// Graph state belongs to Listening Studio, and the synth uses the model's
+// actual per-phone F0/duration values (never estimates from the written kana).
+let zenGraphState=null,zenGraphTimer=null,zenGraphChoiceSignature='',zenGraphChoices=[];
+const zenGraphEdits=new Map();
+function zenGraphParts(text,speed){
+ const max=speed<1?Math.max(20,Math.floor(120*speed)):120,out=[];
+ for(const line of text.split(/\r?\n+/))for(const match of line.matchAll(/[^。！？!?]+[。！？!?]*|[。！？!?]+/gu)){
+  let rest=match[0].trim();
+  while(rest.length>max){const head=rest.slice(0,max),cut=Math.max(...['、','，',',',' '].map(c=>head.lastIndexOf(c))),i=cut>0?cut+1:max;out.push(rest.slice(0,i).trim());rest=rest.slice(i).trim();}
+  if(rest&&/[^\s。！？!?、，,]/u.test(rest))out.push(rest);
+ }return out;
+}
+function zenGraphDictSig(cfg){return JSON.stringify(cfg.zenSettings.dict);}
+function zenGraphIdentity(cfg,role,text){return JSON.stringify([role,cfg.jaVoices[role],text,zenGraphDictSig(cfg)]);}
+function zenGraphConfigSig(cfg,role){return JSON.stringify([cfg.zenEmotions[role],zenEffectiveSpeed(cfg,role),cfg.zenSettings.roles[role].pitch]);}
+function zenGraphSnapshot(){return Array.from(zenGraphEdits.values()).map(e=>({...e,phones:[...e.phones],marks:[...e.marks],f0Add:[...e.f0Add],durScale:[...e.durScale]}));}
+function zenGraphEditsFor(cfg,role){return (cfg.zenSettings.graphEdits||[]).filter(e=>e.role===role&&e.voice===cfg.jaVoices[role]&&e.dictSig===zenGraphDictSig(cfg)).map(({text,phones,marks,f0Add,durScale})=>({text,phones,marks,f0Add,durScale}));}
+function zenGraphRoles(roles){
+ const el=$('zenGraphRole'),prev=el.value;if(el.dataset.roles===roles.join(','))return;
+ el.dataset.roles=roles.join(',');el.replaceChildren(...roles.map(r=>new Option(r+'（日本語）',r)));if(roles.includes(prev))el.value=prev;else if(roles.includes('N'))el.value='N';
+ if(zenGraphState&&el.value!==zenGraphState.role)zenGraphInvalidate();
+}
+function zenGraphUpdateChoices(plan){
+ const cfg=snapshot(),list=[],seen=new Set();
+ for(const j of plan?.jobs||[]){const t=j.turns[0];if(langOf(t)!=='ja'||!isZenVoice(cfg.jaVoices[t.role]))continue;
+  for(const text of zenGraphParts(t.text,zenEffectiveSpeed(cfg,t.role))){const key=JSON.stringify([t.role,text]);if(seen.has(key))continue;seen.add(key);list.push({role:t.role,text});if(list.length>=150)break;}
+  if(list.length>=150)break;
+ }
+ const sig=JSON.stringify(list);if(sig!==zenGraphChoiceSignature){zenGraphChoiceSignature=sig;zenGraphChoices=list;const el=$('zenGraphPick');const current=list.findIndex(x=>x.role===$('zenGraphRole').value&&x.text===$('zenGraphText').value.trim());el.replaceChildren(new Option('直接入力',''),...list.map((x,i)=>new Option(x.role+'：'+x.text,String(i))));el.value=current>=0?String(current):'';}
+ zenGraphSettingsChanged(cfg);
+}
+function zenGraphInvalidate(){clearTimeout(zenGraphTimer);zenGraphTimer=null;$('zenGraphResult').hidden=true;$('zenGraphStatus').textContent='文を選んで、読みと高さを解析してください。';}
+function zenGraphCurrent(cfg=snapshot()){
+ if(!zenGraphState)return false;const r=$('zenGraphRole').value,t=$('zenGraphText').value.trim();
+ return zenGraphState.key===zenGraphIdentity(cfg,r,t)&&zenGraphState.configSig===zenGraphConfigSig(cfg,r);
+}
+function zenGraphSettingsChanged(cfg=snapshot()){
+ if(!zenGraphState||$('zenGraphResult').hidden||active)return;
+ const r=$('zenGraphRole').value,t=$('zenGraphText').value.trim();
+ if(zenGraphState.key!==zenGraphIdentity(cfg,r,t)){zenGraphInvalidate();return;}
+ if(zenGraphState.configSig===zenGraphConfigSig(cfg,r))return;
+ $('zenGraphStatus').textContent='設定変更を反映して音高を再解析します。編集した高さ・長さは保持します。';
+ clearTimeout(zenGraphTimer);zenGraphTimer=setTimeout(()=>{zenGraphTimer=null;if(!active&&$('zenDictBox').open&&!$('zenGraphResult').hidden)void zenGraphInspect();},650);
+}
+function zenGraphDraft(){
+ const s=zenGraphState,ph=s.graph.phones,adds=ph.map(()=>0),scales=ph.map(()=>1);
+ for(let k=0;k<s.graph.groups.length;k++){const g=s.graph.groups[k];for(let i=g.start;i<=g.end;i++){adds[i]=g.punctuation?0:s.offsets[k];scales[i]=s.scales[k];}}
+ return {role:s.role,voice:s.voice,dictSig:s.dictSig,text:s.text,phones:[...ph],marks:[...s.graph.marks],f0Add:adds,durScale:scales};
+}
+function zenGraphTransient(role,text){const cfg=snapshot();return zenGraphCurrent(cfg)&&role===zenGraphState.role&&text===zenGraphState.text?zenGraphDraft():null;}
+function zenGraphApplyState(record){
+ const s=zenGraphState;if(!record||JSON.stringify(record.phones)!==JSON.stringify(s.graph.phones)||JSON.stringify(record.marks)!==JSON.stringify(s.graph.marks))return;
+ for(let k=0;k<s.graph.groups.length;k++){const g=s.graph.groups[k];s.offsets[k]=record.f0Add[g.end]||0;s.scales[k]=record.durScale[g.end]||1;}
+}
+async function zenGraphCall(cfg,role,text,mode,signal,opts){
+ const voice=cfg.jaVoices[role],speed=zenEffectiveSpeed(cfg,role);
+ if(GRAPH_PUBLIC)return synthJapanese(voice,text,speed,cfg.zenEmotions[role],signal,'ZEN-TTS 文のイントネーション',mode,opts);
+ return synthLocal({...cfg,engine:'piperplus',zenEmotion:cfg.zenEmotions[role],zenOpts:opts},voice,text,speed,signal,'ZEN-TTS 文のイントネーション',mode);
+}
+async function zenGraphInspect(){
+ if(active)return;clearTimeout(zenGraphTimer);zenGraphTimer=null;
+ const cfg=snapshot(),role=$('zenGraphRole').value,text=$('zenGraphText').value.trim();
+ if(!role||!isZenVoice(cfg.jaVoices[role])||!zenEmotionValid(cfg.zenEmotions[role])){$('zenGraphStatus').textContent='ZEN-TTSの話者と感情設定を確認してください。';return;}
+ const speed=zenEffectiveSpeed(cfg,role);
+ if(japaneseSpeedError(cfg.jaVoices[role],speed)){$('zenGraphStatus').textContent='ZEN-TTSの速度を0.50〜1.50倍にしてください。';return;}
+ const parts=zenGraphParts(text,speed);
+ if(parts.length!==1||parts[0]!==text){$('zenGraphStatus').textContent='編集できるのは1文です。長い文は原稿から短い区間を選んでください。';return;}
+ const key=zenGraphIdentity(cfg,role,text),prior=zenGraphState?.key===key?zenGraphDraft():zenGraphEdits.get(key);
+ const voice=cfg.jaVoices[role],opts={...zenOptions(cfg,role),graphEdits:[]};
+ controller=new AbortController();const signal=controller.signal;busy(true);$('zenGraphStatus').textContent='読み・音高・長さを解析中…';
+ try{
+  const graph=await zenGraphCall(cfg,role,text,'inspect',signal,opts);
+  if(!graph||!graph.groups?.length)throw Error('解析結果がありません。');
+  zenGraphState={key,role,text,voice,dictSig:zenGraphDictSig(cfg),configSig:zenGraphConfigSig(cfg,role),graph,offsets:graph.groups.map(()=>0),scales:graph.groups.map(()=>1),selected:0};zenGraphApplyState(prior);
+  $('zenGraphResult').hidden=false;$('zenGraphStatus').textContent='解析完了：'+graph.groups.length+'区間';status('ZEN-TTSの音高・長さを解析しました。','success');
+ }catch(e){$('zenGraphStatus').textContent=e.message;status(e.message,'error');}
+ finally{controller=null;busy(false);refresh();if(zenGraphState&&!$('zenGraphResult').hidden)zenGraphRender();}
+}
+function zenGraphNode(tag,attr={},label=null){const n=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const [k,v] of Object.entries(attr))n.setAttribute(k,String(v));if(label!==null)n.textContent=label;return n;}
+let zenGraphDrag=null;
+function zenGraphRender(){
+ const s=zenGraphState;if(!s)return;
+ const svg=$('zenGraphSvg'),g=s.graph.groups,w=Math.max(320,48*g.length+45),h=230,L=32,R=16,top=36,bottom=143;
+ const x=i=>L+(w-L-R)*(g.length===1?.5:i/(g.length-1)),base=g.filter(z=>!z.punctuation).map(z=>z.f0);
+ const min=Math.floor(Math.min(0,...base))-7,max=Math.ceil(Math.max(0,...base))+7;
+ const y=v=>top+(max-v)/(max-min)*(bottom-top);
+ svg.setAttribute('width',w);svg.setAttribute('viewBox','0 0 '+w+' '+h);svg.replaceChildren();
+ // Fine guides and a fixed vertical scale within this baseline, so edits don't
+ // shift the visual scale when dragging.
+ for(let v=Math.ceil(min/3)*3;v<=max;v+=3){
+  const yp=y(v);svg.append(zenGraphNode('line',{x1:L-4,y1:yp,x2:w-R,y2:yp,stroke:'#87929d','stroke-opacity':v===0?.5:.2,'stroke-width':1}),zenGraphNode('text',{x:2,y:yp+3,fill:'currentColor','font-size':10},v));
+ }
+ const tones=g.map((a,i)=>({a,i})).filter(z=>!z.a.punctuation);
+ for(const [stroke,dash,delta] of [['#87929d','4 4',false],['#2688ed','',true]]){
+  svg.append(zenGraphNode('polyline',{points:tones.map(({a,i})=>x(i)+','+y(a.f0+(delta?s.offsets[i]:0))).join(' '),stroke,'stroke-width':delta?2.5:1.8,'stroke-dasharray':dash,fill:'none'}));
+ }
+ const maximum=Math.max(1,...g.map(a=>a.frames*2));
+ g.forEach((a,i)=>{
+  const selected=i===s.selected,xx=x(i),changed=s.offsets[i]!==0||s.scales[i]!==1;
+  if(selected)svg.append(zenGraphNode('rect',{x:xx-20,y:1,width:40,height:h-3,rx:5,fill:'#2688ed','fill-opacity':.11}));
+  if(a.mark===3||a.mark===4)svg.append(zenGraphNode('line',{x1:xx+15,y1:7,x2:xx+15,y2:213,stroke:'#e58c30','stroke-width':2,'stroke-dasharray':'5 3'}));
+  const name=zenGraphNode('text',{x:xx,y:15,'text-anchor':'middle',fill:'currentColor','font-weight':selected?700:500,'font-size':13,'data-unit':i},a.label+(a.mark===2?'⌝':''));svg.append(name);
+  if(!a.punctuation)svg.append(zenGraphNode('text',{x:xx,y:28,'text-anchor':'middle',fill:'currentColor','font-size':10,'data-unit':i},a.tone>0?'高':'低'));
+  if(!a.punctuation){
+   svg.append(zenGraphNode('circle',{cx:xx,cy:y(a.f0),r:2.5,fill:'#87929d'}));
+   const dot=zenGraphNode('circle',{cx:xx,cy:y(a.f0+s.offsets[i]),r:selected?6:4.5,fill:changed?'#e44d5a':'#2688ed',stroke:selected?'#fff':'none','stroke-width':1.5,'data-dot':i,'data-unit':i,tabindex:0,role:'button','aria-label':a.label+'：高さ'+s.offsets[i]+'半音',style:'cursor:ns-resize;touch-action:none'});svg.append(dot);
+  }
+  const ob=a.frames/maximum*45,nb=a.frames*s.scales[i]/maximum*45;
+  svg.append(zenGraphNode('rect',{x:xx-7,y:207-ob,width:14,height:ob,fill:'#87929d','fill-opacity':.4,'data-unit':i}),zenGraphNode('rect',{x:xx-5,y:207-nb,width:10,height:nb,fill:changed?'#e44d5a':'#2688ed','data-unit':i}),zenGraphNode('text',{x:xx,y:221,'text-anchor':'middle',fill:'currentColor','font-size':9,'data-unit':i},Math.round(a.frames*s.graph.frameMs*s.scales[i])+''));
+ });
+ svg.dataset.min=min;svg.dataset.max=max;
+ $('zenGraphReading').textContent='読み：'+g.map(a=>a.label+(a.mark===2?'⌝':'')+(a.mark===3?' / ':'')).join('');
+ const a=g[s.selected];$('zenGraphUnit').textContent=a.label+'（'+(s.selected+1)+'/'+g.length+'）';
+ $('zenGraphPitchValue').textContent=(s.offsets[s.selected]>0?'+':'')+s.offsets[s.selected].toFixed(1)+' 半音';
+ $('zenGraphLengthValue').textContent='×'+s.scales[s.selected].toFixed(1);
+ const rec=zenGraphEdits.get(s.key),draft=zenGraphDraft(),saved=rec&&JSON.stringify([rec.f0Add,rec.durScale])===JSON.stringify([draft.f0Add,draft.durScale]);
+ $('zenGraphSaved').textContent=saved?'原稿の同じ文に反映済み（'+s.role+'）。':'調整後は「原稿に反映して読む」で全範囲・選択範囲の合成に反映できます。棒の数値は長さの目安（ms）。';
+ for(const id of ['zenGraphPitchDown','zenGraphPitchUp'])$(id).disabled=active||a.punctuation;
+}
+function zenGraphAdjust(kind,amount){
+ if(active||!zenGraphState||!zenGraphCurrent())return;
+ const s=zenGraphState,i=s.selected;if(kind==='pitch'&&s.graph.groups[i].punctuation)return;
+ if(kind==='pitch')s.offsets[i]=Math.max(-6,Math.min(6,Math.round((s.offsets[i]+amount)*2)/2));
+ else s.scales[i]=Math.max(.5,Math.min(2,Math.round((s.scales[i]+amount)*10)/10));
+ zenGraphRender();
+}
+function zenGraphPointer(e){
+ if(active||!zenGraphState||!zenGraphCurrent())return;
+ const el=e.target.closest('[data-unit]');if(!el)return;const i=Number(el.dataset.unit);
+ zenGraphState.selected=i;
+ if(el.dataset.dot!==undefined&&!zenGraphState.graph.groups[i].punctuation){const svg=$('zenGraphSvg');zenGraphDrag={i,pointerId:e.pointerId,startY:e.clientY,base:zenGraphState.offsets[i]};svg.setPointerCapture(e.pointerId);}
+ zenGraphRender();
+}
+function zenGraphDragMove(e){
+ if(!zenGraphDrag||e.pointerId!==zenGraphDrag.pointerId)return;
+ const svg=$('zenGraphSvg'),s=zenGraphState,dy=(zenGraphDrag.startY-e.clientY)*230/svg.getBoundingClientRect().height;
+ const v=zenGraphDrag.base+dy*(Number(svg.dataset.max)-Number(svg.dataset.min))/107;
+ s.offsets[zenGraphDrag.i]=Math.max(-6,Math.min(6,Math.round(v*2)/2));zenGraphRender();
+}
+async function zenGraphPlay(kind){
+ if(active||!zenGraphState)return;
+ if(!zenGraphCurrent()){$('zenGraphStatus').textContent='現在の設定で、読みと高さをもう一度解析してください。';return;}
+ const s=zenGraphState,record=zenGraphDraft();
+ if(kind==='apply'){
+  if(!zenGraphEdits.has(s.key)&&zenGraphEdits.size>=100){$('zenGraphStatus').textContent='登録できる編集は100文までです。';return;}
+  zenGraphEdits.set(s.key,record);zenExtraChanged();zenGraphRender();
+ }
+ const opts={...zenOptions(snapshot(),s.role),graphEdits:kind==='before'?[]:[record]};
+ await prepareJapanese(s.role,s.text,opts);if(!active&&zenGraphState===s)zenGraphRender();
+}
+function zenGraphReset(){
+ if(active||!zenGraphState)return;const s=zenGraphState;s.offsets.fill(0);s.scales.fill(1);if(zenGraphEdits.delete(s.key))zenExtraChanged();zenGraphRender();$('zenGraphStatus').textContent='変更を初期値に戻しました。';
+}
+function initZenGraph(){
+ $('zenGraphPick').onchange=e=>{const v=e.target.value;if(v==='')return;const pick=zenGraphChoices[Number(v)];if(!pick)return;$('zenGraphRole').value=pick.role;$('zenGraphText').value=pick.text;zenGraphInvalidate();};
+ $('zenGraphRole').onchange=()=>{$('zenGraphPick').value='';zenGraphInvalidate();};
+ $('zenGraphText').oninput=()=>{$('zenGraphPick').value='';zenGraphInvalidate();};
+ $('zenGraphAnalyze').onclick=()=>void zenGraphInspect();
+ $('zenGraphBefore').onclick=()=>void zenGraphPlay('before');$('zenGraphAfter').onclick=()=>void zenGraphPlay('after');$('zenGraphApply').onclick=()=>void zenGraphPlay('apply');$('zenGraphReset').onclick=zenGraphReset;
+ $('zenGraphPitchDown').onclick=()=>zenGraphAdjust('pitch',-.5);$('zenGraphPitchUp').onclick=()=>zenGraphAdjust('pitch',.5);
+ $('zenGraphLengthDown').onclick=()=>zenGraphAdjust('length',-.1);$('zenGraphLengthUp').onclick=()=>zenGraphAdjust('length',.1);
+ const svg=$('zenGraphSvg');svg.addEventListener('pointerdown',zenGraphPointer);svg.addEventListener('pointermove',zenGraphDragMove);
+ for(const ev of ['pointerup','pointercancel','lostpointercapture'])svg.addEventListener(ev,()=>{zenGraphDrag=null;});
+ svg.addEventListener('keydown',e=>{const el=e.target.closest('[data-unit]');if(!el||active)return;zenGraphState.selected=Number(el.dataset.unit);if(e.key==='ArrowUp'||e.key==='ArrowDown'){e.preventDefault();zenGraphAdjust('pitch',e.key==='ArrowUp'?.5:-.5);}else if(e.key==='Enter'||e.key===' '){e.preventDefault();zenGraphRender();}});
+}
+
 const zenRateState=Object.fromEntries(['A','B','N'].map(r=>[r,{ownSpeed:false,speed:1,pitch:0}]));
 let zenDictionary=[],zenEditing=null,zenMoraValues=[];
-function zenSnapshot(){return {roles:Object.fromEntries(['A','B','N'].map(r=>[r,{...zenRateState[r]}])),dict:zenDictionary.map(e=>({...e,pitch:e.pitch?[...e.pitch]:undefined}))};}
+function zenSnapshot(){return {roles:Object.fromEntries(['A','B','N'].map(r=>[r,{...zenRateState[r]}])),dict:zenDictionary.map(e=>({...e,pitch:e.pitch?[...e.pitch]:undefined})),graphEdits:zenGraphSnapshot()};}
 function zenEffectiveSpeed(cfg,role){const s=cfg.zenSettings.roles[role];return isZenVoice(cfg.jaVoices[role])&&s.ownSpeed?s.speed:cfg.speedMode==='auto'?1:cfg.manualSpeeds[role];}
-function zenOptions(cfg,role){return {pitch:cfg.zenSettings.roles[role].pitch,dict:cfg.zenSettings.dict};}
+function zenOptions(cfg,role){return {pitch:cfg.zenSettings.roles[role].pitch,dict:cfg.zenSettings.dict,graphEdits:zenGraphEditsFor(cfg,role)};}
 function zenExtraChanged(){clearVoicePreview();clearResult();refresh();}
 function zenMoras(reading){
  const norm=reading.trim().normalize('NFKC').replace(/[ぁ-ゖ]/g,c=>String.fromCharCode(c.charCodeAt(0)+96));
@@ -17151,7 +17346,7 @@ function zenSaveEntry(){
  zenDictionary=zenDictionary.filter(e=>e.surface!==surface&&e.surface!==zenEditing);zenDictionary.push(entry);zenEditing=surface;zenDictRender();zenExtraChanged();$('zenDictStatus').textContent='登録しました：'+surface; 
 }
 function syncZenExtraUI(roles){
- $('zenExtraBox').hidden=roles.length===0;
+ $('zenExtraBox').hidden=roles.length===0;zenGraphRoles(roles);
  for(const r of ['A','B','N'])$('zenRateRow'+r).hidden=!roles.includes(r);
  const el=$('zenTestRole'),prev=el.value;el.replaceChildren(...roles.map(r=>new Option(r+'（日本語）',r)));if(roles.includes(prev))el.value=prev;
 }
@@ -17170,7 +17365,7 @@ function initZenExtra(){
  $('zenDictTest').onclick=()=>{const role=$('zenTestRole').value,t=$('zenTestText').value.trim();if(!role||!t){$('zenDictStatus').textContent='試聴する文を入力してください。';return;}void prepareJapanese(role,t);};
  zenDictRender();zenMakeMoras();
 }
-initZenExtra();
+initZenExtra();initZenGraph();
 
 function zenEmotionSnapshot(){return Object.fromEntries(['A','B','N'].map(r=>[r,{...zenEmotionState[r]}]));}
 function zenEmotionValid(e){return !!e&&zenEmotionKeys.every(k=>Number.isFinite(e[k])&&e[k]>=0&&e[k]<=100)&&zenEmotionKeys.some(k=>e[k]>0);}
@@ -17348,11 +17543,11 @@ function refresh(){
   const scheduled=scriptMode==='dialogue'?autoSchedule(normalized.text):{text:normalized.text,kind:/^\s*@/m.test(raw)?'manual':'plain'};
   $('scheduleHelp').textContent=scheduled.kind==='exam'?'模試形式を認識：無音を自動挿入、反復・分割は指定に従います。':scheduled.kind==='manual'?'制御指示を認識：制御文字は読み上げません。':(scriptMode==='narration'?'ナレーション：話者名も含めNの声で読み上げ、文間の無音はスライダーで指定します。':'通常会話：文末ピリオドの後は文間の設定秒数を挿入します。');
   const p=makePlan(parseScript(scheduled.text,scheduled.kind==='exam'?null:normalized.lineNumbers),engine,scriptMode==='narration'?getNarrationGap():null,getNarrationGap());
-  fullStatsPlan=p;
+  fullStatsPlan=p;zenGraphUpdateChoices(p);
   $('parseError').textContent='';const box=$('preview');box.replaceChildren();
   for(const item of p.sequence){let d=document.createElement('div');if(item.kind==='pause')d.textContent='無音 '+item.sec+' 秒'+(engine==='webspeech'?'（待機）':'（PCで挿入）');else{const t=item.turns[0],b=document.createElement('span');b.className='speaker';b.textContent=t.role+(langOf(t)==='ja'?' [JP]': ' [EN]')+': ';d.append(b,document.createTextNode(t.text+'（生成区間 '+(item.id+1)+(item.chunkCount>1?'・同一発話内 '+item.chunk+'/'+item.chunkCount:'')+'）'));}box.append(d);}
   updateResumeButton(p);return p;
- }catch(e){fullStatsPlan=null;updateResumeButton(null);$('parseError').textContent=e.message;$('preview').replaceChildren();return null;}
+ }catch(e){fullStatsPlan=null;zenGraphUpdateChoices(null);updateResumeButton(null);$('parseError').textContent=e.message;$('preview').replaceChildren();return null;}
 }
 const volumeKeys=['enA','enB','enN','jaA','jaB','jaN'];
 const volumeSettingsByEngine={};
@@ -17376,7 +17571,7 @@ function volumeChanged(k,value){
 }
 function volumeSnapshot(){return Object.fromEntries(volumeKeys.map(k=>[k,Number($('gain'+k).value)]));}
 function snapshot(){const engine=getEngine(),gem=engine==='gemini';return {engine,gains:volumeSnapshot(),targetLevel:Number($('targetLevel').value),scriptMode:getScriptMode(),key:gem?$('key').value.trim():'',mode:'precise',model:gem?$('model').value:engine,voices:Object.fromEntries(['A','B','N'].map(r=>[r,$(gem?'voice'+r:'local'+r).value.trim()])),jaVoices:Object.fromEntries(['A','B','N'].map(r=>[r,$('localJa'+r).value])),zenEmotions:zenEmotionSnapshot(),zenSettings:zenSnapshot(),wpm:numWpm(),speedMode:gem?'gemini':engine==='webspeech'?'manual':$('speedMode').value,manualSpeeds:Object.fromEntries(['A','B','N'].map(r=>[r,Number($('speed'+r).value)])),gap:getGap(),narrationGap:getNarrationGap(),correctGaps:false,rpm:Number($('rpm').value),outputRate:Number($('outputRate').value)===24000?24000:16000,accent:gem?$('accent').value:'',style:gem?$('style').value.trim():''};}
-function fingerprint(parsed,cfg){return JSON.stringify([cfg.engine,cfg.scriptMode,parsed.jobs.map(j=>j.turns),cfg.scriptMode==='narration'?null:parsed.sequence.filter(x=>x.kind==='speech').map(x=>x.id),cfg.model,cfg.voices,hasJapanese(parsed)?cfg.jaVoices:null,zenRolesInPlan(parsed,cfg).map(r=>[r,cfg.zenEmotions[r],cfg.zenSettings.roles[r],cfg.zenSettings.dict]),cfg.speedMode,cfg.speedMode==='manual'?cfg.manualSpeeds:cfg.wpm,cfg.accent,cfg.style]);}
+function fingerprint(parsed,cfg){return JSON.stringify([cfg.engine,cfg.scriptMode,parsed.jobs.map(j=>j.turns),cfg.scriptMode==='narration'?null:parsed.sequence.filter(x=>x.kind==='speech').map(x=>x.id),cfg.model,cfg.voices,hasJapanese(parsed)?cfg.jaVoices:null,zenRolesInPlan(parsed,cfg).map(r=>[r,cfg.zenEmotions[r],cfg.zenSettings.roles[r],cfg.zenSettings.dict,zenGraphEditsFor(cfg,r)]),cfg.speedMode,cfg.speedMode==='manual'?cfg.manualSpeeds:cfg.wpm,cfg.accent,cfg.style]);}
 function updateResumeButton(parsed){
  const match=parsed&&session&&session.fingerprint===fingerprint(parsed,snapshot()),n=match?session.results.size:0;
  $('resumeInfo').textContent=n?'全範囲の生成済み区間：'+n+'/'+parsed.jobs.length+'（同じ原稿・音声設定で再利用）':'';
@@ -17497,7 +17692,7 @@ function synthLocal(cfg,voice,text,speed,signal,label,mode='generate'){
   if(signal.aborted){reject(new DOMException('Aborted','AbortError'));return;}
   const jp=cfg.engine==='piperplus',zen=jp&&isZenVoice(voice);
   if(zen&&mode!=='load'&&japaneseSpeedError(voice,speed)){reject(Error(japaneseSpeedError(voice,speed)));return;}
-  try{if(zen){if(!zenWorker)zenWorker=new Worker(new URL('./vendor/zen/zen-worker.js?v=2.3.7.9',location.href),{type:'module'});}else if(jp){if(!jpWorker)jpWorker=new Worker(new URL('./jp-worker.js?v=2.3.7.4',location.href),{type:'module'});}else if(!localWorker)localWorker=new Worker(new URL('./local-worker.js?v=2.2',location.href),{type:'module'});}catch(e){reject(Error('端末内エンジンを起動できません：'+e.message));return;}
+  try{if(zen){if(!zenWorker)zenWorker=new Worker(new URL('./vendor/zen/zen-worker.js?v=2.3.8.0',location.href),{type:'module'});}else if(jp){if(!jpWorker)jpWorker=new Worker(new URL('./jp-worker.js?v=2.3.7.4',location.href),{type:'module'});}else if(!localWorker)localWorker=new Worker(new URL('./local-worker.js?v=2.2',location.href),{type:'module'});}catch(e){reject(Error('端末内エンジンを起動できません：'+e.message));return;}
   const worker=zen?zenWorker:jp?jpWorker:localWorker,id=++localId;let finished=false;
   function cleanup(){worker.removeEventListener('message',message);worker.removeEventListener('error',error);signal.removeEventListener('abort',abort);}
   function finish(err,data){if(finished)return;finished=true;cleanup();if(err)reject(err);else resolve(data);}
@@ -17510,11 +17705,12 @@ function synthLocal(cfg,voice,text,speed,signal,label,mode='generate'){
    if(data.id!==id)return;
    if(data.type==='error'){stop();finish(Error(data.message));return;}
    if(data.type==='loaded'){loadedVoices.add(JSON.stringify([cfg.engine,voice]));finish(null,null);return;}
+   if(data.type==='inspected'){finish(null,data.graph);return;}
    if(data.type==='done'){try{const pcm=await decodePcm(new Uint8Array(data.buffer),'audio/wav');aborted(signal);if(!pcm.length)throw Error('生成音声が空です。');loadedVoices.add(JSON.stringify([cfg.engine,voice]));finish(null,pcm);}catch(e){finish(e);}}
   }
   worker.addEventListener('message',message);worker.addEventListener('error',error);signal.addEventListener('abort',abort,{once:true});
   status(label);voiceStatus(label);
-  try{worker.postMessage({type:mode,engine:cfg.engine,voice,text,speed:limitSpeed(speed),...(zen&&mode==='generate'?{emotion:cfg.zenEmotion??defaultZenEmotion(),...cfg.zenOpts}:{}),id});}catch(e){stop();finish(e);}
+  try{worker.postMessage({type:mode,engine:cfg.engine,voice,text,speed:limitSpeed(speed),...(zen&&mode!=='load'?{emotion:cfg.zenEmotion??defaultZenEmotion(),...cfg.zenOpts}:{}),id});}catch(e){stop();finish(e);}
  });
 }
 function rememberLimited(map,key,value){map.delete(key);map.set(key,value);while(map.size>16)map.delete(map.keys().next().value);}
@@ -17829,7 +18025,7 @@ async function runWebSpeech(scope,role=null,language='en'){
  finally{controller=null;busy(false);syncWebVoices();refresh();updateVoiceReady();}
 }
 
-async function prepareJapanese(role=null,testText=JP_PREVIEW){
+async function prepareJapanese(role=null,testText=JP_PREVIEW,graphOptions=null){
  if(active||!['piper','kokoro'].includes(getEngine()))return;
  const cfg=snapshot();const roles=role?[role]:activeRoles(cfg);
  if(role&&isZenVoice(cfg.jaVoices[role])&&!zenEmotionValid(cfg.zenEmotions[role])){status('ZEN-TTSの感情配合は、いずれかの項目を1以上にしてください。','error');return;}
@@ -17839,7 +18035,7 @@ async function prepareJapanese(role=null,testText=JP_PREVIEW){
  try{
   if(role){
    const voice=cfg.jaVoices[role],speed=zenEffectiveSpeed(cfg,role);startPreviewTimer(role,{voices:cfg.jaVoices});
-   const pcm=await synthLocal({...cfg,engine:'piperplus',zenEmotion:cfg.zenEmotions[role],zenOpts:zenOptions(cfg,role)},voice,testText,speed,controller.signal,'日本語試聴 '+voice);
+   const pcm=await synthLocal({...cfg,engine:'piperplus',zenEmotion:cfg.zenEmotions[role],zenOpts:graphOptions??zenOptions(cfg,role)},voice,testText,speed,controller.signal,'日本語試聴 '+voice);
    clearInterval(previewTimer);previewTimer=null;const adjusted=gainPreview(pcm,cfg,{role,lang:'ja'});previewUrl=URL.createObjectURL(new Blob([formatWav(adjusted.pcm,RATE)],{type:'audio/wav'}));$('voicePlayer').src=previewUrl;
    $('previewInfo').textContent=role+'：'+voice+' ／ '+speed.toFixed(2)+'倍'+adjusted.label+(isZenVoice(voice)?' ／ 感情 '+zenEmotionSummary(cfg.zenEmotions[role]):'')+(jpVoiceCredits([voice])?' ／ '+jpVoiceCredits([voice]):'');$('voicePlaybackControls').hidden=false;
    status('日本語の試聴音声を準備しました。','success');void playVoicePreview(epoch);
